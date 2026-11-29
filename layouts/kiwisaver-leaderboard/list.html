@@ -95,7 +95,7 @@
 <script>
 (function () {
 var DATA = {{ $d | jsonify | safeJS }};
-var PERIODS = [["p3", "3 years", "3 yr"], ["p5", "5 years", "5 yr"], ["p10", "10 years", "10 yr"]];
+var PERIODS = [["p3", "3 years", "3 yr"], ["p5", "5 years", "5 yr"], ["p7", "7 years", "7 yr"], ["p10", "10 years", "10 yr"]];
 var activeCat = "gro";
 
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }

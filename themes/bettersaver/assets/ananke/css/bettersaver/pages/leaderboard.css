@@ -59,7 +59,7 @@
 .lb-scope .cat-pill { border-radius: 9999px; padding: 9px 18px; font: 500 14px var(--font-sans); cursor: pointer; background: #FFFFFF; color: var(--navy); border: 1px solid rgba(36,46,84,0.3); }
 .lb-scope .cat-pill[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
 .podium { display: flex; gap: 24px; flex-wrap: wrap; padding: 24px 0 16px; }
-.podium-col { background: var(--grey-subtle); border: 1px solid var(--border-soft); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; }
+.podium-col { background: var(--grey-subtle); border: 1px solid var(--border-soft); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 230px; min-width: 0; }
 .podium-col .col-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; }
 .podium-col .col-head .period { font-size: 22px; }
 .podium-col .col-head .note { font-size: 12px; color: var(--text-faint); }

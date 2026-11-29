@@ -24,7 +24,7 @@ SEED_PATH = os.path.join(HERE, 'leaderboard_colours.json')
 
 CATS = [('def', 'Defensive'), ('con', 'Conservative'), ('bal', 'Balanced'),
         ('gro', 'Growth'), ('agg', 'Aggressive')]
-PERIODS = [('p3', '3'), ('p5', '5'), ('p10', '10')]
+PERIODS = [('p3', '3'), ('p5', '5'), ('p7', '7'), ('p10', '10')]
 
 # Anchored provider colours (design system), then the secondary palette for
 # everyone else, in assignment order.
