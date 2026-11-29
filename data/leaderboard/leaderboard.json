@@ -65,59 +65,59 @@
    "funds": {
     "FND2177": {
      "name": "OneAnswer NZ Fixed Interest",
-     "colour": "#00D671"
+     "colour": "#006BDE"
     },
     "FND1579": {
      "name": "NZ Funds Income Strategy",
-     "colour": "#E8795A"
+     "colour": "#13294B"
     },
     "FND1191": {
      "name": "Summer Global Fixed Interest",
-     "colour": "#4C6FFF"
+     "colour": "#00B2F5"
     },
     "FND2472": {
      "name": "Smart Overseas Bonds",
-     "colour": "#8A5A2B"
+     "colour": "#7A1FD6"
     },
     "FND339": {
      "name": "Westpac Cash",
-     "colour": "#B05BD6"
+     "colour": "#DA1710"
     },
     "FND9386": {
      "name": "GoalsGetter Amova NZ Cash",
-     "colour": "#5E6E9E"
+     "colour": "#4B2994"
     },
     "FND480": {
      "name": "QuayStreet Fixed Interest",
-     "colour": "#D14FA2"
+     "colour": "#348899"
     },
     "FND20538": {
      "name": "InvestNow Harbour NZ Core Fixed Interest",
-     "colour": "#2E8B8B"
+     "colour": "#009640"
     },
     "FND9387": {
      "name": "GoalsGetter Amova NZ Corporate Bond",
-     "colour": "#00A356"
+     "colour": "#7B54CF"
     },
     "FND20532": {
      "name": "InvestNow Mercer Macquarie NZ Fixed Interest",
-     "colour": "#F6862A"
+     "colour": "#00FC6C"
     },
     "FND2463": {
      "name": "Smart NZ Bonds",
-     "colour": "#C9A227"
+     "colour": "#4F5CCC"
     },
     "FND1153": {
      "name": "MAS Cash",
-     "colour": "#F1375C"
+     "colour": "#003478"
     },
     "FND550": {
      "name": "Fisher Funds Cash",
-     "colour": "#0150EB"
+     "colour": "#003899"
     },
     "FND2473": {
      "name": "Smart Overseas Non Govt Bd",
-     "colour": "#783CF0"
+     "colour": "#9450A5"
     }
    },
    "pods": {
@@ -204,59 +204,59 @@
    "funds": {
     "FND695": {
      "name": "Simplicity Conservative",
-     "colour": "#00A356"
+     "colour": "#FF5B00"
     },
     "FND2174": {
      "name": "OneAnswer Conservative Balanced",
-     "colour": "#E8795A"
+     "colour": "#006BDE"
     },
     "FND14932": {
      "name": "Pathfinder Conservative",
-     "colour": "#F1375C"
+     "colour": "#E58571"
     },
     "FND827": {
      "name": "QuayStreet Income",
-     "colour": "#4C6FFF"
+     "colour": "#348899"
     },
     "FND1276": {
      "name": "Booster Capital Guaranteed",
-     "colour": "#339CFD"
+     "colour": "#00B8B6"
     },
     "FND825": {
      "name": "QuayStreet Conservative",
-     "colour": "#8A5A2B"
+     "colour": "#67BBCC"
     },
     "FND20408": {
      "name": "InvestNow Milford Conservative",
-     "colour": "#5E6E9E"
+     "colour": "#009640"
     },
     "FND1289": {
      "name": "Booster Asset Class Conservative",
-     "colour": "#00D671"
+     "colour": "#23B2FF"
     },
     "FND36390": {
      "name": "InvestNow Fisher Funds Conservative",
-     "colour": "#D14FA2"
+     "colour": "#00FC6C"
     },
     "FND529": {
      "name": "ASB Conservative",
-     "colour": "#2E8B8B"
+     "colour": "#FDB913"
     },
     "FND41804": {
      "name": "Sharesies Smartshares Conservative",
-     "colour": "#B05BD6"
+     "colour": "#E50072"
     },
     "FND747": {
      "name": "Milford Conservative",
-     "colour": "#783CF0"
+     "colour": "#163959"
     },
     "FND553": {
      "name": "Fisher Funds Core Conservative",
-     "colour": "#0150EB"
+     "colour": "#080099"
     },
     "FND2477": {
      "name": "Smart Conservative",
-     "colour": "#C9A227"
+     "colour": "#313CA6"
     }
    },
    "pods": {
@@ -343,35 +343,35 @@
    "funds": {
     "FND748": {
      "name": "Milford Balanced",
-     "colour": "#783CF0"
+     "colour": "#163959"
     },
     "FND2458": {
      "name": "Smart Ethica",
-     "colour": "#00D671"
+     "colour": "#313CA6"
     },
     "FND10585": {
      "name": "Pie Balanced",
-     "colour": "#E8795A"
+     "colour": "#2085F4"
     },
     "FND14931": {
      "name": "Pathfinder Balanced",
-     "colour": "#F1375C"
+     "colour": "#E58571"
     },
     "FND823": {
      "name": "QuayStreet Balanced",
-     "colour": "#4C6FFF"
+     "colour": "#348899"
     },
     "FND824": {
      "name": "QuayStreet Socially Responsible Investment",
-     "colour": "#8A5A2B"
+     "colour": "#67BBCC"
     },
     "FND40599": {
      "name": "Kernel Balanced",
-     "colour": "#FFB236"
+     "colour": "#15844F"
     },
     "FND531": {
      "name": "ASB Balanced",
-     "colour": "#5E6E9E"
+     "colour": "#FDB913"
     }
    },
    "pods": {
@@ -458,39 +458,39 @@
    "funds": {
     "FND927": {
      "name": "Generate Growth",
-     "colour": "#F6862A"
+     "colour": "#0E40AA"
     },
     "FND750": {
      "name": "Milford Active Growth",
-     "colour": "#783CF0"
+     "colour": "#163959"
     },
     "FND10586": {
      "name": "Pie Growth",
-     "colour": "#E8795A"
+     "colour": "#3769DC"
     },
     "FND14930": {
      "name": "Pathfinder Growth",
-     "colour": "#F1375C"
+     "colour": "#E58571"
     },
     "FND826": {
      "name": "QuayStreet Growth",
-     "colour": "#4C6FFF"
+     "colour": "#348899"
     },
     "FND697": {
      "name": "Simplicity Growth",
-     "colour": "#00A356"
+     "colour": "#FF5B00"
     },
     "FND135": {
      "name": "AMP Growth",
-     "colour": "#8A5A2B"
+     "colour": "#00B8B4"
     },
     "FND1160": {
      "name": "MAS Growth",
-     "colour": "#5E6E9E"
+     "colour": "#003478"
     },
     "FND42062": {
      "name": "SBS Wealth Lifestages Growth Option",
-     "colour": "#D14FA2"
+     "colour": "#FF6900"
     }
    },
    "pods": {
@@ -577,51 +577,51 @@
    "funds": {
     "FND1286": {
      "name": "Booster Geared Growth",
-     "colour": "#339CFD"
+     "colour": "#007ABC"
     },
     "FND1583": {
      "name": "NZ Funds Growth Strategy",
-     "colour": "#8A5A2B"
+     "colour": "#13294B"
     },
     "FND15503": {
      "name": "Milford Aggressive",
-     "colour": "#783CF0"
+     "colour": "#1E5F7B"
     },
     "FND1290": {
      "name": "Booster Asset Class Growth",
-     "colour": "#00D671"
+     "colour": "#14ADFF"
     },
     "FND2926": {
      "name": "SBS Wealth High Growth",
-     "colour": "#5E6E9E"
+     "colour": "#FF6900"
     },
     "FND928": {
      "name": "Generate Focused Growth",
-     "colour": "#F6862A"
+     "colour": "#5563BF"
     },
     "FND37625": {
      "name": "Kernel High Growth",
-     "colour": "#FFB236"
+     "colour": "#11692A"
     },
     "FND37523": {
      "name": "Booster Socially Responsible Geared Growth",
-     "colour": "#E8795A"
+     "colour": "#121AA5"
     },
     "FND1162": {
      "name": "MAS Global Equities",
-     "colour": "#2E8B8B"
+     "colour": "#5600B8"
     },
     "FND1288": {
      "name": "Booster Socially Responsible High Growth",
-     "colour": "#4C6FFF"
+     "colour": "#60C7FF"
     },
     "FND42061": {
      "name": "SBS Wealth Lifestages Aggressive Option",
-     "colour": "#D14FA2"
+     "colour": "#FFA566"
     },
     "FND38": {
      "name": "New Zealand Defence Force Shares",
-     "colour": "#C9A227"
+     "colour": "#003D7D"
     }
    },
    "pods": {

@@ -168,16 +168,17 @@ function render() {
       if (key === "p3" && isChange) changes++;
       var cls = "tick" + (isChange ? " change" : "") + (i === seq.length - 1 ? " latest" : "");
       return '<div class="' + cls + '" style="background:' + colour(f) + '" title="' + esc(DATA.quarterLabelsFull[i] + ' · ' + fname(f)) + '"></div>';
-    }).join("");
+    }).reverse().join("");  /* newest quarter on the left */
     row.innerHTML = '<span class="lab">' + short + '</span><div class="ticks">' + ticks + '</div>';
     ribbon.appendChild(row);
   });
   var axisRow = document.createElement("div");
   axisRow.className = "ribbon-row";
-  var axis = "";
+  var axisArr = [];
   for (var i = 0; i < DATA.quarters; i++) {
-    axis += "<span>" + ((i % 4 === 0 || i === DATA.quarters - 1) ? DATA.quarterLabels[i] : "") + "</span>";
+    axisArr.push("<span>" + ((i % 4 === 0 || i === DATA.quarters - 1) ? DATA.quarterLabels[i] : "") + "</span>");
   }
+  var axis = axisArr.reverse().join("");
   axisRow.innerHTML = '<span class="lab"></span><div class="axis">' + axis + '</div>';
   ribbon.appendChild(axisRow);
 

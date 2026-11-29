@@ -26,17 +26,36 @@ CATS = [('def', 'Defensive'), ('con', 'Conservative'), ('bal', 'Balanced'),
         ('gro', 'Growth'), ('agg', 'Aggressive')]
 PERIODS = [('p3', '3'), ('p5', '5'), ('p7', '7'), ('p10', '10')]
 
-# Anchored provider colours (design system), then the secondary palette for
-# everyone else, in assignment order.
-ANCHORS = {
-    'Milford': '#783CF0', 'Simplicity': '#00A356', 'Generate': '#F6862A',
-    'Fisher Funds': '#0150EB', 'Pathfinder': '#F1375C', 'Kernel': '#FFB236',
-    'Booster': '#339CFD',
+# Provider brand colours, taken from each provider's own site (Nov 2026):
+# dominant saturated colour in their stylesheets, or their stated theme colour.
+# Funds inherit their provider's colour; same-provider siblings take lightness
+# variants, and a per-category pass nudges any two winners that would be hard
+# to tell apart in the ribbon.
+BRAND = {
+    'Milford': '#163959', 'Simplicity': '#FF5B00', 'Generate': '#215F9D',
+    'Fisher Funds': '#00447C', 'Pathfinder': '#E58571', 'Kernel': '#0F5C53',
+    'Booster': '#007ABC', 'OneAnswer': '#006BDE', 'Westpac': '#DA1710',
+    'ASB': '#FDB913', 'Sharesies': '#E50072', 'Pie': '#2B7FDA',
+    'QuayStreet': '#348899', 'MAS': '#003478', 'NZ Funds': '#13294B',
+    'Summer': '#00AEEF', 'Smart': '#29338C', 'GoalsGetter': '#4B2994',
+    'InvestNow': '#009640', 'AMP': '#007DBD', 'SBS Wealth': '#FF6900',
+    'New Zealand Defence Force': '#003D7D',
 }
 PALETTE = ['#00D671', '#E8795A', '#4C6FFF', '#8A5A2B', '#5E6E9E', '#D14FA2',
-           '#2E8B8B', '#C9A227', '#B05BD6', '#0E8577', '#A8323E', '#6B8E23',
-           '#B86B00', '#4169E1', '#8B5F8F', '#2F6F4F']
+           '#2E8B8B', '#C9A227', '#B05BD6']
 
+
+def hex_to_hls(h):
+    import colorsys
+    h = h.lstrip('#')
+    r, g, b = (int(h[i:i+2], 16)/255 for i in (0, 2, 4))
+    return colorsys.rgb_to_hls(r, g, b)
+
+
+def hls_to_hex(h, l, s):
+    import colorsys
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return '#%02X%02X%02X' % (round(r*255), round(g*255), round(b*255))
 
 def short_name(scheme):
     return re.sub(r'\s+KiwiSaver\s+(Superannuation\s+)?(Scheme|Plan)$', '', scheme).strip()
@@ -93,19 +112,52 @@ for cid, clabel in CATS:
 
     cat_seed = seed.get(cid, {})
     funds = {}
-    taken = set(cat_seed.get(f) for f in used_ids if f in cat_seed)
+    prov_seen = {}
+    import colorsys as _cs
     for fid in used_ids:
-        colour = cat_seed.get(fid)
-        if not colour:
-            r = by_id[fid]
-            p = short_name(r['provider'])
-            if p in ANCHORS and ANCHORS[p] not in taken:
-                colour = ANCHORS[p]
-            else:
-                colour = next(c for c in PALETTE if c not in taken)
-            taken.add(colour)
-            print(f"NOTE: new fund {fid} ({display_name(r)}) in {clabel}: assigned {colour}; pin it in leaderboard_colours.json")
-        funds[fid] = {'name': display_name(by_id[fid]), 'colour': colour}
+        r = by_id[fid]
+        pshort = short_name(r['provider'])
+        base = BRAND.get(pshort)
+        if base:
+            k = prov_seen.get(pshort, 0)
+            prov_seen[pshort] = k + 1
+            h, l, s = hex_to_hls(base)
+            steps = [0, 0.20, -0.14, 0.32, -0.24, 0.12]
+            l2 = min(0.84, max(0.16, l + steps[k % len(steps)]))
+            colour = hls_to_hex(h, l2, s)
+        else:
+            colour = cat_seed.get(fid) or next(c for c in PALETTE if c not in funds.values())
+            print(f"NOTE: no brand colour for {pshort} ({fid}); using palette {colour}")
+        funds[fid] = {'name': display_name(r), 'colour': colour}
+
+    # legibility pass: ribbon winners in this category must stay tellable
+    # apart. Greedy, ordered by quarters held: the funds that dominate the
+    # ribbon keep their true brand colour; lesser winners shift.
+    from collections import Counter as _Counter
+    held = _Counter(f for pk, _ in PERIODS for f in rib[pk].split(' '))
+    def _rgb(hx):
+        hx = hx.lstrip('#')
+        return tuple(int(hx[i:i+2], 16) for i in (0, 2, 4))
+    def _dist(a, b):
+        return sum((x-y)**2 for x, y in zip(_rgb(a), _rgb(b))) ** 0.5
+    placed = []
+    for fid, _n in held.most_common():
+        orig = funds[fid]['colour']
+        if all(_dist(orig, p) >= 72 for p in placed):
+            placed.append(orig)
+            continue
+        h, l, s = hex_to_hls(orig)
+        cands = []
+        for dh in (0, 0.03, -0.03, 0.06, -0.06, 0.1, -0.1, 0.15, -0.15):
+            for l2 in [x/100 for x in range(18, 85, 6)]:
+                for s2 in (s, min(1.0, s+0.2), max(0.3, s-0.2)):
+                    c = hls_to_hex((h+dh) % 1.0, l2, s2)
+                    if all(_dist(c, p) >= 72 for p in placed):
+                        cands.append((_dist(c, orig), c))
+        if cands:
+            cands.sort()
+            funds[fid]['colour'] = cands[0][1]
+        placed.append(funds[fid]['colour'])
 
     eligible = int(next(r for r in sub if r['quarter_end'] == latest and r['period_yrs'] == '3')['eligible_funds'])
     notes = {r['fund_id']: r['note'].strip() for r in sub
