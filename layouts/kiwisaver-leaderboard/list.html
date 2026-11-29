@@ -167,7 +167,7 @@ function render() {
       var isChange = i > 0 && seq[i - 1] !== f;
       if (key === "p3" && isChange) changes++;
       var cls = "tick" + (isChange ? " change" : "") + (i === seq.length - 1 ? " latest" : "");
-      return '<div class="' + cls + '" style="background:' + colour(f) + '" title="' + esc(DATA.quarterLabelsFull[i] + ' · ' + fname(f)) + '"></div>';
+      return '<div class="' + cls + '" style="background:' + colour(f) + '" data-tip="' + esc(DATA.quarterLabelsFull[i] + ' · ' + fname(f)) + '" tabindex="0" role="img" aria-label="' + esc(DATA.quarterLabelsFull[i] + ': ' + fname(f)) + '"></div>';
     }).reverse().join("");  /* newest quarter on the left */
     row.innerHTML = '<span class="lab">' + short + '</span><div class="ticks">' + ticks + '</div>';
     ribbon.appendChild(row);
@@ -199,6 +199,30 @@ function render() {
 }
 
 render();
+
+/* instant tooltip on the ribbon ticks */
+var tip = document.createElement("div");
+tip.className = "lb-tip";
+tip.setAttribute("aria-hidden", "true");
+document.body.appendChild(tip);
+var ribbonEl = document.getElementById("ribbon");
+function showTip(el) {
+  var t = el.getAttribute("data-tip");
+  if (!t) return;
+  tip.textContent = t;
+  var r = el.getBoundingClientRect();
+  tip.style.display = "block";
+  var x = r.left + r.width / 2;
+  x = Math.max(70, Math.min(window.innerWidth - 70, x));
+  tip.style.left = x + "px";
+  tip.style.top = (r.top - 10) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+ribbonEl.addEventListener("mouseover", function (e) { if (e.target.classList.contains("tick")) showTip(e.target); });
+ribbonEl.addEventListener("mouseout", hideTip);
+ribbonEl.addEventListener("focusin", function (e) { if (e.target.classList.contains("tick")) showTip(e.target); });
+ribbonEl.addEventListener("focusout", hideTip);
+document.addEventListener("scroll", hideTip, true);
 })();
 </script>
 {{ end }}
