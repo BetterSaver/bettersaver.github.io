@@ -12,7 +12,7 @@ enableRobotsTXT = true
     description = "BetterSaver is a licensed financial advice provider that analyses over 300 KiwiSaver options to help you find the right fund for your goals."
     keywords = "KiwiSaver, KiwiSaver advice, KiwiSaver funds, switch KiwiSaver, financial advice NZ"
 
-    gtm_id = "GTM-NTNKBMS"
+    gtm_id = "GTM-KMX2MJK6"
 
     site_logo = "/images/logo.svg"
     
