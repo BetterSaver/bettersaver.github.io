@@ -89,10 +89,19 @@
 <section class="scheme-funds" id="funds">
 <h2 class="rule-head">Every <strong>{{ $prov }}</strong> KiwiSaver fund, rated</h2>
 {{ if gt (len $rated) 0 }}
-<p class="sec-body">{{ if eq (len $rated) 1 }}{{ $prov }}’s only fund with a five-year record {{ if eq (len $above) 1 }}has{{ else }}hasn’t{{ end }} beaten the category average after fees.{{ else }}{{ len $above }} of the {{ len $rated }} {{ $prov }} funds with a five-year record have beaten the category average after fees.{{ end }} Green means the fund beats the average; orange means it trails it. A fund can beat its average and still miss our list if it fails our <a href="{{ $g.how_we_rate_url }}">consistency test</a>.</p>
+<p class="sec-body"><span id="rp-intro" data-prov="{{ $prov }}">{{ if eq (len $rated) 1 }}{{ $prov }}’s only fund with a five-year record {{ if eq (len $above) 1 }}has{{ else }}hasn’t{{ end }} beaten the category average after fees.{{ else }}{{ len $above }} of the {{ len $rated }} {{ $prov }} funds with a five-year record have beaten the category average after fees.{{ end }}</span> Green means the fund beats the average; orange means it trails it. A fund can beat its average and still miss our list if it fails our <a href="{{ $g.how_we_rate_url }}">consistency test</a>.</p>
 {{ end }}
-<div class="ftable-head" aria-hidden="true">
-<span>Fund</span><span>Our rating</span><span>Why</span><span class="num">Fee</span><span class="num">5-yr return</span><span class="num">7-yr</span><span class="num">10-yr</span>
+{{ $has3 := false }}{{ $has7 := false }}{{ $has10 := false }}
+{{ range $funds }}{{ if .ret3_pct }}{{ $has3 = true }}{{ end }}{{ if .ret7_pct }}{{ $has7 = true }}{{ end }}{{ if .ret10_pct }}{{ $has10 = true }}{{ end }}{{ end }}
+{{ $periods := slice }}{{ if $has3 }}{{ $periods = $periods | append "3" }}{{ end }}{{ $periods = $periods | append "5" }}{{ if $has7 }}{{ $periods = $periods | append "7" }}{{ end }}{{ if $has10 }}{{ $periods = $periods | append "10" }}{{ end }}
+{{ if gt (len $periods) 1 }}
+<div class="ret-mob" role="group" aria-label="Return period">
+<span class="ret-mob-lab">Returns over</span>
+{{ range $periods }}<button type="button" class="ret-mob-pill{{ if eq . "5" }} ret-mob-on{{ end }}" data-period="{{ . }}">{{ . }} yr</button>{{ end }}
+</div>
+{{ end }}
+<div class="ftable-head">
+<span aria-hidden="true">Fund</span><span aria-hidden="true">Our rating</span><span aria-hidden="true">Why</span><span class="num" aria-hidden="true">Fee</span><span class="num ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn" id="rp-btn" aria-haspopup="true"><span id="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ret-menu" id="rp-menu">{{ range $periods }}<button type="button" class="ret-opt{{ if eq . "5" }} ret-opt-on{{ end }}" data-period="{{ . }}">{{ . }}-yr return</button>{{ end }}</span>{{ else }}5-yr return{{ end }}</span>
 </div>
 {{ range $cats }}
 {{ $cat := . }}
@@ -119,15 +128,73 @@
 {{ $v.label }}</span>
 <span class="frow-why">{{ $v.reason }}</span>
 <span class="frow-fee num">{{ with $cat.group_avg_fee }}<span class="val-chip {{ if lt $f.fee_pct . }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" . }}</span>{{ else }}{{ printf "%.2f%%" $f.fee_pct }}{{ end }}</span>
-<span class="frow-ret num {{ if not $f.ret5_pct }}ret-na{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}Not yet available{{ end }}</span>
-<span class="frow-x">{{ with $f.ret7_pct }}{{ printf "%.2f%%" . }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
-<span class="frow-x">{{ with $f.ret10_pct }}{{ printf "%.2f%%" . }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
+<span class="frow-ret num {{ if not $f.ret5_pct }}ret-na{{ end }}" data-rp
+ data-r3="{{ with $f.ret3_pct }}{{ printf "%.2f" . }}{{ end }}" data-a3="{{ with $cat.group_avg_ret3 }}{{ printf "%.2f" . }}{{ end }}"
+ data-r5="{{ with $f.ret5_pct }}{{ printf "%.2f" . }}{{ end }}" data-a5="{{ with $cat.group_avg_ret5 }}{{ printf "%.2f" . }}{{ end }}"
+ data-r7="{{ with $f.ret7_pct }}{{ printf "%.2f" . }}{{ end }}" data-a7="{{ with $cat.group_avg_ret7 }}{{ printf "%.2f" . }}{{ end }}"
+ data-r10="{{ with $f.ret10_pct }}{{ printf "%.2f" . }}{{ end }}" data-a10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
 </div>
 {{ end }}
 </details>
 {{ end }}
 {{ end }}
-<p class="table-fine">Fees are total annual fees. Returns are average yearly returns after fees over five years, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Green means better than the five-year category average; orange means behind it. 7 and 10-year returns show where a fund has that much history. Past performance isn't a reliable indicator of future returns.</p>
+<p class="table-fine">Fees are total annual fees. Returns are average yearly returns after fees over <span id="rp-fine">five years</span>, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Green means better than the category average for that period; orange means behind it. Past performance isn't a reliable indicator of future returns.</p>
+
+<script>
+(function () {
+  var rows = document.querySelectorAll('[data-rp]');
+  if (!rows.length) return;
+  var btn = document.getElementById('rp-btn');
+  var words = { '3': 'three years', '5': 'five years', '7': 'seven years', '10': 'ten years' };
+  function apply(period) {
+    var beat = 0, rated = 0;
+    rows.forEach(function (el) {
+      var v = el.getAttribute('data-r' + period);
+      var a = el.getAttribute('data-a' + period);
+      if (!v) { el.innerHTML = '<span class="na">&ndash;</span>'; return; }
+      if (!a) { el.textContent = parseFloat(v).toFixed(2) + '%'; return; }
+      var good = parseFloat(v) > parseFloat(a);
+      rated++; if (good) beat++;
+      el.innerHTML = '<span class="val-chip ' + (good ? 'val-good' : 'val-warn') + '">' + parseFloat(v).toFixed(2) + '%</span><span class="vs-avg">avg ' + parseFloat(a).toFixed(2) + '%</span>';
+    });
+    var head = document.getElementById('rp-head');
+    if (head) head.textContent = period + '-yr return';
+    var fine = document.getElementById('rp-fine');
+    if (fine) fine.textContent = words[period];
+    var intro = document.getElementById('rp-intro');
+    if (intro) {
+      var prov = intro.getAttribute('data-prov');
+      if (rated === 1) {
+        intro.textContent = prov + '\u2019s only fund with a ' + words[period].replace(' years', '-year') + ' record ' + (beat === 1 ? 'has' : 'hasn\u2019t') + ' beaten the category average after fees.';
+      } else {
+        intro.textContent = beat + ' of the ' + rated + ' ' + prov + ' funds with a ' + words[period].replace(' years', '-year') + ' record have beaten the category average after fees.';
+      }
+    }
+    document.querySelectorAll('.ret-opt, .ret-mob-pill').forEach(function (b) {
+      var on = b.getAttribute('data-period') === period;
+      b.classList.toggle('ret-opt-on', on && b.classList.contains('ret-opt'));
+      b.classList.toggle('ret-mob-on', on && b.classList.contains('ret-mob-pill'));
+    });
+  }
+  document.querySelectorAll('.ret-opt, .ret-mob-pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var menu = document.getElementById('rp-menu');
+      if (menu) menu.classList.remove('ret-menu-open');
+      apply(b.getAttribute('data-period'));
+    });
+  });
+  if (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('rp-menu').classList.toggle('ret-menu-open');
+    });
+    document.addEventListener('click', function (e) {
+      var menu = document.getElementById('rp-menu');
+      if (menu && !menu.contains(e.target)) menu.classList.remove('ret-menu-open');
+    });
+  }
+})();
+</script>
 </section>
 
 <section>
