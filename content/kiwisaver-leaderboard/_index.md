@@ -1,4 +1,6 @@
 ---
 title: "The KiwiSaver Leaderboard"
-description: "The top three KiwiSaver funds in every category over 3, 5 and 10 years, from the Disclose Register, refreshed every quarter. Nothing is ever deleted."
+seo:
+  title: "Best performing KiwiSaver funds | The KiwiSaver leaderboard | BetterSaver"
+  description: "Best performing KiwiSaver funds over 3, 5, 7 and 10 years, updated quarterly from the Disclose Register. Top 10yr Growth fund as at 30 September 2026: Simplicity Growth, 9.9% a year."
 ---

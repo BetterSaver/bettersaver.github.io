@@ -1,0 +1,13 @@
+{{ define "head" }}
+{{ partial "head-additions.html" . }}
+{{ partial "leaderboard/style.html" . }}
+{{ end }}
+
+{{ define "header" }}
+{{/* Nav only: the leaderboard carries its own hero, so skip the theme's grey title band. */}}
+<header>{{ partial "site-navigation.html" . }}</header>
+{{ end }}
+
+{{ define "main" }}
+{{ partial "leaderboard/page.html" (dict "page" . "cat" .Params.cat_id) }}
+{{ end }}

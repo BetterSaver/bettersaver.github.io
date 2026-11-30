@@ -138,29 +138,34 @@ enableRobotsTXT = true
     weight = 4
 
     [[menus.footer_left]]
+    name = "KiwiSaver leaderboard"
+    url = "/kiwisaver-leaderboard/"
+    weight = 5
+
+    [[menus.footer_left]]
     name = "How to join KiwiSaver"
     url = "/pages/how-to-join-kiwisaver/"
-    weight = 5
+    weight = 6
 
     [[menus.footer_left]]
     name = "How to change KiwiSaver"
     url = "/pages/how-to-change-your-kiwisaver-provider/"
-    weight = 6
+    weight = 7
 
     [[menus.footer_left]]
     name = "About us"
     url = "/pages/about/"
-    weight = 7
+    weight = 8
 
     [[menus.footer_left]]
     name = "Financial tips"
     url = "/financial-tips/"
-    weight = 8
+    weight = 9
 
     [[menus.footer_left]]
     name = "My account"
     url = "gets-injected-in-page"
-    weight = 9
+    weight = 10
 
     # footer right
     [[menus.footer_right]]
