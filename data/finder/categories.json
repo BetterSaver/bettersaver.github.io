@@ -1,0 +1,68 @@
+[
+ {
+  "risk_type": "aggressive",
+  "label": "Aggressive",
+  "fund_count": 46,
+  "group_avg_ret5": 7.51,
+  "group_avg_fee": 1.15,
+  "group_avg_ret3": 15.62,
+  "group_avg_ret7": 9.34,
+  "group_avg_ret10": 9.69,
+  "group_avg_vol": 10.94
+ },
+ {
+  "risk_type": "growth",
+  "label": "Growth",
+  "fund_count": 51,
+  "group_avg_ret5": 6.17,
+  "group_avg_fee": 1.04,
+  "group_avg_ret3": 12.51,
+  "group_avg_ret7": 7.92,
+  "group_avg_ret10": 8.5,
+  "group_avg_vol": 9.08
+ },
+ {
+  "risk_type": "balanced",
+  "label": "Balanced",
+  "fund_count": 66,
+  "group_avg_ret5": 4.91,
+  "group_avg_fee": 0.85,
+  "group_avg_ret3": 10.32,
+  "group_avg_ret7": 5.74,
+  "group_avg_ret10": 6.2,
+  "group_avg_vol": 6.71
+ },
+ {
+  "risk_type": "conservative",
+  "label": "Conservative",
+  "fund_count": 46,
+  "group_avg_ret5": 2.86,
+  "group_avg_fee": 0.69,
+  "group_avg_ret3": 6.58,
+  "group_avg_ret7": 3.23,
+  "group_avg_ret10": 3.82,
+  "group_avg_vol": 4.5
+ },
+ {
+  "risk_type": "defensive",
+  "label": "Defensive",
+  "fund_count": 52,
+  "group_avg_ret5": 2.11,
+  "group_avg_fee": 0.54,
+  "group_avg_ret3": 4.31,
+  "group_avg_ret7": 2.01,
+  "group_avg_ret10": 2.21,
+  "group_avg_vol": 2.82
+ },
+ {
+  "risk_type": "other",
+  "label": "Other",
+  "fund_count": 148,
+  "group_avg_ret5": null,
+  "group_avg_fee": null,
+  "group_avg_ret3": null,
+  "group_avg_ret7": null,
+  "group_avg_ret10": null,
+  "group_avg_vol": null
+ }
+]
