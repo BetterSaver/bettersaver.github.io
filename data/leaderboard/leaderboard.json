@@ -1,10 +1,10 @@
 {
  "asOf": "2026-09-30",
- "quarters": 24,
- "firstQuarter": {
-  "q": 4,
-  "year": 2020
- },
+ "asOfLabel": "30 September 2026",
+ "published": "2026-10-15",
+ "publishedLabel": "15 October 2026",
+ "nextUpdateLabel": "mid January 2027",
+ "attribution": "KiwiSaver fund data from the Disclose Register, supplied by Morningstar.",
  "quarterLabels": [
   "Q4 20",
   "Q1 21",
@@ -57,67 +57,70 @@
   "Q2 2026",
   "Q3 2026"
  ],
+ "sinceLabel": "December 2020",
+ "crown_count": 49,
+ "faq_changes": 10,
  "categories": [
   {
    "id": "def",
    "label": "Defensive",
-   "eligible": 46,
+   "slug": "defensive",
    "funds": {
-    "FND2177": {
-     "name": "OneAnswer NZ Fixed Interest",
-     "colour": "#006BDE"
-    },
-    "FND1579": {
-     "name": "NZ Funds Income Strategy",
-     "colour": "#13294B"
-    },
-    "FND1191": {
-     "name": "Summer Global Fixed Interest",
-     "colour": "#00B2F5"
-    },
-    "FND2472": {
-     "name": "Smart Overseas Bonds",
-     "colour": "#7A1FD6"
-    },
     "FND339": {
      "name": "Westpac Cash",
-     "colour": "#DA1710"
-    },
-    "FND9386": {
-     "name": "GoalsGetter Amova NZ Cash",
-     "colour": "#4B2994"
-    },
-    "FND480": {
-     "name": "QuayStreet Fixed Interest",
-     "colour": "#348899"
-    },
-    "FND20538": {
-     "name": "InvestNow Harbour NZ Core Fixed Interest",
-     "colour": "#009640"
-    },
-    "FND9387": {
-     "name": "GoalsGetter Amova NZ Corporate Bond",
-     "colour": "#7B54CF"
-    },
-    "FND20532": {
-     "name": "InvestNow Mercer Macquarie NZ Fixed Interest",
-     "colour": "#00FC6C"
-    },
-    "FND2463": {
-     "name": "Smart NZ Bonds",
-     "colour": "#4F5CCC"
-    },
-    "FND1153": {
-     "name": "MAS Cash",
-     "colour": "#003478"
+     "colour": "#B05BD6"
     },
     "FND550": {
      "name": "Fisher Funds Cash",
-     "colour": "#003899"
+     "colour": "#0150EB"
+    },
+    "FND2177": {
+     "name": "OneAnswer NZ Fixed Interest",
+     "colour": "#E8795A"
+    },
+    "FND1579": {
+     "name": "NZ Funds Income Strategy",
+     "colour": "#8A5A2B"
+    },
+    "FND1191": {
+     "name": "Summer Global Fixed Interest",
+     "colour": "#2E8B8B"
+    },
+    "FND2472": {
+     "name": "Smart Overseas Bonds",
+     "colour": "#242E54"
+    },
+    "FND9386": {
+     "name": "GoalsGetter Amova NZ Cash",
+     "colour": "#7DBEFF"
+    },
+    "FND480": {
+     "name": "QuayStreet Fixed Interest",
+     "colour": "#4C6FFF"
+    },
+    "FND20538": {
+     "name": "InvestNow Harbour NZ Core Fixed Interest",
+     "colour": "#C9A227"
+    },
+    "FND2463": {
+     "name": "Smart NZ Bonds",
+     "colour": "#00D671"
     },
     "FND2473": {
      "name": "Smart Overseas Non Govt Bd",
-     "colour": "#9450A5"
+     "colour": "#D14FA2"
+    },
+    "FND9387": {
+     "name": "GoalsGetter Amova NZ Corporate Bond",
+     "colour": "#5E6E9E"
+    },
+    "FND20532": {
+     "name": "InvestNow Mercer Macquarie NZ Fixed Interest",
+     "colour": "#783CF0"
+    },
+    "FND1153": {
+     "name": "MAS Cash",
+     "colour": "#00A356"
     }
    },
    "pods": {
@@ -155,23 +158,6 @@
       0.25
      ]
     ],
-    "p7": [
-     [
-      "FND9386",
-      3.08,
-      0.4
-     ],
-     [
-      "FND339",
-      3.08,
-      0.25
-     ],
-     [
-      "FND1153",
-      3.07,
-      0.25
-     ]
-    ],
     "p10": [
      [
       "FND2463",
@@ -188,75 +174,107 @@
       2.92,
       0.47
      ]
+    ],
+    "p7": [
+     [
+      "FND9386",
+      3.08,
+      0.4
+     ],
+     [
+      "FND339",
+      3.08,
+      0.25
+     ],
+     [
+      "FND1153",
+      3.07,
+      0.25
+     ]
     ]
    },
    "rib": {
     "p3": "FND2177 FND1579 FND1579 FND1191 FND2472 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND339 FND9386 FND9386 FND9386 FND9386 FND1579 FND9386 FND480 FND480 FND20538 FND20538 FND20538 FND20538",
     "p5": "FND2472 FND1579 FND2463 FND2463 FND2463 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND9386 FND9386 FND9386 FND1579 FND339 FND339 FND339 FND339 FND339 FND339",
-    "p7": "FND2463 FND2463 FND2463 FND2472 FND2463 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND550 FND1579 FND1579 FND550 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND9386 FND9386 FND9386",
-    "p10": "FND2473 FND2473 FND2473 FND2473 FND2473 FND1579 FND1579 FND1579 FND1579 FND2463 FND2463 FND2463 FND2463 FND2463 FND2463 FND2463 FND2463 FND480 FND1579 FND1579 FND1579 FND480 FND480 FND2463"
+    "p10": "FND2473 FND2473 FND2473 FND2473 FND2473 FND1579 FND1579 FND1579 FND1579 FND2463 FND2463 FND2463 FND2463 FND2463 FND2463 FND2463 FND2463 FND480 FND1579 FND1579 FND1579 FND480 FND480 FND2463",
+    "p7": "FND2463 FND2463 FND2463 FND2472 FND2463 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND550 FND1579 FND1579 FND550 FND1579 FND1579 FND1579 FND1579 FND1579 FND1579 FND9386 FND9386 FND9386"
+   },
+   "st": {
+    "chg": 10,
+    "hold": 8,
+    "cad": 7
+   },
+   "sentences": {
+    "commentary": "Since December 2020 the 3 year #1 in Defensive has changed 10 times and been held by 8 different funds, a new name at the top roughly every 7 months. Last year's 3 year #1, QuayStreet Fixed Interest, today ranks 7th of 47 defensive funds.",
+    "cherry": "InvestNow Harbour NZ Core Fixed Interest tops the 3 year table. Westpac Cash tops the 5 year table. GoalsGetter Amova NZ Cash tops the 7 year table. Smart NZ Bonds tops the 10 year table.",
+    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Defensive funds: InvestNow Harbour NZ Core Fixed Interest tops the 3 year table. Westpac Cash tops the 5 year table. GoalsGetter Amova NZ Cash tops the 7 year table. Smart NZ Bonds tops the 10 year table. Ask again next quarter.",
+    "seo_line": "As at 30 September 2026, the highest returning Defensive fund over 10 years was Smart NZ Bonds at 3.0% a year after fees. Over 3 years it was InvestNow Harbour NZ Core Fixed Interest at 7.5%."
+   },
+   "meta": {
+    "title": "Best performing Defensive KiwiSaver funds | BetterSaver",
+    "description": "The best performing Defensive KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top defensive fund over 10 years was Smart NZ Bonds at 3.0% a year after fees."
    }
   },
   {
    "id": "con",
    "label": "Conservative",
-   "eligible": 41,
+   "slug": "conservative",
    "funds": {
     "FND695": {
      "name": "Simplicity Conservative",
-     "colour": "#FF5B00"
-    },
-    "FND2174": {
-     "name": "OneAnswer Conservative Balanced",
-     "colour": "#006BDE"
+     "colour": "#00A356"
     },
     "FND14932": {
      "name": "Pathfinder Conservative",
-     "colour": "#E58571"
-    },
-    "FND827": {
-     "name": "QuayStreet Income",
-     "colour": "#348899"
+     "colour": "#F1375C"
     },
     "FND1276": {
      "name": "Booster Capital Guaranteed",
-     "colour": "#00B8B6"
-    },
-    "FND825": {
-     "name": "QuayStreet Conservative",
-     "colour": "#67BBCC"
-    },
-    "FND20408": {
-     "name": "InvestNow Milford Conservative",
-     "colour": "#009640"
+     "colour": "#339CFD"
     },
     "FND1289": {
      "name": "Booster Asset Class Conservative",
-     "colour": "#23B2FF"
-    },
-    "FND36390": {
-     "name": "InvestNow Fisher Funds Conservative",
-     "colour": "#00FC6C"
-    },
-    "FND529": {
-     "name": "ASB Conservative",
-     "colour": "#FDB913"
-    },
-    "FND41804": {
-     "name": "Sharesies Smartshares Conservative",
-     "colour": "#E50072"
+     "colour": "#8A5A2B"
     },
     "FND747": {
      "name": "Milford Conservative",
-     "colour": "#163959"
+     "colour": "#783CF0"
     },
     "FND553": {
      "name": "Fisher Funds Core Conservative",
-     "colour": "#080099"
+     "colour": "#C9A227"
+    },
+    "FND2174": {
+     "name": "OneAnswer Conservative Balanced",
+     "colour": "#5E6E9E"
+    },
+    "FND827": {
+     "name": "QuayStreet Income",
+     "colour": "#242E54"
+    },
+    "FND825": {
+     "name": "QuayStreet Conservative",
+     "colour": "#D14FA2"
+    },
+    "FND20408": {
+     "name": "InvestNow Milford Conservative",
+     "colour": "#0150EB"
+    },
+    "FND36390": {
+     "name": "InvestNow Fisher Funds Conservative",
+     "colour": "#7DBEFF"
+    },
+    "FND529": {
+     "name": "ASB Conservative",
+     "colour": "#E8795A"
     },
     "FND2477": {
      "name": "Smart Conservative",
-     "colour": "#313CA6"
+     "colour": "#4C6FFF"
+    },
+    "FND41804": {
+     "name": "Sharesies Smartshares Conservative",
+     "colour": "#2E8B8B"
     }
    },
    "pods": {
@@ -294,23 +312,6 @@
       0.91
      ]
     ],
-    "p7": [
-     [
-      "FND825",
-      4.23,
-      0.75
-     ],
-     [
-      "FND2477",
-      3.89,
-      0.57
-     ],
-     [
-      "FND14932",
-      3.81,
-      1.17
-     ]
-    ],
     "p10": [
      [
       "FND825",
@@ -327,51 +328,83 @@
       4.43,
       0.72
      ]
+    ],
+    "p7": [
+     [
+      "FND825",
+      4.23,
+      0.75
+     ],
+     [
+      "FND2477",
+      3.89,
+      0.57
+     ],
+     [
+      "FND14932",
+      3.81,
+      1.17
+     ]
     ]
    },
    "rib": {
     "p3": "FND695 FND2174 FND2174 FND2174 FND2174 FND2174 FND14932 FND14932 FND14932 FND827 FND14932 FND827 FND827 FND14932 FND1276 FND827 FND825 FND825 FND20408 FND1289 FND36390 FND36390 FND36390 FND529",
     "p5": "FND747 FND747 FND2174 FND2174 FND2174 FND2174 FND2174 FND827 FND827 FND827 FND827 FND827 FND2174 FND553 FND14932 FND14932 FND14932 FND2477 FND825 FND825 FND825 FND825 FND825 FND825",
-    "p7": "FND747 FND747 FND747 FND747 FND2174 FND2174 FND2477 FND747 FND747 FND747 FND747 FND827 FND2174 FND747 FND825 FND747 FND825 FND747 FND747 FND825 FND2174 FND825 FND825 FND825",
-    "p10": "FND2174 FND2174 FND2174 FND2174 FND2174 FND2174 FND2174 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND2477 FND825"
+    "p10": "FND2174 FND2174 FND2174 FND2174 FND2174 FND2174 FND2174 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND747 FND2477 FND825",
+    "p7": "FND747 FND747 FND747 FND747 FND2174 FND2174 FND2477 FND747 FND747 FND747 FND747 FND827 FND2174 FND747 FND825 FND747 FND825 FND747 FND747 FND825 FND2174 FND825 FND825 FND825"
+   },
+   "st": {
+    "chg": 13,
+    "hold": 10,
+    "cad": 5
+   },
+   "sentences": {
+    "commentary": "Since December 2020 the 3 year #1 in Conservative has changed 13 times and been held by 10 different funds, a new name at the top roughly every 5 months. Last year's 3 year #1, Booster Asset Class Conservative, today ranks 10th of 41 conservative funds.",
+    "cherry": "ASB Conservative tops the 3 year table. QuayStreet Conservative tops the 5, 7 and 10 year tables.",
+    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Conservative funds: ASB Conservative tops the 3 year table. QuayStreet Conservative tops the 5, 7 and 10 year tables. Ask again next quarter.",
+    "seo_line": "As at 30 September 2026, the highest returning Conservative fund over 10 years was QuayStreet Conservative at 4.6% a year after fees. Over 3 years it was ASB Conservative at 7.8%."
+   },
+   "meta": {
+    "title": "Best performing Conservative KiwiSaver funds | BetterSaver",
+    "description": "The best performing Conservative KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top conservative fund over 10 years was QuayStreet Conservative at 4.6% a year after fees."
    }
   },
   {
    "id": "bal",
    "label": "Balanced",
-   "eligible": 56,
+   "slug": "balanced",
    "funds": {
     "FND748": {
      "name": "Milford Balanced",
-     "colour": "#163959"
-    },
-    "FND2458": {
-     "name": "Smart Ethica",
-     "colour": "#313CA6"
-    },
-    "FND10585": {
-     "name": "Pie Balanced",
-     "colour": "#2085F4"
+     "colour": "#783CF0"
     },
     "FND14931": {
      "name": "Pathfinder Balanced",
-     "colour": "#E58571"
-    },
-    "FND823": {
-     "name": "QuayStreet Balanced",
-     "colour": "#348899"
-    },
-    "FND824": {
-     "name": "QuayStreet Socially Responsible Investment",
-     "colour": "#67BBCC"
+     "colour": "#F1375C"
     },
     "FND40599": {
      "name": "Kernel Balanced",
-     "colour": "#15844F"
+     "colour": "#FFB236"
+    },
+    "FND2458": {
+     "name": "Smart Ethica",
+     "colour": "#8A5A2B"
+    },
+    "FND10585": {
+     "name": "Pie Balanced",
+     "colour": "#2E8B8B"
+    },
+    "FND823": {
+     "name": "QuayStreet Balanced",
+     "colour": "#0150EB"
+    },
+    "FND824": {
+     "name": "QuayStreet Socially Responsible Investment",
+     "colour": "#242E54"
     },
     "FND531": {
      "name": "ASB Balanced",
-     "colour": "#FDB913"
+     "colour": "#7DBEFF"
     }
    },
    "pods": {
@@ -409,23 +442,6 @@
       0.65
      ]
     ],
-    "p7": [
-     [
-      "FND823",
-      8.32,
-      1.0
-     ],
-     [
-      "FND824",
-      8.0,
-      1.0
-     ],
-     [
-      "FND14931",
-      7.58,
-      1.3
-     ]
-    ],
     "p10": [
      [
       "FND823",
@@ -442,55 +458,87 @@
       7.72,
       1.0
      ]
+    ],
+    "p7": [
+     [
+      "FND823",
+      8.32,
+      1.0
+     ],
+     [
+      "FND824",
+      8.0,
+      1.0
+     ],
+     [
+      "FND14931",
+      7.58,
+      1.3
+     ]
     ]
    },
    "rib": {
     "p3": "FND748 FND2458 FND2458 FND10585 FND2458 FND748 FND14931 FND14931 FND748 FND748 FND14931 FND823 FND823 FND823 FND823 FND823 FND824 FND824 FND824 FND824 FND824 FND40599 FND40599 FND40599",
     "p5": "FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND14931 FND14931 FND823 FND748 FND824 FND823 FND823 FND823 FND823 FND823",
-    "p7": "FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND823 FND748 FND748 FND824 FND824 FND823 FND823 FND823",
-    "p10": "FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND823 FND748 FND823"
+    "p10": "FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND823 FND748 FND823",
+    "p7": "FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND748 FND823 FND748 FND748 FND824 FND824 FND823 FND823 FND823"
+   },
+   "st": {
+    "chg": 10,
+    "hold": 7,
+    "cad": 7
+   },
+   "sentences": {
+    "commentary": "Since December 2020 the 3 year #1 in Balanced has changed 10 times and been held by 7 different funds, a new name at the top roughly every 7 months. Last year's 3 year #1, QuayStreet Socially Responsible Investment, today ranks 2nd of 56 balanced funds.",
+    "cherry": "Kernel Balanced tops the 3 year table. QuayStreet Balanced tops the 5, 7 and 10 year tables.",
+    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Balanced funds: Kernel Balanced tops the 3 year table. QuayStreet Balanced tops the 5, 7 and 10 year tables. Ask again next quarter.",
+    "seo_line": "As at 30 September 2026, the highest returning Balanced fund over 10 years was QuayStreet Balanced at 8.1% a year after fees. Over 3 years it was Kernel Balanced at 13.4%."
+   },
+   "meta": {
+    "title": "Best performing Balanced KiwiSaver funds | BetterSaver",
+    "description": "The best performing Balanced KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top balanced fund over 10 years was QuayStreet Balanced at 8.1% a year after fees."
    }
   },
   {
    "id": "gro",
    "label": "Growth",
-   "eligible": 40,
+   "slug": "growth",
    "funds": {
-    "FND927": {
-     "name": "Generate Growth",
-     "colour": "#0E40AA"
-    },
     "FND750": {
      "name": "Milford Active Growth",
-     "colour": "#163959"
-    },
-    "FND10586": {
-     "name": "Pie Growth",
-     "colour": "#3769DC"
-    },
-    "FND14930": {
-     "name": "Pathfinder Growth",
-     "colour": "#E58571"
-    },
-    "FND826": {
-     "name": "QuayStreet Growth",
-     "colour": "#348899"
+     "colour": "#783CF0"
     },
     "FND697": {
      "name": "Simplicity Growth",
-     "colour": "#FF5B00"
+     "colour": "#00A356"
+    },
+    "FND14930": {
+     "name": "Pathfinder Growth",
+     "colour": "#F1375C"
+    },
+    "FND10586": {
+     "name": "Pie Growth",
+     "colour": "#C9A227"
+    },
+    "FND826": {
+     "name": "QuayStreet Growth",
+     "colour": "#5E6E9E"
     },
     "FND135": {
      "name": "AMP Growth",
-     "colour": "#00B8B4"
+     "colour": "#0150EB"
     },
     "FND1160": {
      "name": "MAS Growth",
-     "colour": "#003478"
+     "colour": "#242E54"
     },
     "FND42062": {
      "name": "SBS Wealth Lifestages Growth Option",
-     "colour": "#FF6900"
+     "colour": "#7DBEFF"
+    },
+    "FND927": {
+     "name": "Generate Growth",
+     "colour": "#8A5A2B"
     }
    },
    "pods": {
@@ -528,23 +576,6 @@
       1.17
      ]
     ],
-    "p7": [
-     [
-      "FND826",
-      10.12,
-      1.25
-     ],
-     [
-      "FND14930",
-      9.96,
-      1.35
-     ],
-     [
-      "FND697",
-      9.3,
-      0.24
-     ]
-    ],
     "p10": [
      [
       "FND697",
@@ -561,67 +592,99 @@
       9.68,
       1.05
      ]
+    ],
+    "p7": [
+     [
+      "FND826",
+      10.12,
+      1.25
+     ],
+     [
+      "FND14930",
+      9.96,
+      1.35
+     ],
+     [
+      "FND697",
+      9.3,
+      0.24
+     ]
     ]
    },
    "rib": {
     "p3": "FND927 FND750 FND750 FND10586 FND10586 FND750 FND14930 FND14930 FND14930 FND750 FND750 FND750 FND826 FND826 FND826 FND826 FND826 FND826 FND826 FND697 FND826 FND826 FND135 FND697",
     "p5": "FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND14930 FND14930 FND14930 FND750 FND750 FND826 FND826 FND826 FND826 FND826",
-    "p7": "FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND826 FND14930 FND826",
-    "p10": "FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND697"
+    "p10": "FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND697",
+    "p7": "FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND750 FND826 FND14930 FND826"
+   },
+   "st": {
+    "chg": 10,
+    "hold": 7,
+    "cad": 7
+   },
+   "sentences": {
+    "commentary": "Since December 2020 the 3 year #1 in Growth has changed 10 times and been held by 7 different funds, a new name at the top roughly every 7 months. Last year's 3 year #1, Simplicity Growth, today ranks 1st of 40 growth funds, still on top, for now.",
+    "cherry": "Simplicity Growth tops the 3 and 10 year tables. QuayStreet Growth tops the 5 and 7 year tables.",
+    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Growth funds: Simplicity Growth tops the 3 and 10 year tables. QuayStreet Growth tops the 5 and 7 year tables. Ask again next quarter.",
+    "seo_line": "As at 30 September 2026, the highest returning Growth fund over 10 years was Simplicity Growth at 9.9% a year after fees. Over 3 years it was Simplicity Growth at 15.5%."
+   },
+   "meta": {
+    "title": "Best performing Growth KiwiSaver funds | BetterSaver",
+    "description": "The best performing Growth KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top growth fund over 10 years was Simplicity Growth at 9.9% a year after fees."
    }
   },
   {
    "id": "agg",
    "label": "Aggressive",
-   "eligible": 28,
+   "slug": "aggressive",
    "funds": {
     "FND1286": {
      "name": "Booster Geared Growth",
-     "colour": "#007ABC"
-    },
-    "FND1583": {
-     "name": "NZ Funds Growth Strategy",
-     "colour": "#13294B"
+     "colour": "#339CFD"
     },
     "FND15503": {
      "name": "Milford Aggressive",
-     "colour": "#1E5F7B"
+     "colour": "#783CF0"
     },
     "FND1290": {
      "name": "Booster Asset Class Growth",
-     "colour": "#14ADFF"
-    },
-    "FND2926": {
-     "name": "SBS Wealth High Growth",
-     "colour": "#FF6900"
+     "colour": "#E8795A"
     },
     "FND928": {
      "name": "Generate Focused Growth",
-     "colour": "#5563BF"
+     "colour": "#8A5A2B"
     },
     "FND37625": {
      "name": "Kernel High Growth",
-     "colour": "#11692A"
+     "colour": "#2E8B8B"
     },
     "FND37523": {
      "name": "Booster Socially Responsible Geared Growth",
-     "colour": "#121AA5"
-    },
-    "FND1162": {
-     "name": "MAS Global Equities",
-     "colour": "#5600B8"
+     "colour": "#242E54"
     },
     "FND1288": {
      "name": "Booster Socially Responsible High Growth",
-     "colour": "#60C7FF"
+     "colour": "#D14FA2"
+    },
+    "FND1583": {
+     "name": "NZ Funds Growth Strategy",
+     "colour": "#C9A227"
+    },
+    "FND2926": {
+     "name": "SBS Wealth High Growth",
+     "colour": "#00D671"
     },
     "FND42061": {
      "name": "SBS Wealth Lifestages Aggressive Option",
-     "colour": "#FFA566"
+     "colour": "#0150EB"
+    },
+    "FND1162": {
+     "name": "MAS Global Equities",
+     "colour": "#7DBEFF"
     },
     "FND38": {
      "name": "New Zealand Defence Force Shares",
-     "colour": "#003D7D"
+     "colour": "#4C6FFF"
     }
    },
    "pods": {
@@ -659,23 +722,6 @@
       0.88
      ]
     ],
-    "p7": [
-     [
-      "FND1162",
-      11.31,
-      0.98
-     ],
-     [
-      "FND15503",
-      11.0,
-      1.15
-     ],
-     [
-      "FND1286",
-      10.72,
-      1.41
-     ]
-    ],
     "p10": [
      [
       "FND1162",
@@ -692,13 +738,45 @@
       10.66,
       1.27
      ]
+    ],
+    "p7": [
+     [
+      "FND1162",
+      11.31,
+      0.98
+     ],
+     [
+      "FND15503",
+      11.0,
+      1.15
+     ],
+     [
+      "FND1286",
+      10.72,
+      1.41
+     ]
     ]
    },
    "rib": {
     "p3": "FND1286 FND1583 FND1583 FND1583 FND1286 FND1583 FND1583 FND1583 FND15503 FND15503 FND15503 FND1290 FND15503 FND15503 FND2926 FND2926 FND928 FND37625 FND37523 FND37523 FND37523 FND37625 FND37625 FND37625",
     "p5": "FND1286 FND1583 FND1583 FND1583 FND1286 FND1286 FND1583 FND1583 FND1288 FND1286 FND1288 FND1288 FND1286 FND1288 FND15503 FND15503 FND15503 FND15503 FND15503 FND1290 FND42061 FND2926 FND42061 FND42061",
-    "p7": "FND1286 FND1583 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1288 FND1286 FND1286 FND1286 FND1286 FND1162",
-    "p10": "FND1286 FND1583 FND1583 FND1583 FND1286 FND1286 FND1583 FND1583 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1162"
+    "p10": "FND1286 FND1583 FND1583 FND1583 FND1286 FND1286 FND1583 FND1583 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1162",
+    "p7": "FND1286 FND1583 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1286 FND1288 FND1286 FND1286 FND1286 FND1286 FND1162"
+   },
+   "st": {
+    "chg": 11,
+    "hold": 8,
+    "cad": 6
+   },
+   "sentences": {
+    "commentary": "Since December 2020 the 3 year #1 in Aggressive has changed 11 times and been held by 8 different funds, a new name at the top roughly every 6 months. Last year's 3 year #1, Booster Socially Responsible Geared Growth, today ranks 2nd of 28 aggressive funds.",
+    "cherry": "Kernel High Growth tops the 3 year table. SBS Wealth Lifestages Aggressive Option tops the 5 year table. MAS Global Equities tops the 7 and 10 year tables.",
+    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Aggressive funds: Kernel High Growth tops the 3 year table. SBS Wealth Lifestages Aggressive Option tops the 5 year table. MAS Global Equities tops the 7 and 10 year tables. Ask again next quarter.",
+    "seo_line": "As at 30 September 2026, the highest returning Aggressive fund over 10 years was MAS Global Equities at 11.7% a year after fees. Over 3 years it was Kernel High Growth at 19.0%."
+   },
+   "meta": {
+    "title": "Best performing Aggressive KiwiSaver funds | BetterSaver",
+    "description": "The best performing Aggressive KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top aggressive fund over 10 years was MAS Global Equities at 11.7% a year after fees."
    }
   }
  ]

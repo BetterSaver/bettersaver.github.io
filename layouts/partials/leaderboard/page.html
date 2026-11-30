@@ -1,0 +1,276 @@
+{{- /* The Leaderboard, one full page per category (leaderboard-notes_2 + the
+     leaderboard_2.html reference, post marketing review). Server-rendered:
+     every sentence, table and FAQ answer is computed at build time by
+     scripts/import_leaderboard.py and printed here, so crawlers get words,
+     not a colour chart. Category selection is per-URL (index = Growth,
+     /kiwisaver-leaderboard/[category]/ for the rest), which also satisfies
+     "all five categories exist in HTML". Joe's calls (30 Nov): AE stays out
+     of the Growth record, ribbon runs oldest left to newest right, contract
+     colours, real 7yr history row. JS is cosmetic only: instant tooltips and
+     the 7-day new-quarter pulse. */ -}}
+{{ $page := .page }}
+{{ $catId := .cat }}
+{{ $d := site.Data.leaderboard.leaderboard }}
+{{ $cat := dict }}{{ range $d.categories }}{{ if eq .id $catId }}{{ $cat = . }}{{ end }}{{ end }}
+{{ $F := $cat.funds }}
+{{ $S := $cat.sentences }}
+{{ $catWord := lower $cat.label }}
+{{ $isIndex := eq $catId "gro" }}
+{{ $dots := dict "def" "#99CCFF" "con" "#7DBEFF" "bal" "#339CFD" "gro" "#0150EB" "agg" "#F1375C" }}
+{{ $periods := slice (dict "k" "p3" "long" "3 years" "short" "3 yr") (dict "k" "p5" "long" "5 years" "short" "5 yr") (dict "k" "p7" "long" "7 years" "short" "7 yr") (dict "k" "p10" "long" "10 years" "short" "10 yr") }}
+
+<div class="lb-scope">
+
+<section class="lb-hero">
+<div class="lb-hero-copy">
+<p class="lb-eyebrow">The KiwiSaver leaderboard</p>
+{{ if $isIndex }}
+<h1 class="serif">The best performing KiwiSaver funds right now, and why you shouldn&rsquo;t pick from this list.</h1>
+<p class="lead">The top three KiwiSaver funds by returns in each fund type, over 3, 5, 7 and 10 years, from the official Disclose Register and updated every quarter. Like any leaderboard, it shows who&rsquo;s ahead right now. Who&rsquo;s ahead depends on the timeframe you look at, and it changes over time. Which fund is right for you is a different question.</p>
+{{ else }}
+<h1 class="serif">The best performing {{ $catWord }} KiwiSaver funds right now, and why you shouldn&rsquo;t pick from this list.</h1>
+<p class="lead">The top three {{ $catWord }} KiwiSaver funds by returns over 3, 5, 7 and 10 years, from the official Disclose Register and updated every quarter. Like any leaderboard, it shows who&rsquo;s ahead right now. Who&rsquo;s ahead depends on the timeframe you look at, and it changes over time. Which fund is right for you is a different question.</p>
+{{ end }}
+<div><a href="#record" class="pill-btn navy">See the record</a></div>
+<a href="/pages/how-we-analyse/" class="text-link">How we analyse KiwiSaver schemes</a>
+<p class="meta">Last updated: {{ $d.publishedLabel }}. Next update: {{ $d.nextUpdateLabel }}.</p>
+</div>
+<div class="lb-hero-art" aria-hidden="true"></div>
+</section>
+
+<section class="band">
+<h2 class="serif">Someone is always #1. <span class="faint">Who it is depends on when you look.</span></h2>
+<p>Below: who has held #1 every quarter since {{ $d.sinceLabel }}.</p>
+</section>
+
+<main id="record">
+<section class="white">
+<div class="lb-wrap section-head">
+<p class="eyebrow">The podium</p>
+<h2 class="serif">The podium right now: the top 3 KiwiSaver funds by returns</h2>
+<p class="sub">Over 3, 5, 7 and 10 years, after fees, to {{ $d.asOfLabel }}</p>
+<p class="defn">&ldquo;Best performing&rdquo; here means the highest average yearly return after fees over each timeframe, exactly as published to the Disclose Register. It&rsquo;s a measure of the past, not a forecast. It doesn&rsquo;t capture how much a fund rose and fell along the way, how it behaves in a downturn, or whether its risk level suits the date you&rsquo;ll actually need the money. That&rsquo;s also why every table shows the fee beside the return.</p>
+<p class="commentary">{{ $S.commentary }}</p>
+<nav class="cat-pills" aria-label="KiwiSaver fund category">
+{{ range $d.categories }}
+<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
+{{ end }}
+</nav>
+<div class="podium">
+{{ range $p := $periods }}
+<div class="podium-col">
+<div class="col-head"><span class="period serif">{{ $p.long }}</span><span class="note">annualised, after fees</span></div>
+{{ range $i, $row := index $cat.pods $p.k }}
+{{ $f := index $F (index $row 0) }}
+<div class="fund-row{{ if eq $i 0 }} first{{ end }}">
+<span class="rank">{{ add $i 1 }}</span>
+<span class="bar" style="background:{{ $f.colour }}"></span>
+<span class="name">{{ $f.name }}</span>
+<span class="nums"><span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }} fee</span></span>
+</div>
+{{ end }}
+</div>
+{{ end }}
+</div>
+<p class="lb-disclaimer">Returns are after fees and before tax, to {{ $d.asOfLabel }}, from the Disclose Register. Past performance is not a reliable indicator of future performance. A fund appears in a table only once it has the full 3, 5, 7 or 10 years of returns behind it.</p>
+</div>
+</section>
+
+<div class="lb-wrap finder">
+<div class="finder-card">
+<div class="finder-copy">
+<h3 class="serif">Can&rsquo;t see your fund here?</h3>
+<p>Two likely reasons. It hasn&rsquo;t made a top three, or it isn&rsquo;t old enough yet: a fund only enters a table once it has the full 3, 5, 7 or 10 years of returns behind it. Being new isn&rsquo;t a verdict. Neither is being #1. Every fund, whatever its age, is in our Fund Finder.</p>
+</div>
+<a href="/kiwisaver-funds/" class="pill-btn outline-neutral">Look it up in Fund Finder</a>
+</div>
+</div>
+
+<section class="lavender">
+<div class="lb-wrap section-head">
+<p class="eyebrow">The record</p>
+<h2 class="serif">Who has held #1 in {{ $cat.label }}, every quarter since 2020</h2>
+<p class="defn mid">Each block is one quarter. Each colour is a different fund. When the colour changes, a new fund has taken the #1 spot. Today&rsquo;s #1 shows who has done best recently. It can&rsquo;t show whether that fund suits your timeframe and goals.</p>
+<nav class="cat-pills" aria-label="KiwiSaver fund category">
+{{ range $d.categories }}
+<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
+{{ end }}
+</nav>
+<div class="ribbon-card">
+<div class="ribbon-scrollwrap">
+<div class="ribbon-scroll">
+<div class="ribbon-grid">
+{{ range $p := $periods }}
+{{ $ribStr := index $cat.rib $p.k }}
+<div class="ribbon-row">
+<span class="lab">{{ $p.short }}</span>
+{{ if $ribStr }}
+{{ $seq := split $ribStr " " }}
+{{ $last := sub (len $seq) 1 }}
+<div class="ticks">
+{{ range $i, $fid := $seq }}
+{{ $f := index $F $fid }}
+{{ $tip := printf "%s · %s" (index $d.quarterLabelsFull $i) $f.name }}
+<div class="tick{{ if and (gt $i 0) (ne (index $seq (sub $i 1)) $fid) }} change{{ end }}{{ if eq $i $last }} latest{{ end }}" style="background:{{ $f.colour }}" data-tip="{{ $tip }}" tabindex="0" role="img" aria-label="{{ index $d.quarterLabelsFull $i }}: {{ $f.name }}"></div>
+{{ end }}
+</div>
+{{ else }}
+<div class="pending-row">7 year history backfilling. It joins the record at the next publish, append only like the rest.</div>
+{{ end }}
+</div>
+{{ end }}
+<div class="ribbon-row">
+<span class="lab"></span>
+<div class="axis">
+{{ $nq := len $d.quarterLabels }}
+{{ range $i, $q := $d.quarterLabels }}<span>{{ if or (eq (mod $i 4) 0) (eq $i (sub $nq 1)) }}{{ $q }}{{ end }}</span>{{ end }}
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="legend">
+{{ $seen := slice }}
+{{ range $p := $periods }}{{ with index $cat.rib $p.k }}{{ range split . " " }}{{ if not (in $seen .) }}{{ $seen = $seen | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ range $seen }}
+{{ $f := index $F . }}
+<span class="item"><span class="dot" style="background:{{ $f.colour }}"></span>{{ $f.name }}</span>
+{{ end }}
+</div>
+<p class="lb-disclaimer">A caret marks the first quarter of a new reign. Returns are after fees and before tax, from the Disclose Register. Past performance is not a reliable indicator of future performance.</p>
+</div>
+<p class="seo-line">{{ $S.seo_line }}</p>
+</div>
+</section>
+
+<div class="lb-wrap cherry">
+<div class="cherry-card">
+<p class="eyebrow warn">Cherry-picking</p>
+<h3 class="serif">Pick your period, pick your winner.</h3>
+<p>{{ $S.cherry }} Each of them can truthfully say it&rsquo;s #1, depending on which timeframe goes in the ad. This page shows every timeframe, every quarter, and never edits a past result, so no period gets cherry-picked.</p>
+</div>
+</div>
+
+<section class="mechanics">
+<div class="lb-wrap section-head">
+<p class="eyebrow">The mechanics</p>
+<h2 class="serif">Why the winners keep changing</h2>
+<div class="mech-list">
+<div class="mech-item"><span class="check">&#10003;</span><p><b>The window moves.</b> A 10 year return is one window of history, re-cut every quarter. When a bad stretch rolls out of a fund&rsquo;s window, its average jumps and the podium reorders without anyone doing anything differently that quarter. It adds up: {{ $d.crown_count }} different funds have worn a crown on this page since December 2020.</p></div>
+<div class="mech-item"><span class="check">&#10003;</span><p><b>Fees are the constant.</b> Returns move around from quarter to quarter, but a fund&rsquo;s annual charge is taken every year, in the good ones and the bad ones. Two funds with similar performance can hand their members quite different results over a decade once fees compound. That&rsquo;s why no return appears on this page without its fee.</p></div>
+<div class="mech-item"><span class="check">&#10003;</span><p><b>Only peers compare.</b> A Growth fund beating a Conservative fund tells you nothing; they&rsquo;re built for different jobs. Every table here compares funds only within their own category, the same way we analyse all 300+ KiwiSaver funds.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<h3 class="serif">This is not our recommended list.</h3>
+<p>A leaderboard only looks backwards. The best fund for you starts with your timeframe, your goals and how comfortable you are riding the ups and downs of the markets.</p>
+<div class="actions">
+<a href="/pages/how-we-analyse/" class="pill-btn white">How we choose funds</a>
+<a href="/recommended-kiwisaver-funds/" class="text-link blue">See our recommended funds</a>
+</div>
+</section>
+
+<section class="faq">
+<h2 class="serif">Frequently asked questions</h2>
+<a href="/faq" class="more">See more FAQs</a>
+<details open>
+<summary>What&rsquo;s the best performing KiwiSaver fund?</summary>
+<p class="a">{{ $S.faq_best }}</p>
+</details>
+<details>
+<summary>Should I choose a KiwiSaver fund based on past returns?</summary>
+<p class="a">No. Past performance is not a reliable indicator of future performance, and this page is the receipts. The right fund for you starts with your timeframe, your goals and your risk comfort.</p>
+</details>
+<details>
+<summary>Why do providers advertise different rankings?</summary>
+<p class="a">Because each one picks the timeframe, fund category and date that flatters it, and most of those claims are technically true at the same time. We built this page so you can see all of them at once, with the history kept.</p>
+</details>
+<details>
+<summary>Which KiwiSaver fund has the highest return?</summary>
+<p class="a">It changes with the timeframe and fund type. The tables above show the current top three for every category over 3, 5, 7 and 10 years, refreshed each quarter from the Disclose Register.</p>
+</details>
+<details>
+<summary>How often do KiwiSaver fund rankings change?</summary>
+<p class="a">Quarterly. Each quarter new returns are published, every averaging window moves, and the podium is re-cut. Since December 2020 the 3 year #1 in Growth alone has changed {{ $d.faq_changes }} times.</p>
+</details>
+<details>
+<summary>Do fees matter more than returns?</summary>
+<p class="a">They matter differently. Returns vary and aren&rsquo;t guaranteed to repeat; fees are charged every year regardless of performance. That&rsquo;s why this page never shows a return without its fee.</p>
+</details>
+</section>
+</main>
+
+<div class="compliance">
+<p>{{ $d.attribution }}</p>
+<p>Returns are after fees and before tax, to {{ $d.asOfLabel }}. Past performance is not a reliable indicator of future performance.</p>
+<p>&copy; BetterSaver {{ now.Format "2006" }}</p>
+</div>
+
+</div>
+
+{{ $faqLd := slice
+  (dict "@type" "Question" "name" "What's the best performing KiwiSaver fund?" "acceptedAnswer" (dict "@type" "Answer" "text" $S.faq_best))
+  (dict "@type" "Question" "name" "Should I choose a KiwiSaver fund based on past returns?" "acceptedAnswer" (dict "@type" "Answer" "text" "No. Past performance is not a reliable indicator of future performance, and this page is the receipts. The right fund for you starts with your timeframe, your goals and your risk comfort."))
+  (dict "@type" "Question" "name" "Why do providers advertise different rankings?" "acceptedAnswer" (dict "@type" "Answer" "text" "Because each one picks the timeframe, fund category and date that flatters it, and most of those claims are technically true at the same time. We built this page so you can see all of them at once, with the history kept."))
+  (dict "@type" "Question" "name" "Which KiwiSaver fund has the highest return?" "acceptedAnswer" (dict "@type" "Answer" "text" "It changes with the timeframe and fund type. The tables above show the current top three for every category over 3, 5, 7 and 10 years, refreshed each quarter from the Disclose Register."))
+  (dict "@type" "Question" "name" "How often do KiwiSaver fund rankings change?" "acceptedAnswer" (dict "@type" "Answer" "text" (printf "Quarterly. Each quarter new returns are published, every averaging window moves, and the podium is re-cut. Since December 2020 the 3 year #1 in Growth alone has changed %d times." (int $d.faq_changes))))
+  (dict "@type" "Question" "name" "Do fees matter more than returns?" "acceptedAnswer" (dict "@type" "Answer" "text" "They matter differently. Returns vary and aren't guaranteed to repeat; fees are charged every year regardless of performance. That's why this page never shows a return without its fee."))
+}}
+{{ $graph := dict "@context" "https://schema.org" "@graph" (slice
+  (dict "@type" "Organization" "@id" (printf "%s#org" site.BaseURL) "name" "BetterSaver" "url" site.BaseURL)
+  (dict "@type" "WebPage" "name" $page.Title "url" $page.Permalink "description" ($page.Params.seo.description | default $page.Description) "dateModified" $d.published "publisher" (dict "@id" (printf "%s#org" site.BaseURL)))
+  (dict "@type" "FAQPage" "mainEntity" $faqLd)) }}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+
+<script>
+(function () {
+  /* Instant tooltips on the ribbon ticks (hover + keyboard focus). */
+  var tip = document.createElement("div");
+  tip.className = "lb-tip";
+  document.body.appendChild(tip);
+  function show(el) {
+    var t = el.getAttribute("data-tip");
+    if (!t) return;
+    tip.textContent = t;
+    var r = el.getBoundingClientRect();
+    tip.style.display = "block";
+    var w = tip.offsetWidth;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+    tip.style.left = x + "px";
+    tip.style.top = (r.top - tip.offsetHeight - 8) + "px";
+  }
+  function hide() { tip.style.display = "none"; }
+  document.addEventListener("mouseover", function (e) {
+    var el = e.target.closest ? e.target.closest(".tick[data-tip]") : null;
+    if (el) show(el); else hide();
+  });
+  document.addEventListener("focusin", function (e) {
+    var el = e.target.closest ? e.target.closest(".tick[data-tip]") : null;
+    if (el) show(el); else hide();
+  });
+  document.addEventListener("scroll", hide, true);
+
+  /* Trailing fade on the ribbon while it can still scroll right (mobile). */
+  document.querySelectorAll(".ribbon-scrollwrap").forEach(function (wrap) {
+    var sc = wrap.querySelector(".ribbon-scroll");
+    function upd() {
+      var scrollable = sc.scrollWidth > sc.clientWidth + 1;
+      wrap.classList.toggle("scrollable", scrollable);
+      wrap.classList.toggle("at-end", !scrollable || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+    }
+    sc.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  });
+
+  /* New-quarter week: purple pulse on the newest tick for 7 days after publish. */
+  var published = new Date({{ $d.published | jsonify }} + "T00:00:00+13:00");
+  if ((Date.now() - published.getTime()) < 7 * 864e5) {
+    document.querySelectorAll(".tick.latest").forEach(function (el) {
+      el.classList.add("new-quarter");
+    });
+  }
+})();
+</script>
