@@ -115,6 +115,8 @@ for r in rows:
         'fee_pct': fee,
         'ret5_pct': ret5,
         'partnered': r['is_partner'].strip() == 'yes',
+        'ret7_pct': num(r.get('return_7yr_pct')),
+        'ret10_pct': num(r.get('return_10yr_pct')),
         'growth_pct': (round(growth) if growth is not None else None),
         'risk': (int(risk) if risk.isdigit() else None),
         'restricted': sslug in restricted_slugs,
