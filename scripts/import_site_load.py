@@ -26,6 +26,13 @@ def money(n):
     if n >= 1e9: return f"${n/1e9:.1f} billion".replace('.0 billion', ' billion')
     return f"${n/1e6:.0f} million"
 
+def band_label(v):
+    v = (v or '').strip().lower()
+    m = {'none': 'None', 'low': 'Low', 'medium': 'Medium', 'high': 'High',
+         'very high': 'Highest', 'highest': 'Highest'}
+    return m.get(v)
+
+
 def no_emdash(t):
     """Site-wide copy rule: no em dashes. Split into sentences instead."""
     import re as _re
@@ -57,7 +64,8 @@ for label in CAT_ORDER:
                  'group_avg_ret5': ret, 'group_avg_fee': fee,
                  'group_avg_ret3': _pavg('return_3yr_pct'),
                  'group_avg_ret7': _pavg('return_7yr_pct'),
-                 'group_avg_ret10': _pavg('return_10yr_pct')})
+                 'group_avg_ret10': _pavg('return_10yr_pct'),
+                 'group_avg_vol': _pavg('vol_5yr')})
 
 # --- restricted carry-over ---
 restricted_slugs = set()
@@ -79,6 +87,10 @@ for r in rows:
     rec = r['bettersaver_rating'].strip() == 'Recommended'
     ret5 = num(r['return_5yr_pct'])
     peer = num(r['peer_avg_return_5yr'])
+    # Other has no comparator group by design, whatever the CSV ships (v78.20
+    # puts a blanket 7.19 on Other rows): the verdict must stay "Not rated"
+    if cat_label == 'Other':
+        peer = None
     fee = num(r['fee_pct'])
 
     name = r['fund_name'].strip()
@@ -133,6 +145,64 @@ for r in rows:
     }
     if launch_label: f['launch_label'] = launch_label
     if expected_label: f['rating_expected_label'] = expected_label
+    # --- fund-page detail fields (stage 2; pages build when the design lands) ---
+    detail = {
+        'blurb': no_emdash((r.get('blurb') or '').strip()),
+        'grade_explainer': no_emdash((r.get('grade_explainer') or '').strip()),
+        'vol_5yr': num(r.get('vol_5yr')),
+        'worst_year_pct': num(r.get('worst_year_pct')),
+        'value_nzd': num(r.get('total_fund_value_nzd')),
+        'members': int(num(r.get('num_investors')) or 0),
+        'growth_target_pct': num(r.get('growth_target_pct')),
+        'growth_actual_pct': num(r.get('growth_actual_pct')),
+        'drift_flag': (r.get('drift_flag') or '').strip(),
+        'pds': (r.get('PDS') or '').strip(),
+        'join_url': (r.get('provider_join_url') or '').strip(),
+        'commission_text': no_emdash((r.get('commission_text') or '').strip()),
+        'inception_label': launch_label or '',
+        'sus_band': band_label(r.get('sustainability_band')),
+        'nz_holdings_band': band_label(r.get('nz_holdings_band')),
+    }
+    # started year + compact fund-size label for the fund-page facts strip
+    d0 = (r['inception_date'] or '').strip()
+    if d0:
+        try:
+            detail['started_year'] = datetime.strptime(d0.split()[0], '%d/%m/%Y').year
+        except ValueError:
+            pass
+    v = detail['value_nzd']
+    if v:
+        if v >= 1e9: detail['size_label'] = (f"${v/1e9:.1f}b").replace('.0b', 'b')
+        elif v >= 1e6: detail['size_label'] = f"${v/1e6:.0f}m"
+        else: detail['size_label'] = f"${v/1e3:.0f}k"
+    if not launch_label:
+        d0 = (r['inception_date'] or '').strip()
+        if d0:
+            try:
+                detail['inception_label'] = datetime.strptime(d0.split()[0], '%d/%m/%Y').strftime('%B %Y')
+            except ValueError:
+                pass
+    alloc = []
+    for part in (r.get('asset_allocation') or '').split(';'):
+        part = part.strip()
+        if part and ' ' in part:
+            lbl, _, pct = part.rpartition(' ')
+            try: alloc.append({'label': lbl, 'pct': float(pct)})
+            except ValueError: pass
+    detail['allocation'] = alloc
+    holdings = []
+    for i in range(1, 11):
+        nm = (r.get(f'holding{i}_name') or '').strip()
+        pc = num(r.get(f'holding{i}_pct'))
+        nm = ' '.join(nm.split())
+        if nm and pc is not None:
+            holdings.append({'name': nm.title() if nm.isupper() else nm, 'pct': pc})
+    detail['holdings'] = holdings
+    eth = {}
+    for lbl, pref in (('Adult entertainment','adult_entertainment'),('Alcohol','alcohol'),('Animal testing','animal_testing'),('Civilian weapons','small_arms'),('Gambling','gambling'),('Nuclear power','nuclear'),('Tobacco','tobacco'),('Weapons of war','controversial_weapons')):
+        eth[lbl] = band_label(r.get(pref + '_band'))
+    detail['ethics'] = eth
+    f['detail'] = detail
     reason = no_emdash((r.get('fund_list_reason') or '').strip())
     if reason: f['reason'] = reason
     funds.append(f)
@@ -282,6 +352,38 @@ for s in out_schemes:
     # a metric appears on one side only: drop the weaker complementary perf claim
     if any('five-year record trail' in w for w in s['sw_warn']):
         s['sw_good'] = [g for g in s['sw_good'] if 'five-year record beat' not in g]
+
+# --- fund pages: similar funds (same category, closest size, distinct schemes) ---
+prov_by_slug = {s['scheme_slug']: s['provider_name'] for s in out_schemes}
+seen_paths = set()
+for f in funds:
+    path = (f['scheme_slug'], f['fund_slug'])
+    if path in seen_paths:
+        sys.exit(f"duplicate fund URL: {path}")
+    seen_paths.add(path)
+for f in funds:
+    f['detail']['similar'] = []
+    if f['risk_type'] == 'other':
+        continue
+    own_v = f['detail']['value_nzd'] or 0.0
+    cands = [g for g in funds
+             if g['risk_type'] == f['risk_type'] and g['scheme_slug'] != f['scheme_slug']
+             and not g['restricted'] and g['detail']['value_nzd']]
+    cands.sort(key=lambda g: abs(g['detail']['value_nzd'] - own_v))
+    picked, used = [], set()
+    for g in cands:
+        if g['scheme_slug'] in used:
+            continue
+        used.add(g['scheme_slug'])
+        picked.append({
+            'scheme_slug': g['scheme_slug'], 'fund_slug': g['fund_slug'],
+            'title': f"{prov_by_slug[g['scheme_slug']]} {g['fund_label']}",
+            'fee_pct': g['fee_pct'], 'ret5_pct': g['ret5_pct'],
+            'listed': g['public_rating'] == 'recommended',
+        })
+        if len(picked) == 3:
+            break
+    f['detail']['similar'] = picked
 
 # consider: partner schemes, ranked by recommendation rate then size
 partners = [s for s in out_schemes if s['partnered']]

@@ -579,3 +579,17 @@ details.fgroup:not([open])>summary.fgroup-head{padding-bottom:12px}
 .finder-scope .ret-mob-pill{border:1px solid var(--border-mid);background:#fff;color:var(--bs-navy);border-radius:9999px;padding:7px 14px;font:500 13px/1.2 var(--font-sans);cursor:pointer}
 .finder-scope .ret-mob-on{background:var(--bs-navy);color:#fff;border-color:var(--bs-navy)}
 @media(max-width:720px){.ret-mob{display:flex}}
+
+/* --- fund pages (stage 2, launch January): design fund-page.html additions --- */
+.verdict-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.scheme-hero p.lede{color:var(--text-default);font-size:17px;max-width:720px;margin:0}
+.ret-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 14px}
+.ret-big{font:600 26px/1.1 var(--font-sans);font-variant-numeric:tabular-nums}
+.hold-list{display:flex;flex-direction:column;margin-top:18px}
+.hold-head{margin:0 0 4px;font:600 13px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.hold-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-soft)}
+.hold-name{font:500 15px/1.4 var(--font-sans);color:var(--bs-navy)}
+.hold-pct{font:600 15px/1.4 var(--font-sans);color:var(--bs-navy);font-variant-numeric:tabular-nums}
+/* fund-name links on scheme tables: dormant until the January flip */
+a.frow-name{color:var(--bs-navy)}
+a.frow-name:hover{color:var(--bs-purple-contrast)}
