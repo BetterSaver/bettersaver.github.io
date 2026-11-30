@@ -46,10 +46,18 @@ rows = list(csv.DictReader(open(CSV_PATH, newline='', encoding='utf-8-sig')))
 cats = []
 for label in CAT_ORDER:
     sub = [r for r in rows if (('Other' if r['category'].strip() in ('', 'Single-sector') else r['category'].strip())) == label]
-    ret = next((num(r['peer_avg_return_5yr']) for r in sub if num(r['peer_avg_return_5yr']) is not None), None)
-    fee = next((num(r['peer_avg_fee_pct']) for r in sub if num(r['peer_avg_fee_pct']) is not None), None)
+    # Other never carries averages: mixed sectors make a single comparator
+    # meaningless (v78.20 ships a blanket 7.19 on Other rows; ignored by design)
+    ret = next((num(r['peer_avg_return_5yr']) for r in sub if num(r['peer_avg_return_5yr']) is not None), None) if label != 'Other' else None
+    fee = next((num(r['peer_avg_fee_pct']) for r in sub if num(r['peer_avg_fee_pct']) is not None), None) if label != 'Other' else None
+    def _pavg(col):
+        vals = [num(r[col]) for r in sub if num(r.get(col)) is not None]
+        return round(sum(vals) / len(vals), 2) if vals and label != 'Other' else None
     cats.append({'risk_type': slugify(label), 'label': label, 'fund_count': len(sub),
-                 'group_avg_ret5': ret, 'group_avg_fee': fee})
+                 'group_avg_ret5': ret, 'group_avg_fee': fee,
+                 'group_avg_ret3': _pavg('return_3yr_pct'),
+                 'group_avg_ret7': _pavg('return_7yr_pct'),
+                 'group_avg_ret10': _pavg('return_10yr_pct')})
 
 # --- restricted carry-over ---
 restricted_slugs = set()
@@ -115,6 +123,7 @@ for r in rows:
         'fee_pct': fee,
         'ret5_pct': ret5,
         'partnered': r['is_partner'].strip() == 'yes',
+        'ret3_pct': num(r.get('return_3yr_pct')),
         'ret7_pct': num(r.get('return_7yr_pct')),
         'ret10_pct': num(r.get('return_10yr_pct')),
         'growth_pct': (round(growth) if growth is not None else None),
