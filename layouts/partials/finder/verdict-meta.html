@@ -4,10 +4,11 @@
 {{- $rec := eq $f.public_rating "recommended" -}}
 {{- $new := eq $f.public_rating "not_rated" -}}
 {{- $variant := $f.verdict_variant | default "" -}}
-{{- /* Two public states only: Recommended / Not recommended. Funds without five
-     years' history or a comparable group roll into Not recommended, with the
-     explainer carried in the reason line. */ -}}
-{{- $label := cond $rec "Recommended" "Not recommended" -}}
+{{- /* Public pages use list-membership language only (30 Nov decision): Makes our
+     list / Doesn't currently make our list, with Not rated for the Other category.
+     The advice flow can still say "recommended"; these labels are for public pages. */ -}}
+{{- $other := or (eq $variant "no_group") (eq $cat.label "Other") -}}
+{{- $label := cond $rec "Makes our list" (cond $other "Not rated" "Doesn't currently make our list") -}}
 {{- $icon := cond $rec "check-circle-filled" "alert" -}}
 {{- $reason := "" -}}{{- $faqReason := "" -}}
 {{- if $f.reason -}}

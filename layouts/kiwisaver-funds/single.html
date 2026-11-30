@@ -1,7 +1,7 @@
 {{ define "head" }}
 {{ partial "head-additions.html" . }}
 {{ partial "finder/style.html" . }}
-{{ if eq .Params.record_type "scheme" }}{{ partial "finder/schema.html" . }}{{ end }}
+{{ if or (eq .Params.record_type "scheme") (eq .Params.record_type "fund") }}{{ partial "finder/schema.html" . }}{{ end }}
 {{ end }}
 
 {{ define "header" }}
@@ -13,6 +13,8 @@
 <div class="finder-scope">
 {{ if eq .Params.record_type "scheme" }}
 {{ partial "finder/page-scheme.html" . }}
+{{ else if eq .Params.record_type "fund" }}
+{{ partial "finder/page-fund.html" . }}
 {{ end }}
 </div>
 {{ end }}
