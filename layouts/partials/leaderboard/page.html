@@ -51,9 +51,11 @@
 <p class="sub">Over 3, 5, 7 and 10 years, after fees, to {{ $d.asOfLabel }}</p>
 <p class="defn">&ldquo;Best performing&rdquo; here means the highest average yearly return after fees over each timeframe, exactly as published to the Disclose Register. It&rsquo;s a measure of the past, not a forecast. It doesn&rsquo;t capture how much a fund rose and fell along the way, how it behaves in a downturn, or whether its risk level suits the date you&rsquo;ll actually need the money. That&rsquo;s also why every table shows the fee beside the return.</p>
 <p class="commentary">{{ $S.commentary }}</p>
+{{- /* Pills are links (one page per category), anchored to the section they sit
+     in so switching category keeps the reader at the podium, not the page top. */}}
 <nav class="cat-pills" aria-label="KiwiSaver fund category">
 {{ range $d.categories }}
-<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
+<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}{{ if ne .id $catId }}#record{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
 {{ end }}
 </nav>
 <div class="podium">
@@ -86,14 +88,14 @@
 </div>
 </div>
 
-<section class="lavender">
+<section class="lavender" id="the-record">
 <div class="lb-wrap section-head">
 <p class="eyebrow">The record</p>
 <h2 class="serif">Who has held #1 in {{ $cat.label }}, every quarter since 2020</h2>
 <p class="defn mid">Each block is one quarter. Each colour is a different fund. When the colour changes, a new fund has taken the #1 spot. Today&rsquo;s #1 shows who has done best recently. It can&rsquo;t show whether that fund suits your timeframe and goals.</p>
 <nav class="cat-pills" aria-label="KiwiSaver fund category">
 {{ range $d.categories }}
-<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
+<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}{{ if ne .id $catId }}#the-record{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
 {{ end }}
 </nav>
 <div class="ribbon-card">

@@ -59,6 +59,7 @@
 
 .lb-scope section.white { background: #FFFFFF; padding: 72px 0; }
 .lb-scope section.lavender { background: var(--lavender); padding: 72px 0; }
+#record, #the-record { scroll-margin-top: 16px; }
 .lb-scope .section-head { display: flex; flex-direction: column; gap: 14px; }
 .lb-scope .section-head h2 { margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; max-width: 880px; color: var(--navy); }
 .lb-scope .section-head .sub { margin: 0; color: var(--text-muted); font-size: 16px; }
