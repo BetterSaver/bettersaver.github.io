@@ -129,3 +129,12 @@
 .lb-tip::after { content: ""; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid var(--navy); }
 .tick:hover { filter: brightness(1.08); }
 .tick:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+/* can't-see-your-fund card */
+.lb-cantsee-wrap { padding: 56px 0 72px; }
+.lb-cantsee { background: var(--grey-subtle); border: 1px solid var(--border-soft); border-radius: 16px; padding: 28px 32px; display: flex; align-items: center; gap: 24px 40px; flex-wrap: wrap; }
+.lb-cantsee-copy { flex: 1 1 420px; min-width: 0; }
+.lb-cantsee-copy h3 { margin: 0 0 8px; font: 600 18px/1.3 var(--font-sans); color: var(--navy); }
+.lb-cantsee-copy p { margin: 0; font: 400 14.5px/1.6 var(--font-sans); color: var(--text-mid); max-width: 640px; }
+.lb-cantsee-btn { flex: none; display: inline-block; padding: 12px 24px; border-radius: 9999px; border: 1.5px solid var(--purple-contrast); color: var(--purple-contrast); font: 600 14px/1.2 var(--font-sans); text-decoration: none; background: #FFFFFF; transition: background .15s ease, color .15s ease; }
+.lb-cantsee-btn:hover { background: var(--purple-contrast); color: #FFFFFF; }
+@media (max-width: 767px) { .lb-cantsee-wrap { padding: 40px 0 48px; } .lb-cantsee { padding: 22px 20px; } }
