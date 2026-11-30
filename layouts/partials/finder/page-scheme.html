@@ -92,7 +92,7 @@
 <p class="sec-body">{{ if eq (len $rated) 1 }}{{ $prov }}’s only fund with a five-year record {{ if eq (len $above) 1 }}has{{ else }}hasn’t{{ end }} beaten the category average after fees.{{ else }}{{ len $above }} of the {{ len $rated }} {{ $prov }} funds with a five-year record have beaten the category average after fees.{{ end }} Green means the fund beats the average; orange means it trails it. A fund can beat its average and still miss our list if it fails our <a href="{{ $g.how_we_rate_url }}">consistency test</a>.</p>
 {{ end }}
 <div class="ftable-head" aria-hidden="true">
-<span>Fund</span><span>Our rating</span><span>Why</span><span class="num">Fee</span><span class="num">5-yr return</span>
+<span>Fund</span><span>Our rating</span><span>Why</span><span class="num">Fee</span><span class="num">5-yr return</span><span class="num">7-yr</span><span class="num">10-yr</span>
 </div>
 {{ range $cats }}
 {{ $cat := . }}
@@ -120,12 +120,14 @@
 <span class="frow-why">{{ $v.reason }}</span>
 <span class="frow-fee num">{{ with $cat.group_avg_fee }}<span class="val-chip {{ if lt $f.fee_pct . }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" . }}</span>{{ else }}{{ printf "%.2f%%" $f.fee_pct }}{{ end }}</span>
 <span class="frow-ret num {{ if not $f.ret5_pct }}ret-na{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}Not yet available{{ end }}</span>
+<span class="frow-x">{{ with $f.ret7_pct }}{{ printf "%.2f%%" . }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
+<span class="frow-x">{{ with $f.ret10_pct }}{{ printf "%.2f%%" . }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
 </div>
 {{ end }}
 </details>
 {{ end }}
 {{ end }}
-<p class="table-fine">Fees are total annual fees. Returns are average yearly returns after fees over five years, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Green means better than the category average; orange means behind it. Past performance isn't a reliable indicator of future returns.</p>
+<p class="table-fine">Fees are total annual fees. Returns are average yearly returns after fees over five years, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Green means better than the five-year category average; orange means behind it. 7 and 10-year returns show where a fund has that much history. Past performance isn't a reliable indicator of future returns.</p>
 </section>
 
 <section>
