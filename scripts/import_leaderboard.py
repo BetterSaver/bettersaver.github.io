@@ -190,7 +190,8 @@ out = {
     'published': new['published'],
     'publishedLabel': dlabel(published),
     'nextUpdateLabel': next_update,
-    'attribution': new['attribution'],
+    # Joe's wording (1 Dec) over the contract's "supplied by Morningstar"
+    'attribution': 'KiwiSaver fund data from the Disclose Register and Morningstar.',
     'quarterLabels': new['quarterLabels'],
     'quarterLabelsFull': new['quarterLabelsFull'],
     'sinceLabel': 'December 2020',
