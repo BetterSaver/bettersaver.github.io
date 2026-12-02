@@ -1,19 +1,22 @@
-{{- /* The Leaderboard, one full page per category (leaderboard-notes_2 + the
-     leaderboard_2.html reference, post marketing review). Server-rendered:
-     every sentence, table and FAQ answer is computed at build time by
-     scripts/import_leaderboard.py and printed here, so crawlers get words,
-     not a colour chart. Category selection is per-URL (index = Growth,
-     /kiwisaver-leaderboard/[category]/ for the rest), which also satisfies
-     "all five categories exist in HTML". Joe's calls (30 Nov): AE stays out
-     of the Growth record, ribbon runs oldest left to newest right, contract
-     colours, real 7yr history row. JS is cosmetic only: instant tooltips and
-     the 7-day new-quarter pulse. */ -}}
+{{- /* The Leaderboard, one full page per category (leaderboard-notes v2 + the
+     v3 reference: top-10 expanders, category-independent prose, the quarter
+     hand-over grid, the reign log). Server-rendered: every sentence, table and
+     FAQ answer is computed at build time by scripts/import_leaderboard.py and
+     printed here, so crawlers get words, not a colour chart. ALL prose is
+     category-independent ($d.agg + the reign log carrying all five categories),
+     so two readers on different tabs never quote different page facts; only the
+     podium tables, ribbon and legend follow the category. Category selection is
+     per-URL (index = Growth, /kiwisaver-leaderboard/[category]/ for the rest).
+     Joe's calls: AE stays out of the Growth record, oldest left to newest right,
+     contract colours, real 7yr history, podium names link to the fund pages
+     (2 Dec: both go live together in the January release), email capture band
+     left out until the ESP exists. JS is cosmetic only. */ -}}
 {{ $page := .page }}
 {{ $catId := .cat }}
 {{ $d := site.Data.leaderboard.leaderboard }}
 {{ $cat := dict }}{{ range $d.categories }}{{ if eq .id $catId }}{{ $cat = . }}{{ end }}{{ end }}
 {{ $F := $cat.funds }}
-{{ $S := $cat.sentences }}
+{{ $A := $d.agg }}
 {{ $catWord := lower $cat.label }}
 {{ $isIndex := eq $catId "gro" }}
 {{ $dots := dict "def" "#99CCFF" "con" "#7DBEFF" "bal" "#339CFD" "gro" "#0150EB" "agg" "#F1375C" }}
@@ -50,7 +53,7 @@
 <h2 class="serif">The podium right now: the top 3 KiwiSaver funds by returns</h2>
 <p class="sub">Over 3, 5, 7 and 10 years, after fees, to {{ $d.asOfLabel }}</p>
 <p class="defn">&ldquo;Best performing&rdquo; here means the highest average yearly return after fees over each timeframe, exactly as published to the Disclose Register. It&rsquo;s a measure of the past, not a forecast. It doesn&rsquo;t capture how much a fund rose and fell along the way, how it behaves in a downturn, or whether its risk level suits the date you&rsquo;ll actually need the money. That&rsquo;s also why every table shows the fee beside the return.</p>
-<p class="commentary">{{ $S.commentary }}</p>
+<p class="commentary">{{ $A.commentary }}</p>
 {{- /* Pills are links (one page per category), anchored to the section they sit
      in so switching category keeps the reader at the podium, not the page top. */}}
 <nav class="cat-pills" aria-label="KiwiSaver fund category">
@@ -67,14 +70,28 @@
 <div class="fund-row{{ if eq $i 0 }} first{{ end }}">
 <span class="rank">{{ add $i 1 }}</span>
 <span class="bar" style="background:{{ $f.colour }}"></span>
-<span class="name">{{ $f.name }}</span>
+<span class="name">{{ with index $row 3 }}<a href="{{ . }}">{{ $f.name }}</a>{{ else }}{{ $f.name }}{{ end }}</span>
 <span class="nums"><span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }} fee</span></span>
 </div>
 {{ end }}
+{{- /* Ranks 4-10 from the site-load table. Native details keeps them in the
+     served HTML when collapsed; names link to the fund pages. */}}
+{{ with index $cat.ext $p.k }}
+<details>
+<summary><span class="more">Show the top 10</span><span class="less">Show the top 3</span></summary>
+{{ range $i, $row := . }}
+<div class="fund-row ext">
+<span class="rank">{{ add $i 4 }}</span>
+<span class="name">{{ with index $row 3 }}<a href="{{ . }}">{{ index $row 0 }}</a>{{ else }}{{ index $row 0 }}{{ end }}</span>
+<span class="nums"><span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }} fee</span></span>
+</div>
+{{ end }}
+</details>
+{{ end }}
 </div>
 {{ end }}
 </div>
-<p class="lb-disclaimer">Returns are after fees and before tax, to {{ $d.asOfLabel }}, from the Disclose Register. Past performance is not a reliable indicator of future performance. A fund appears in a table only once it has the full 3, 5, 7 or 10 years of returns behind it.</p>
+<p class="lb-disclaimer">Returns are after fees and before tax, to {{ $d.asOfLabel }}, from the Disclose Register. Past performance is not a reliable indicator of future performance. A fund appears in a table only once it has the full 3, 5, 7 or 10 years of returns behind it, so a fund missing from a longer period may simply be too young for it.</p>
 </div>
 </section>
 
@@ -82,7 +99,7 @@
 <div class="finder-card">
 <div class="finder-copy">
 <h3 class="serif">Can&rsquo;t see your fund here?</h3>
-<p>Two likely reasons. It hasn&rsquo;t made a top three, or it isn&rsquo;t old enough yet: a fund only enters a table once it has the full 3, 5, 7 or 10 years of returns behind it. Being new isn&rsquo;t a verdict. Neither is being #1. Every fund, whatever its age, is in our Fund Finder.</p>
+<p>Two likely reasons. It hasn&rsquo;t made the top ten, or it isn&rsquo;t old enough yet: a fund only enters a period&rsquo;s table once it has the full 3, 5, 7 or 10 years of returns behind it, so a fund missing from the 10 year table may simply be too young, not underperforming. Being new isn&rsquo;t a verdict. Neither is being #1. Every fund, whatever its age, is in our Fund Finder.</p>
 </div>
 <a href="/kiwisaver-funds/" class="pill-btn outline-neutral">Look it up in Fund Finder</a>
 </div>
@@ -91,7 +108,7 @@
 <section class="lavender" id="the-record">
 <div class="lb-wrap section-head">
 <p class="eyebrow">The record</p>
-<h2 class="serif">Who has held #1 in {{ $cat.label }}, every quarter since 2020</h2>
+<h2 class="serif">Who has held #1, every quarter since 2020</h2>
 <p class="defn mid">Each block is one quarter. Each colour is a different fund. When the colour changes, a new fund has taken the #1 spot. Today&rsquo;s #1 shows who has done best recently. It can&rsquo;t show whether that fund suits your timeframe and goals.</p>
 <nav class="cat-pills" aria-label="KiwiSaver fund category">
 {{ range $d.categories }}
@@ -141,7 +158,49 @@
 </div>
 <p class="lb-disclaimer">A caret marks the first quarter of a new reign. Returns are after fees and before tax, from the Disclose Register. Past performance is not a reliable indicator of future performance.</p>
 </div>
-<p class="seo-line">{{ $S.seo_line }}</p>
+
+{{- /* Quarter hand-over grid: the newest record column vs the one before it,
+     every spot in every category. The page's freshness signal. */}}
+<div class="handover-card">
+<p class="eyebrow purple">New this quarter</p>
+<p class="ho-lede">{{ $A.handover_title }}</p>
+<p class="ho-note">Every publish adds one column to the record above. This is the newest column against the one before it, spot by spot. Purple cells changed; grey cells held.</p>
+<div class="ho-rows">
+{{ range $d.categories }}
+<div class="handover-row">
+<span class="cat">{{ .label }}</span>
+{{ range .handover }}
+{{ if eq .state "changed" }}
+<div class="handover-cell changed"><span class="per">{{ .per }}</span><span><span class="from">{{ .from }}</span> <span class="arrow">&rarr;</span> <span class="to">{{ .to }}</span></span></div>
+{{ else if eq .state "pending" }}
+<div class="handover-cell pending"><span class="per">{{ .per }}</span><span>Backfilling. Joins the record at the next publish.</span></div>
+{{ else }}
+<div class="handover-cell"><span class="per">{{ .per }}</span><span class="same">No change. {{ .name }} stays #1.</span></div>
+{{ end }}
+{{ end }}
+</div>
+{{ end }}
+</div>
+</div>
+
+{{- /* The record, in words: every reign in every category, in the DOM whether
+     or not the details is open. The crawlable version of the colour chart. */}}
+<details class="reign-log">
+<summary>
+<span class="t"><b>The record, in words</b><span>Every reign in every category, written out for anyone who prefers text to colour blocks.</span></span>
+</summary>
+<div class="body">
+{{ range $d.categories }}
+<div class="reign-group">
+<h3>{{ .label }}</h3>
+<p class="lead">{{ .lead }}</p>
+{{ range .reigns }}
+<p><b>{{ .per }} #1:</b> {{ .text }}</p>
+{{ end }}
+</div>
+{{ end }}
+</div>
+</details>
 </div>
 </section>
 
@@ -149,7 +208,7 @@
 <div class="cherry-card">
 <p class="eyebrow warn">Cherry-picking</p>
 <h3 class="serif">Pick your period, pick your winner.</h3>
-<p>{{ $S.cherry }} Each of them can truthfully say it&rsquo;s #1, depending on which timeframe goes in the ad. This page shows every timeframe, every quarter, and never edits a past result, so no period gets cherry-picked.</p>
+<p>{{ $A.cherry }} Every one of those winners can truthfully say it&rsquo;s #1, depending on which timeframe goes in the ad. This page shows every timeframe, every quarter, and never edits a past result, so no period gets cherry-picked.</p>
 </div>
 </div>
 
@@ -179,7 +238,7 @@
 <a href="/faq" class="more">See more FAQs</a>
 <details open>
 <summary>What&rsquo;s the best performing KiwiSaver fund?</summary>
-<p class="a">{{ $S.faq_best }}</p>
+<p class="a">{{ $A.faq_best }}</p>
 </details>
 <details>
 <summary>Should I choose a KiwiSaver fund based on past returns?</summary>
@@ -191,7 +250,7 @@
 </details>
 <details>
 <summary>Which KiwiSaver fund has the highest return?</summary>
-<p class="a">It changes with the timeframe and fund type. The tables above show the current top three for every category over 3, 5, 7 and 10 years, refreshed each quarter from the Disclose Register.</p>
+<p class="a">It changes with the timeframe and fund type. The tables above show the current top ten for every category over 3, 5, 7 and 10 years, refreshed each quarter from the Disclose Register.</p>
 </details>
 <details>
 <summary>How often do KiwiSaver fund rankings change?</summary>
@@ -213,10 +272,10 @@
 </div>
 
 {{ $faqLd := slice
-  (dict "@type" "Question" "name" "What's the best performing KiwiSaver fund?" "acceptedAnswer" (dict "@type" "Answer" "text" $S.faq_best))
+  (dict "@type" "Question" "name" "What's the best performing KiwiSaver fund?" "acceptedAnswer" (dict "@type" "Answer" "text" $A.faq_best))
   (dict "@type" "Question" "name" "Should I choose a KiwiSaver fund based on past returns?" "acceptedAnswer" (dict "@type" "Answer" "text" "No. Past performance is not a reliable indicator of future performance, and this page is the receipts. The right fund for you starts with your timeframe, your goals and your risk comfort."))
   (dict "@type" "Question" "name" "Why do providers advertise different rankings?" "acceptedAnswer" (dict "@type" "Answer" "text" "Because each one picks the timeframe, fund category and date that flatters it, and most of those claims are technically true at the same time. We built this page so you can see all of them at once, with the history kept."))
-  (dict "@type" "Question" "name" "Which KiwiSaver fund has the highest return?" "acceptedAnswer" (dict "@type" "Answer" "text" "It changes with the timeframe and fund type. The tables above show the current top three for every category over 3, 5, 7 and 10 years, refreshed each quarter from the Disclose Register."))
+  (dict "@type" "Question" "name" "Which KiwiSaver fund has the highest return?" "acceptedAnswer" (dict "@type" "Answer" "text" "It changes with the timeframe and fund type. The tables above show the current top ten for every category over 3, 5, 7 and 10 years, refreshed each quarter from the Disclose Register."))
   (dict "@type" "Question" "name" "How often do KiwiSaver fund rankings change?" "acceptedAnswer" (dict "@type" "Answer" "text" (printf "Quarterly. Each quarter new returns are published, every averaging window moves, and the podium is re-cut. Since December 2020 the 3 year #1 in Growth alone has changed %d times." (int $d.faq_changes))))
   (dict "@type" "Question" "name" "Do fees matter more than returns?" "acceptedAnswer" (dict "@type" "Answer" "text" "They matter differently. Returns vary and aren't guaranteed to repeat; fees are charged every year regardless of performance. That's why this page never shows a return without its fee."))
 }}

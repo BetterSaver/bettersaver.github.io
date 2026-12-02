@@ -173,3 +173,74 @@
   .lb-scope section.white, .lb-scope section.lavender { padding: 44px 0; }
   .lb-scope .band { padding: 48px 24px; }
 }
+
+/* --- v3 additions: top-10 expander, hand-over grid, reign log --- */
+.lb-scope .eyebrow.purple { color: var(--purple-contrast); }
+.lb-scope .fund-row .name a { color: inherit; text-decoration: none; }
+.lb-scope .fund-row .name a:hover { color: var(--purple-contrast); text-decoration: underline; }
+
+/* Top-10 expander inside each podium card (content stays in the DOM when closed) */
+.lb-scope .podium-col details summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; border-top: 1px solid var(--border-soft); margin-top: 4px; padding: 12px 4px 2px; font: 600 13px/1 var(--font-sans); }
+.lb-scope .podium-col details summary::-webkit-details-marker { display: none; }
+.lb-scope .podium-col details summary::after { content: "\2304"; font-weight: 400; color: var(--text-muted); transition: transform 0.15s; }
+.lb-scope .podium-col details[open] summary::after { transform: rotate(180deg); }
+.lb-scope .podium-col details summary .less { display: none; }
+.lb-scope .podium-col details[open] summary .more { display: none; }
+.lb-scope .podium-col details[open] summary .less { display: inline; }
+.lb-scope .fund-row.ext { padding: 8px 12px; }
+.lb-scope .fund-row.ext .rank { background: transparent; border: 1px solid var(--border-mid); color: var(--text-muted); width: 22px; height: 22px; font: 600 11px/20px var(--font-sans); }
+.lb-scope .fund-row.ext .name { font-size: 13px; }
+.lb-scope .fund-row.ext .ret { font-size: 14px; }
+.lb-scope .fund-row.ext .fee { font-size: 11px; }
+
+/* Quarter hand-over grid: the newest record column vs the one before it */
+.lb-scope .handover-card { background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 16px; box-shadow: 0 2px 8px rgba(36,46,84,0.06); padding: 28px 32px; margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.lb-scope .handover-card .ho-lede { margin: 0; font: 600 14px/1.5 var(--font-sans); }
+.lb-scope .handover-card .ho-note { margin: 0 0 6px; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.lb-scope .ho-rows { display: flex; flex-direction: column; gap: 8px; }
+.lb-scope .handover-row { display: flex; gap: 10px; align-items: stretch; }
+.lb-scope .handover-row .cat { width: 110px; flex: none; font: 600 10px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding-top: 12px; }
+.lb-scope .handover-cell { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; background: var(--grey-subtle); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5; }
+.lb-scope .handover-cell .per { font: 600 9px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.lb-scope .handover-cell.changed { background: var(--info-pastel); border-color: var(--purple); }
+.lb-scope .handover-cell.pending { background: transparent; border: 1px dashed var(--border-mid); color: var(--text-faint); }
+.lb-scope .handover-cell .from { color: var(--text-faint); }
+.lb-scope .handover-cell .arrow { color: var(--purple-contrast); font-weight: 600; }
+.lb-scope .handover-cell .to { font-weight: 600; }
+.lb-scope .handover-cell .same { color: var(--text-muted); }
+
+/* The record, in words: every reign as crawlable text, collapsed for readers */
+.lb-scope .reign-log { background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 16px; box-shadow: 0 2px 8px rgba(36,46,84,0.06); margin-top: 24px; }
+.lb-scope .reign-log summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; }
+.lb-scope .reign-log summary::-webkit-details-marker { display: none; }
+.lb-scope .reign-log summary .t { display: flex; flex-direction: column; gap: 3px; }
+.lb-scope .reign-log summary .t b { font: 600 15px/1.2 var(--font-sans); }
+.lb-scope .reign-log summary .t span { font-size: 12px; color: var(--text-muted); }
+.lb-scope .reign-log summary::after { content: "\2304"; font-weight: 400; color: var(--text-mid); transition: transform 0.15s; }
+.lb-scope .reign-log[open] summary::after { transform: rotate(180deg); }
+.lb-scope .reign-log .body { border-top: 1px solid var(--border-soft); padding: 20px 28px 26px; display: flex; flex-direction: column; gap: 18px; }
+.lb-scope .reign-group { display: flex; flex-direction: column; gap: 6px; }
+.lb-scope .reign-group h3 { margin: 0; font: 600 12px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.lb-scope .reign-group p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-mid); }
+.lb-scope .reign-group p.lead { color: var(--text-muted); }
+
+@media (max-width: 767px) {
+  .lb-scope .handover-card { padding: 18px 20px; }
+  .lb-scope .handover-row { flex-direction: column; gap: 6px; }
+  .lb-scope .handover-row .cat { width: auto; padding-top: 4px; }
+  .lb-scope .reign-log summary { padding: 18px 20px; }
+  .lb-scope .reign-log .body { padding: 16px 20px 20px; }
+}
+
+/* Neutralise the theme's global details/summary accordion styling (absolute
+   plus/minus icon, borders, purple open-state headings) inside the podium
+   expanders and the reign log; they carry their own treatment. */
+.lb-scope .podium-col details, .lb-scope .reign-log { border-top: 0; padding-inline: 0; }
+.lb-scope .podium-col details:last-child, .lb-scope .reign-log:last-child { border-bottom: 0; margin-bottom: 0; }
+.lb-scope .podium-col details summary::after, .lb-scope .reign-log summary::after,
+.lb-scope .podium-col details summary:hover::after, .lb-scope .reign-log summary:hover::after,
+.lb-scope .podium-col details[open] summary::after, .lb-scope .reign-log[open] summary::after {
+  position: static; height: auto; width: auto; background: none; transform: none;
+}
+.lb-scope .podium-col details[open] summary::after, .lb-scope .reign-log[open] summary::after { transform: rotate(180deg); }
+.lb-scope .reign-log[open] h3 { color: var(--navy); }

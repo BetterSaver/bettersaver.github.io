@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Build data/leaderboard/leaderboard.json for the Leaderboard pages.
+"""Build data/leaderboard/leaderboard.json for the Leaderboard pages (v3).
 
 Inputs:
-  1. The v2 data contract (leaderboard-data_2.json): pods, rib, funds, colours,
-     asOf/published/attribution. Its Growth ribbon includes AE KiwiSaver Plan.
+  1. The v3 data contract (leaderboard-data.json): pods, rib, funds, colours,
+     ext (podium ranks 4-10), asOf/published. Its Growth ribbon includes AE
+     KiwiSaver Plan and its 7yr history is marked pending.
   2. The previous data/leaderboard/leaderboard.json: carries the AE-EXCLUDED
      ribbon strings (Joe's call, 30 Nov) and the real 7yr history rows (the
-     contract still ships 7yr as "pending"; the backfill has in fact landed).
-  3. data/finder/funds.json (site-load v78.20): where last year's #1 ranks today.
+     backfill has in fact landed).
+  3. data/finder/funds.json + schemes.json (site-load v78.20): last year's #1
+     rank today, and fund-page URLs for podium ranks 1-10 (Joe, 2 Dec: link now;
+     the fund pages and this page go live together in the January release).
 
-Everything dynamic is computed here, nothing hardcoded: stats, the commentary,
-the cherry-picking sentence, the FAQ answer and the as-at summary sentence, so
-the Hugo build server-renders every sentence (SEO rule 1 in the notes).
+v3 rules (leaderboard-notes v2): ALL prose is category-independent, computed
+across the five categories, so the served text never changes with the selector:
+the podium commentary, the cherry sentence, FAQ answers, the quarter hand-over
+grid and the reign log. Only tables, ribbon and legend follow the category.
+Everything is computed here so Hugo server-renders every sentence.
 
-Usage: python3 -I scripts/import_leaderboard.py <contract.json>
+Usage: python3 -I scripts/import_leaderboard.py <contract.json> [funds.json schemes.json]
 """
-import json, math, sys
+import json, math, re, sys
 from datetime import date
 
 CONTRACT = sys.argv[1]
@@ -30,8 +35,6 @@ MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
 SLUGS = {'def': 'defensive', 'con': 'conservative', 'bal': 'balanced',
          'gro': 'growth', 'agg': 'aggressive'}
-RISK_TYPES = {'def': 'defensive', 'con': 'conservative', 'bal': 'balanced',
-              'gro': 'growth', 'agg': 'aggressive'}
 
 new = json.load(open(CONTRACT))
 old = json.load(open(OLD_PATH))
@@ -46,13 +49,6 @@ def ordinal(n):
     else: suf = {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')
     return f"{n}{suf}"
 
-def serial(xs):
-    return ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 2 else ' and '.join(xs)
-
-def old_name(c, fid):
-    f = c['funds'][fid]
-    return f['name'] if isinstance(f, dict) else f[0]
-
 as_of = date.fromisoformat(new['asOf'])
 published = date.fromisoformat(new['published'])
 nm, nyr = as_of.month + 4, as_of.year
@@ -60,24 +56,34 @@ if nm > 12: nm -= 12; nyr += 1
 next_update = f"mid {MONTHS[nm]} {nyr}"
 
 # display-name rule (same as the contract uses): short provider + fund label,
-# trailing " Fund" stripped. Builds the rank table from the site-load data.
+# trailing " Fund" stripped. Drives both the rank table and the URL map.
 def short(scheme_name):
-    import re
     return re.sub(r'\s+KiwiSaver\s+(Superannuation\s+)?(Scheme|Plan)$', '', scheme_name).strip()
 
-rank_tbl = {}  # risk_type -> [(ret3, display_name)] sorted desc
+rank_tbl = {}   # risk_type -> [(ret3, display_name)] sorted desc
+url_map = {}    # display_name -> fund page URL (dropped on collision)
+dup_names = set()
 for f in funds_tbl:
-    if f.get('ret3_pct') is None: continue
     name = f"{short(schemes[f['scheme_slug']])} {f['fund_label']}"
     if name.endswith(' Fund'): name = name[:-5]
-    rank_tbl.setdefault(f['risk_type'], []).append((f['ret3_pct'], name))
+    url = f"/kiwisaver-funds/{f['scheme_slug']}/{f['fund_slug']}/"
+    if name in url_map and url_map[name] != url:
+        dup_names.add(name)
+    else:
+        url_map[name] = url
+    if f.get('ret3_pct') is not None:
+        rank_tbl.setdefault(f['risk_type'], []).append((f['ret3_pct'], name))
+for n in dup_names: url_map.pop(n, None)
 for k in rank_tbl: rank_tbl[k].sort(key=lambda x: -x[0])
 
 old_by_label = {c['label']: c for c in old['categories']}
-PERIOD_LABEL = {'p3': '3', 'p5': '5', 'p7': '7', 'p10': '10'}
+PERIODS = [('p3', '3 yr', '3 year'), ('p5', '5 yr', '5 year'),
+           ('p7', '7 yr', '7 year'), ('p10', '10 yr', '10 year')]
 
 crown_ids = set()
+linked = unlinked = 0
 out_cats = []
+agg = []  # per-cat facts for the aggregate prose
 for cat in new['categories']:
     label = cat['label']
     oc = old_by_label[label]
@@ -90,79 +96,80 @@ for cat in new['categories']:
             rib[p] = oc['rib'][p]
         if 'FND3138' in funds and not any('FND3138' in rib[p] for p in rib):
             del funds['FND3138']
-        # Generate Growth re-enters; it takes the slot AE vacated, matching
-        # Generate Focused Growth's colour in Aggressive.
         funds['FND927'] = {'name': 'Generate Growth', 'colour': '#8A5A2B'}
 
     # real 7yr history (contract still says pending; backfill has landed)
     rib['p7'] = oc['rib']['p7']
 
-    # every rib fund must exist in the funds dict
     for p, seq in rib.items():
         for fid in seq.split():
             if fid not in funds:
                 sys.exit(f"{label}: {fid} in rib.{p} missing from funds dict")
             crown_ids.add(fid)
-    # pods funds too
+
+    # pods with fund-page URLs: [id, ret, fee, url]
+    pods = {}
     for p, rows in cat['pods'].items():
-        for fid, _, _ in rows:
+        pods[p] = []
+        for fid, ret, fee in rows:
             if fid not in funds:
                 sys.exit(f"{label}: {fid} in pods.{p} missing from funds dict")
+            u = url_map.get(funds[fid]['name'], '')
+            linked += bool(u); unlinked += not u
+            pods[p].append([fid, ret, fee, u])
 
-    # stats from the 3yr row
+    # ext (ranks 4-10) with URLs: [name, ret, fee, url]
+    ext = {}
+    for p, rows in cat.get('ext', {}).items():
+        ext[p] = []
+        for nm_, ret, fee in rows:
+            u = url_map.get(nm_, '')
+            linked += bool(u); unlinked += not u
+            ext[p].append([nm_, ret, fee, u])
+
+    # per-category stats from the 3yr row
     seq3 = rib['p3'].split()
     chg = sum(1 for i in range(1, len(seq3)) if seq3[i] != seq3[i-1])
     hold = len(set(seq3))
     cad = math.floor((len(seq3) * 3) / chg) if chg else len(seq3) * 3
-    ly_id = seq3[-5]
-    ly_name = funds[ly_id]['name']
-
-    ranks = rank_tbl.get(RISK_TYPES[cat['id']], [])
-    of = len(ranks)
+    ly_name = funds[seq3[-5]]['name']
+    ranks = rank_tbl.get(SLUGS[cat['id']], [])
     rank = next((i + 1 for i, (_, n) in enumerate(ranks) if n == ly_name), None)
 
-    base = (f"Since December 2020 the 3 year #1 in {label} has changed {chg} times "
-            f"and been held by {hold} different funds, a new name at the top roughly "
-            f"every {cad} months.")
-    if rank is None:
-        commentary = f"{base} Last year's 3 year #1, {ly_name}, is no longer offered."
-    else:
-        tail = ", still on top, for now." if rank == 1 else "."
-        commentary = (f"{base} Last year's 3 year #1, {ly_name}, today ranks "
-                      f"{ordinal(rank)} of {of} {label.lower()} funds{tail}")
+    # reign log: as-at lead line + every reign per period
+    p10w, p3w = pods['p10'][0], pods['p3'][0]
+    lead = (f"As at {dlabel(as_of)}, the highest returning {label} fund over 10 years "
+            f"was {funds[p10w[0]]['name']} at {p10w[1]:.1f}% a year after fees. "
+            f"Over 3 years it was {funds[p3w[0]]['name']} at {p3w[1]:.1f}%.")
+    qf = new['quarterLabelsFull']
+    reign_rows = []
+    for p, _, plong in PERIODS:
+        seq = rib[p].split()
+        runs, start = [], 0
+        for i in range(1, len(seq) + 1):
+            if i == len(seq) or seq[i] != seq[start]:
+                qa, qb = qf[start], qf[i-1]
+                runs.append(f"{funds[seq[start]]['name']} ({qa})" if qa == qb
+                            else f"{funds[seq[start]]['name']} ({qa} to {qb})")
+                start = i
+        reign_rows.append({'per': plong, 'text': '; '.join(runs) + '.'})
 
-    # cherry-picking sentence from the four current #1s
-    winners = {}
-    for p in ('p3', 'p5', 'p7', 'p10'):
-        w = funds[cat['pods'][p][0][0]]['name']
-        winners.setdefault(w, []).append(PERIOD_LABEL[p])
-    names = list(winners)
-    if len(names) == 1:
-        cherry = f"{names[0]} tops all four tables right now. Hold that thought until next quarter."
-    else:
-        parts = []
-        for n in names:
-            ys = winners[n]
-            parts.append(f"{n} tops the {serial(ys)} year tables" if len(ys) > 1
-                         else f"{n} tops the {ys[0]} year table")
-        cherry = '. '.join(parts) + '.'
+    # hand-over cells: newest column vs the one before it
+    cells = []
+    for p, pshort, _ in PERIODS:
+        seq = rib[p].split()
+        a, b = seq[-2], seq[-1]
+        if a != b:
+            cells.append({'per': pshort, 'state': 'changed',
+                          'from': funds[a]['name'], 'to': funds[b]['name']})
+        else:
+            cells.append({'per': pshort, 'state': 'held', 'name': funds[b]['name']})
 
-    faq_best = (f"It depends on the timeframe you pick. As at {dlabel(as_of)}, in "
-                f"{label} funds: {cherry} Ask again next quarter.")
+    # distinct current #1s across the four periods (cherry input)
+    distinct_winners = len({pods[p][0][0] for p in ('p3', 'p5', 'p7', 'p10')})
 
-    p10w, p3w = cat['pods']['p10'][0], cat['pods']['p3'][0]
-    seo_line = (f"As at {dlabel(as_of)}, the highest returning {label} fund over 10 years "
-                f"was {funds[p10w[0]]['name']} at {p10w[1]:.1f}% a year after fees. "
-                f"Over 3 years it was {funds[p3w[0]]['name']} at {p3w[1]:.1f}%.")
-
-    # sanity: computed stats vs contract (contract Growth differs by design: AE)
-    cst = cat.get('st', {})
-    if cst and label != 'Growth':
-        for k, v in (('chg', chg), ('hold', hold), ('cad', cad)):
-            if cst.get(k) != v:
-                print(f"  note: {label} {k} computed {v} != contract {cst.get(k)}")
-        if cst.get('rankOrd') and rank and ordinal(rank) != cst['rankOrd']:
-            print(f"  note: {label} rank computed {ordinal(rank)} != contract {cst['rankOrd']}")
+    agg.append({'label': label, 'chg': chg, 'cad': cad, 'rank': rank,
+                'ly_name': ly_name, 'winners': distinct_winners})
 
     meta = {
         'title': f"Best performing {label} KiwiSaver funds | BetterSaver",
@@ -173,12 +180,51 @@ for cat in new['categories']:
 
     out_cats.append({
         'id': cat['id'], 'label': label, 'slug': SLUGS[cat['id']],
-        'funds': funds, 'pods': cat['pods'], 'rib': rib,
+        'funds': funds, 'pods': pods, 'ext': ext, 'rib': rib,
         'st': {'chg': chg, 'hold': hold, 'cad': cad},
-        'sentences': {'commentary': commentary, 'cherry': cherry,
-                      'faq_best': faq_best, 'seo_line': seo_line},
+        'lead': lead, 'reigns': reign_rows, 'handover': cells,
         'meta': meta,
     })
+
+# ---- category-independent prose (one block, identical on every page) ----
+tot_chg = sum(a['chg'] for a in agg)
+cad_min, cad_max = min(a['cad'] for a in agg), max(a['cad'] for a in agg)
+still_top = [a['ly_name'] for a in agg if a['rank'] == 1]
+gone = [a['ly_name'] for a in agg if a['rank'] is None]
+if len(still_top) == 0:
+    ly_line = "none of them is still on top today."
+elif len(still_top) == len(agg):
+    ly_line = "every one of them is still on top today."
+elif len(still_top) == 1:
+    ly_line = f"only one of them, {still_top[0]}, is still on top today."
+else:
+    ly_line = f"only {len(still_top)} of them are still on top today."
+if gone:
+    ly_line += ' ' + ' '.join(f"{n} is no longer offered." for n in gone)
+commentary = (f"Since December 2020 the 3 year #1 spot has changed {tot_chg} times "
+              f"across the five categories, a new name at the top roughly every "
+              f"{cad_min} to {cad_max} months. Of the five funds that held a "
+              f"3 year #1 a year ago, {ly_line}")
+
+max_w = max(a['winners'] for a in agg)
+multi = sum(1 for a in agg if a['winners'] > 1)
+max_cats = [a['label'] for a in agg if a['winners'] == max_w]
+cats_word = ("every one of the five categories" if multi == len(agg)
+             else f"{multi} of the five categories")
+cherry = (f"In {cats_word}, different periods crown different winners right now. "
+          f"{' and '.join(max_cats)}{' have ' if len(max_cats) > 1 else ' alone has '}"
+          f"{max_w} different #1s across {'their' if len(max_cats) > 1 else 'its'} four windows.")
+faq_best = (f"It depends on the category and the timeframe you pick. {cherry} "
+            f"Ask again next quarter.")
+
+last_q, prev_q = new['quarterLabelsFull'][-1], new['quarterLabelsFull'][-2]
+slots = sum(len(c['handover']) for c in out_cats)
+chg_n = sum(1 for c in out_cats for cell in c['handover'] if cell['state'] == 'changed')
+if chg_n == 0:
+    handover_title = (f"From {prev_q} to {last_q}, none of the {slots} #1 spots above "
+                      f"changed hands. The record simply grew one column longer.")
+else:
+    handover_title = f"From {prev_q} to {last_q}, {chg_n} of the {slots} #1 spots above changed hands."
 
 gro = next(c for c in out_cats if c['id'] == 'gro')
 seqg = gro['rib']['p3'].split()
@@ -197,15 +243,16 @@ out = {
     'sinceLabel': 'December 2020',
     'crown_count': len(crown_ids),
     'faq_changes': faq_changes,
+    'agg': {'commentary': commentary, 'cherry': cherry, 'faq_best': faq_best,
+            'handover_title': handover_title},
     'categories': out_cats,
 }
 json.dump(out, open(OUT, 'w'), indent=1, ensure_ascii=False)
 
-# regenerate the index page's front matter (meta description per quarter)
-gro_p10 = gro['pods']['p10'][0]
-idx_desc = (f"Best performing KiwiSaver funds over 3, 5, 7 and 10 years, updated quarterly "
-            f"from the Disclose Register. Top 10yr Growth fund as at {dlabel(as_of)}: "
-            f"{gro['funds'][gro_p10[0]]['name']}, {gro_p10[1]:.1f}% a year.")
+# index front matter: hand-over title + the quarterly cadence (notes SEO #4)
+idx_desc = (f"From {prev_q} to {last_q}, {chg_n} of the {slots} KiwiSaver #1 spots "
+            f"changed hands. The top 10 funds in every category over 3, 5, 7 and "
+            f"10 years, updated quarterly.")
 with open('content/kiwisaver-leaderboard/_index.md', 'w') as fh:
     fh.write('---\n')
     fh.write('title: "The KiwiSaver Leaderboard"\n')
@@ -213,9 +260,12 @@ with open('content/kiwisaver-leaderboard/_index.md', 'w') as fh:
     fh.write('  title: "Best performing KiwiSaver funds | The KiwiSaver leaderboard | BetterSaver"\n')
     fh.write(f'  description: "{idx_desc}"\n')
     fh.write('---\n')
-print(f"index meta description ({len(idx_desc)} chars)")
-print(f"wrote {OUT}: {len(out_cats)} categories, crown_count={out['crown_count']}, "
-      f"faq_changes={faq_changes}")
+
+print(f"wrote {OUT}: crown_count={out['crown_count']}, faq_changes={faq_changes}, "
+      f"handover {chg_n}/{slots}, links {linked} matched / {unlinked} unmatched")
+print('commentary:', commentary)
+print('cherry:', cherry)
+print(f"index meta ({len(idx_desc)} chars): {idx_desc}")
 for c in out_cats:
-    print(f"  {c['label']}: chg={c['st']['chg']} hold={c['st']['hold']} cad={c['st']['cad']}")
-    print(f"    {c['sentences']['commentary'][:150]}")
+    nm_ = [cell for cell in c['handover'] if cell['state'] == 'changed']
+    print(f"  {c['label']}: chg={c['st']['chg']} cad={c['st']['cad']} handover-changed={len(nm_)}")
