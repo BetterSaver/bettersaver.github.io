@@ -45,8 +45,10 @@
 .lb-hero-copy p.lead { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-mid); max-width: 540px; }
 .lb-hero-copy .text-link { font-size: 14px; font-weight: 500; text-decoration: underline; }
 .lb-hero-copy .meta { margin: 0; font-size: 12px; color: var(--text-faint); }
-/* Awaiting the lifestyle photo asset; the gradient panel holds its place. */
-.lb-hero-art { flex: 1 1 460px; min-width: 0; min-height: 560px; background: linear-gradient(165deg, #CBD2E2 0%, #A8B1C9 60%, #8E99B8 100%); }
+/* STAGING ONLY: watermarked iStock comp (editorial-use-only) so the team can
+   review the intended look. MUST be replaced with a commercially licensed or
+   own photo before this page ships to production (see the file name). */
+.lb-hero-art { flex: 1 1 460px; min-width: 0; min-height: 560px; background: linear-gradient(165deg, #CBD2E2 0%, #A8B1C9 60%, #8E99B8 100%) ; background-image: url('/images/leaderboard/hero-comp-istock-WATERMARKED-DO-NOT-SHIP.jpg'); background-size: cover; background-position: center; }
 
 /* Navy statement bands */
 .lb-scope .band { background: var(--navy); color: #FFFFFF; text-align: center; padding: 72px 40px; }
