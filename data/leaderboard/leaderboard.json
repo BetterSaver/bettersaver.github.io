@@ -60,6 +60,12 @@
  "sinceLabel": "December 2020",
  "crown_count": 49,
  "faq_changes": 10,
+ "agg": {
+  "commentary": "Since December 2020 the 3 year #1 spot has changed 54 times across the five categories, a new name at the top roughly every 5 to 7 months. Of the five funds that held a 3 year #1 a year ago, only one of them, Simplicity Growth, is still on top today.",
+  "cherry": "In every one of the five categories, different periods crown different winners right now. Defensive alone has 4 different #1s across its four windows.",
+  "faq_best": "It depends on the category and the timeframe you pick. In every one of the five categories, different periods crown different winners right now. Defensive alone has 4 different #1s across its four windows. Ask again next quarter.",
+  "handover_title": "From Q2 2026 to Q3 2026, 9 of the 20 #1 spots above changed hands."
+ },
  "categories": [
   {
    "id": "def",
@@ -128,68 +134,258 @@
      [
       "FND20538",
       7.51,
-      0.65
+      0.65,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/harbour-nz-core-fixed-interest-fund/"
      ],
      [
       "FND9387",
       5.93,
-      0.7
+      0.7,
+      "/kiwisaver-funds/goalsgetter-kiwisaver-scheme/amova-nz-corporate-bond-fund/"
      ],
      [
       "FND20532",
       5.85,
-      0.64
+      0.64,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/mercer-macquarie-nz-fixed-interest-fund/"
      ]
     ],
     "p5": [
      [
       "FND339",
       3.98,
-      0.25
+      0.25,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/cash-fund/"
      ],
      [
       "FND9386",
       3.95,
-      0.4
+      0.4,
+      "/kiwisaver-funds/goalsgetter-kiwisaver-scheme/amova-nz-cash-fund/"
      ],
      [
       "FND1153",
       3.92,
-      0.25
+      0.25,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/cash-fund/"
      ]
     ],
     "p10": [
      [
       "FND2463",
       2.98,
-      0.54
+      0.54,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/nz-bonds/"
      ],
      [
       "FND480",
       2.98,
-      0.75
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/fixed-interest/"
      ],
      [
       "FND550",
       2.92,
-      0.47
+      0.47,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/cash-fund/"
      ]
     ],
     "p7": [
      [
       "FND9386",
       3.08,
-      0.4
+      0.4,
+      "/kiwisaver-funds/goalsgetter-kiwisaver-scheme/amova-nz-cash-fund/"
      ],
      [
       "FND339",
       3.08,
-      0.25
+      0.25,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/cash-fund/"
      ],
      [
       "FND1153",
       3.07,
-      0.25
+      0.25,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/cash-fund/"
+     ]
+    ]
+   },
+   "ext": {
+    "p3": [
+     [
+      "Smart UK Cash",
+      6.46,
+      0.49,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/uk-cash-fund/"
+     ],
+     [
+      "InvestNow Russell Investments NZ Fixed Interest",
+      5.79,
+      0.48,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/russell-investments-nz-fixed-interest-fund/"
+     ],
+     [
+      "Kōura Fixed Interest",
+      5.76,
+      0.63,
+      "/kiwisaver-funds/k-ura-kiwisaver-scheme/fixed-interest/"
+     ],
+     [
+      "QuayStreet Fixed Interest",
+      5.59,
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/fixed-interest/"
+     ],
+     [
+      "Generate Cashplus",
+      5.54,
+      0.43,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/cashplus-fund/"
+     ],
+     [
+      "Simplicity Defensive",
+      5.51,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/defensive-fund/"
+     ],
+     [
+      "OneAnswer NZ Fixed Interest",
+      5.43,
+      0.34,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/nz-fixed-interest/"
+     ]
+    ],
+    "p5": [
+     [
+      "Smart UK Cash",
+      5.39,
+      0.49,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/uk-cash-fund/"
+     ],
+     [
+      "ANZ Cash",
+      3.89,
+      0.22,
+      "/kiwisaver-funds/anz-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "OneAnswer Cash",
+      3.88,
+      0.22,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "ANZ Default Cash",
+      3.88,
+      0.23,
+      "/kiwisaver-funds/anz-default-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "Fisher Funds Cash",
+      3.84,
+      0.47,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/cash-fund/"
+     ],
+     [
+      "Milford Kiwisaver Cash",
+      3.78,
+      0.2,
+      "/kiwisaver-funds/milford-kiwisaver-plan/kiwisaver-cash-fund/"
+     ],
+     [
+      "BNZ Cash",
+      3.78,
+      0.3,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/cash-fund/"
+     ]
+    ],
+    "p7": [
+     [
+      "Smart UK Cash",
+      3.68,
+      0.49,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/uk-cash-fund/"
+     ],
+     [
+      "ANZ Cash",
+      3.03,
+      0.22,
+      "/kiwisaver-funds/anz-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "Fisher Funds Cash",
+      3.03,
+      0.47,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/cash-fund/"
+     ],
+     [
+      "OneAnswer Cash",
+      3.02,
+      0.22,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "ANZ Default Cash",
+      3.02,
+      0.23,
+      "/kiwisaver-funds/anz-default-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "BNZ Cash",
+      2.9,
+      0.3,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "Smart NZ Cash",
+      2.85,
+      0.52,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/nz-cash-fund/"
+     ]
+    ],
+    "p10": [
+     [
+      "Smart UK Cash",
+      3.25,
+      0.49,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/uk-cash-fund/"
+     ],
+     [
+      "MAS Cash",
+      2.84,
+      0.25,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "ANZ Cash",
+      2.8,
+      0.22,
+      "/kiwisaver-funds/anz-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "Westpac Cash",
+      2.8,
+      0.25,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "NZ Funds Income Strategy",
+      2.79,
+      1.12,
+      "/kiwisaver-funds/nz-funds-kiwisaver-scheme/income-strategy/"
+     ],
+     [
+      "ANZ Default Cash",
+      2.77,
+      0.23,
+      "/kiwisaver-funds/anz-default-kiwisaver-scheme/cash-fund/"
+     ],
+     [
+      "OneAnswer Cash",
+      2.76,
+      0.22,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/cash-fund/"
      ]
     ]
    },
@@ -204,12 +400,48 @@
     "hold": 8,
     "cad": 7
    },
-   "sentences": {
-    "commentary": "Since December 2020 the 3 year #1 in Defensive has changed 10 times and been held by 8 different funds, a new name at the top roughly every 7 months. Last year's 3 year #1, QuayStreet Fixed Interest, today ranks 7th of 47 defensive funds.",
-    "cherry": "InvestNow Harbour NZ Core Fixed Interest tops the 3 year table. Westpac Cash tops the 5 year table. GoalsGetter Amova NZ Cash tops the 7 year table. Smart NZ Bonds tops the 10 year table.",
-    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Defensive funds: InvestNow Harbour NZ Core Fixed Interest tops the 3 year table. Westpac Cash tops the 5 year table. GoalsGetter Amova NZ Cash tops the 7 year table. Smart NZ Bonds tops the 10 year table. Ask again next quarter.",
-    "seo_line": "As at 30 September 2026, the highest returning Defensive fund over 10 years was Smart NZ Bonds at 3.0% a year after fees. Over 3 years it was InvestNow Harbour NZ Core Fixed Interest at 7.5%."
-   },
+   "lead": "As at 30 September 2026, the highest returning Defensive fund over 10 years was Smart NZ Bonds at 3.0% a year after fees. Over 3 years it was InvestNow Harbour NZ Core Fixed Interest at 7.5%.",
+   "reigns": [
+    {
+     "per": "3 year",
+     "text": "OneAnswer NZ Fixed Interest (Q4 2020); NZ Funds Income Strategy (Q1 2021 to Q2 2021); Summer Global Fixed Interest (Q3 2021); Smart Overseas Bonds (Q4 2021); NZ Funds Income Strategy (Q1 2022 to Q2 2023); Westpac Cash (Q3 2023); GoalsGetter Amova NZ Cash (Q4 2023 to Q3 2024); NZ Funds Income Strategy (Q4 2024); GoalsGetter Amova NZ Cash (Q1 2025); QuayStreet Fixed Interest (Q2 2025 to Q3 2025); InvestNow Harbour NZ Core Fixed Interest (Q4 2025 to Q3 2026)."
+    },
+    {
+     "per": "5 year",
+     "text": "Smart Overseas Bonds (Q4 2020); NZ Funds Income Strategy (Q1 2021); Smart NZ Bonds (Q2 2021 to Q4 2021); NZ Funds Income Strategy (Q1 2022 to Q1 2024); GoalsGetter Amova NZ Cash (Q2 2024 to Q4 2024); NZ Funds Income Strategy (Q1 2025); Westpac Cash (Q2 2025 to Q3 2026)."
+    },
+    {
+     "per": "7 year",
+     "text": "Smart NZ Bonds (Q4 2020 to Q2 2021); Smart Overseas Bonds (Q3 2021); Smart NZ Bonds (Q4 2021); NZ Funds Income Strategy (Q1 2022 to Q2 2023); Fisher Funds Cash (Q3 2023); NZ Funds Income Strategy (Q4 2023 to Q1 2024); Fisher Funds Cash (Q2 2024); NZ Funds Income Strategy (Q3 2024 to Q4 2025); GoalsGetter Amova NZ Cash (Q1 2026 to Q3 2026)."
+    },
+    {
+     "per": "10 year",
+     "text": "Smart Overseas Non Govt Bd (Q4 2020 to Q4 2021); NZ Funds Income Strategy (Q1 2022 to Q4 2022); Smart NZ Bonds (Q1 2023 to Q4 2024); QuayStreet Fixed Interest (Q1 2025); NZ Funds Income Strategy (Q2 2025 to Q4 2025); QuayStreet Fixed Interest (Q1 2026 to Q2 2026); Smart NZ Bonds (Q3 2026)."
+    }
+   ],
+   "handover": [
+    {
+     "per": "3 yr",
+     "state": "held",
+     "name": "InvestNow Harbour NZ Core Fixed Interest"
+    },
+    {
+     "per": "5 yr",
+     "state": "held",
+     "name": "Westpac Cash"
+    },
+    {
+     "per": "7 yr",
+     "state": "held",
+     "name": "GoalsGetter Amova NZ Cash"
+    },
+    {
+     "per": "10 yr",
+     "state": "changed",
+     "from": "QuayStreet Fixed Interest",
+     "to": "Smart NZ Bonds"
+    }
+   ],
    "meta": {
     "title": "Best performing Defensive KiwiSaver funds | BetterSaver",
     "description": "The best performing Defensive KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top defensive fund over 10 years was Smart NZ Bonds at 3.0% a year after fees."
@@ -282,68 +514,258 @@
      [
       "FND529",
       7.82,
-      0.4
+      0.4,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/conservative-fund/"
      ],
      [
       "FND36390",
       7.76,
-      0.93
+      0.93,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/fisher-funds-conservative-fund/"
      ],
      [
       "FND41804",
       7.7,
-      0.47
+      0.47,
+      "/kiwisaver-funds/sharesies-kiwisaver-scheme/smartshares-conservative-fund/"
      ]
     ],
     "p5": [
      [
       "FND825",
       4.4,
-      0.75
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/conservative-fund/"
      ],
      [
       "FND827",
       4.1,
-      0.75
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/income/"
      ],
      [
       "FND1276",
       3.79,
-      0.91
+      0.91,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/capital-guaranteed/"
      ]
     ],
     "p10": [
      [
       "FND825",
       4.58,
-      0.75
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/conservative-fund/"
      ],
      [
       "FND2477",
       4.47,
-      0.57
+      0.57,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/conservative-fund/"
      ],
      [
       "FND2174",
       4.43,
-      0.72
+      0.72,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/conservative-balanced-fund/"
      ]
     ],
     "p7": [
      [
       "FND825",
       4.23,
-      0.75
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/conservative-fund/"
      ],
      [
       "FND2477",
       3.89,
-      0.57
+      0.57,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/conservative-fund/"
      ],
      [
       "FND14932",
       3.81,
-      1.17
+      1.17,
+      "/kiwisaver-funds/pathfinder-kiwisaver-plan/conservative-fund/"
+     ]
+    ]
+   },
+   "ext": {
+    "p3": [
+     [
+      "SBS Wealth Lifestages Conservative Option",
+      7.59,
+      0.94,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-conservative-option/"
+     ],
+     [
+      "Smart Conservative",
+      7.53,
+      0.57,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/conservative-fund/"
+     ],
+     [
+      "Westpac Conservative",
+      7.49,
+      0.4,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/conservative-fund/"
+     ],
+     [
+      "ANZ Conservative Balanced",
+      7.28,
+      0.72,
+      "/kiwisaver-funds/anz-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "OneAnswer Conservative Balanced",
+      7.28,
+      0.72,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "ANZ Default Conservative Balanced",
+      7.28,
+      0.72,
+      "/kiwisaver-funds/anz-default-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "Booster Asset Class Conservative",
+      7.24,
+      1.11,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/asset-class-conservative-fund/"
+     ]
+    ],
+    "p5": [
+     [
+      "SBS Wealth Lifestages Conservative Option",
+      3.71,
+      0.94,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-conservative-option/"
+     ],
+     [
+      "Fisher Funds Core Conservative",
+      3.66,
+      0.54,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/core-conservative-fund/"
+     ],
+     [
+      "BNZ First Home Buyer",
+      3.66,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/first-home-buyer-fund/"
+     ],
+     [
+      "InvestNow Milford Conservative",
+      3.58,
+      0.85,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/milford-conservative-fund/"
+     ],
+     [
+      "Smart Conservative",
+      3.48,
+      0.57,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/conservative-fund/"
+     ],
+     [
+      "ASB Conservative",
+      3.43,
+      0.4,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/conservative-fund/"
+     ],
+     [
+      "Westpac Conservative",
+      3.33,
+      0.4,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/conservative-fund/"
+     ]
+    ],
+    "p7": [
+     [
+      "ANZ Conservative Balanced",
+      3.76,
+      0.72,
+      "/kiwisaver-funds/anz-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "OneAnswer Conservative Balanced",
+      3.76,
+      0.72,
+      "/kiwisaver-funds/oneanswer-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "ANZ Default Conservative Balanced",
+      3.76,
+      0.72,
+      "/kiwisaver-funds/anz-default-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "Fisher Funds Core Conservative",
+      3.66,
+      0.54,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/core-conservative-fund/"
+     ],
+     [
+      "QuayStreet Income",
+      3.61,
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/income/"
+     ],
+     [
+      "Westpac Conservative",
+      3.49,
+      0.4,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/conservative-fund/"
+     ],
+     [
+      "Fisher Funds Conservative",
+      3.48,
+      0.9,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/conservative-fund/"
+     ]
+    ],
+    "p10": [
+     [
+      "ANZ Conservative Balanced",
+      4.43,
+      0.72,
+      "/kiwisaver-funds/anz-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "ANZ Default Conservative Balanced",
+      4.42,
+      0.72,
+      "/kiwisaver-funds/anz-default-kiwisaver-scheme/conservative-balanced-fund/"
+     ],
+     [
+      "QuayStreet Income",
+      4.37,
+      0.75,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/income/"
+     ],
+     [
+      "Milford Conservative",
+      4.34,
+      0.85,
+      "/kiwisaver-funds/milford-kiwisaver-plan/conservative-fund/"
+     ],
+     [
+      "Fisher Funds Core Conservative",
+      4.26,
+      0.54,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/core-conservative-fund/"
+     ],
+     [
+      "Fisher Funds Conservative",
+      4.05,
+      0.9,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/conservative-fund/"
+     ],
+     [
+      "Westpac Conservative",
+      4.03,
+      0.4,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/conservative-fund/"
      ]
     ]
    },
@@ -358,12 +780,49 @@
     "hold": 10,
     "cad": 5
    },
-   "sentences": {
-    "commentary": "Since December 2020 the 3 year #1 in Conservative has changed 13 times and been held by 10 different funds, a new name at the top roughly every 5 months. Last year's 3 year #1, Booster Asset Class Conservative, today ranks 10th of 41 conservative funds.",
-    "cherry": "ASB Conservative tops the 3 year table. QuayStreet Conservative tops the 5, 7 and 10 year tables.",
-    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Conservative funds: ASB Conservative tops the 3 year table. QuayStreet Conservative tops the 5, 7 and 10 year tables. Ask again next quarter.",
-    "seo_line": "As at 30 September 2026, the highest returning Conservative fund over 10 years was QuayStreet Conservative at 4.6% a year after fees. Over 3 years it was ASB Conservative at 7.8%."
-   },
+   "lead": "As at 30 September 2026, the highest returning Conservative fund over 10 years was QuayStreet Conservative at 4.6% a year after fees. Over 3 years it was ASB Conservative at 7.8%.",
+   "reigns": [
+    {
+     "per": "3 year",
+     "text": "Simplicity Conservative (Q4 2020); OneAnswer Conservative Balanced (Q1 2021 to Q1 2022); Pathfinder Conservative (Q2 2022 to Q4 2022); QuayStreet Income (Q1 2023); Pathfinder Conservative (Q2 2023); QuayStreet Income (Q3 2023 to Q4 2023); Pathfinder Conservative (Q1 2024); Booster Capital Guaranteed (Q2 2024); QuayStreet Income (Q3 2024); QuayStreet Conservative (Q4 2024 to Q1 2025); InvestNow Milford Conservative (Q2 2025); Booster Asset Class Conservative (Q3 2025); InvestNow Fisher Funds Conservative (Q4 2025 to Q2 2026); ASB Conservative (Q3 2026)."
+    },
+    {
+     "per": "5 year",
+     "text": "Milford Conservative (Q4 2020 to Q1 2021); OneAnswer Conservative Balanced (Q2 2021 to Q2 2022); QuayStreet Income (Q3 2022 to Q3 2023); OneAnswer Conservative Balanced (Q4 2023); Fisher Funds Core Conservative (Q1 2024); Pathfinder Conservative (Q2 2024 to Q4 2024); Smart Conservative (Q1 2025); QuayStreet Conservative (Q2 2025 to Q3 2026)."
+    },
+    {
+     "per": "7 year",
+     "text": "Milford Conservative (Q4 2020 to Q3 2021); OneAnswer Conservative Balanced (Q4 2021 to Q1 2022); Smart Conservative (Q2 2022); Milford Conservative (Q3 2022 to Q2 2023); QuayStreet Income (Q3 2023); OneAnswer Conservative Balanced (Q4 2023); Milford Conservative (Q1 2024); QuayStreet Conservative (Q2 2024); Milford Conservative (Q3 2024); QuayStreet Conservative (Q4 2024); Milford Conservative (Q1 2025 to Q2 2025); QuayStreet Conservative (Q3 2025); OneAnswer Conservative Balanced (Q4 2025); QuayStreet Conservative (Q1 2026 to Q3 2026)."
+    },
+    {
+     "per": "10 year",
+     "text": "OneAnswer Conservative Balanced (Q4 2020 to Q2 2022); Milford Conservative (Q3 2022 to Q1 2026); Smart Conservative (Q2 2026); QuayStreet Conservative (Q3 2026)."
+    }
+   ],
+   "handover": [
+    {
+     "per": "3 yr",
+     "state": "changed",
+     "from": "InvestNow Fisher Funds Conservative",
+     "to": "ASB Conservative"
+    },
+    {
+     "per": "5 yr",
+     "state": "held",
+     "name": "QuayStreet Conservative"
+    },
+    {
+     "per": "7 yr",
+     "state": "held",
+     "name": "QuayStreet Conservative"
+    },
+    {
+     "per": "10 yr",
+     "state": "changed",
+     "from": "Smart Conservative",
+     "to": "QuayStreet Conservative"
+    }
+   ],
    "meta": {
     "title": "Best performing Conservative KiwiSaver funds | BetterSaver",
     "description": "The best performing Conservative KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top conservative fund over 10 years was QuayStreet Conservative at 4.6% a year after fees."
@@ -412,68 +871,258 @@
      [
       "FND40599",
       13.42,
-      0.25
+      0.25,
+      "/kiwisaver-funds/kernel-kiwisaver-plan/balanced-fund/"
      ],
      [
       "FND824",
       13.15,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/socially-responsible-investment/"
      ],
      [
       "FND531",
       12.4,
-      0.65
+      0.65,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/balanced-fund/"
      ]
     ],
     "p5": [
      [
       "FND823",
       8.59,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/balanced-fund/"
      ],
      [
       "FND824",
       8.26,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/socially-responsible-investment/"
      ],
      [
       "FND531",
       6.36,
-      0.65
+      0.65,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/balanced-fund/"
      ]
     ],
     "p10": [
      [
       "FND823",
       8.06,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/balanced-fund/"
      ],
      [
       "FND748",
       7.76,
-      1.05
+      1.05,
+      "/kiwisaver-funds/milford-kiwisaver-plan/balanced-fund/"
      ],
      [
       "FND824",
       7.72,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/socially-responsible-investment/"
      ]
     ],
     "p7": [
      [
       "FND823",
       8.32,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/balanced-fund/"
      ],
      [
       "FND824",
       8.0,
-      1.0
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/socially-responsible-investment/"
      ],
      [
       "FND14931",
       7.58,
-      1.3
+      1.3,
+      "/kiwisaver-funds/pathfinder-kiwisaver-plan/balanced-fund/"
+     ]
+    ]
+   },
+   "ext": {
+    "p3": [
+     [
+      "QuayStreet Balanced",
+      12.39,
+      1.0,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Simplicity Default",
+      12.33,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/default-fund/"
+     ],
+     [
+      "AMP Balanced",
+      12.29,
+      0.8,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "AMP Balanced Fund No. 2",
+      12.29,
+      0.8,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/balanced-fund-no-2/"
+     ],
+     [
+      "Simplicity Balanced",
+      12.27,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "MAS Balanced",
+      12.24,
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Fisher Funds Default",
+      12.23,
+      0.36,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/default-fund/"
+     ]
+    ],
+    "p5": [
+     [
+      "SBS Wealth Lifestages Balanced Option",
+      6.23,
+      1.1,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-balanced-option/"
+     ],
+     [
+      "Simplicity Balanced",
+      6.0,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "AMP Balanced",
+      5.9,
+      0.8,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "AMP Balanced Fund No. 2",
+      5.89,
+      0.8,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/balanced-fund-no-2/"
+     ],
+     [
+      "Smart Ethica",
+      5.8,
+      0.7,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/ethica/"
+     ],
+     [
+      "BNZ Balanced",
+      5.75,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Smart Balanced",
+      5.71,
+      0.6,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/balanced-fund/"
+     ]
+    ],
+    "p7": [
+     [
+      "Smart Ethica",
+      7.15,
+      0.7,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/ethica/"
+     ],
+     [
+      "Milford Balanced",
+      7.07,
+      1.05,
+      "/kiwisaver-funds/milford-kiwisaver-plan/balanced-fund/"
+     ],
+     [
+      "MAS Balanced",
+      6.96,
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Simplicity Balanced",
+      6.8,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "ASB Balanced",
+      6.59,
+      0.65,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Smart Balanced",
+      6.49,
+      0.6,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Westpac Balanced",
+      6.43,
+      0.5,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/balanced-fund/"
+     ]
+    ],
+    "p10": [
+     [
+      "MAS Balanced",
+      7.43,
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Simplicity Balanced",
+      7.39,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "ASB Balanced",
+      7.2,
+      0.65,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Smart Ethica",
+      7.08,
+      0.7,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/ethica/"
+     ],
+     [
+      "BNZ Balanced",
+      7.03,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Westpac Balanced",
+      6.92,
+      0.5,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/balanced-fund/"
+     ],
+     [
+      "Booster Socially Responsible Balanced",
+      6.75,
+      1.21,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/socially-responsible-balanced-fund/"
      ]
     ]
    },
@@ -488,12 +1137,48 @@
     "hold": 7,
     "cad": 7
    },
-   "sentences": {
-    "commentary": "Since December 2020 the 3 year #1 in Balanced has changed 10 times and been held by 7 different funds, a new name at the top roughly every 7 months. Last year's 3 year #1, QuayStreet Socially Responsible Investment, today ranks 2nd of 56 balanced funds.",
-    "cherry": "Kernel Balanced tops the 3 year table. QuayStreet Balanced tops the 5, 7 and 10 year tables.",
-    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Balanced funds: Kernel Balanced tops the 3 year table. QuayStreet Balanced tops the 5, 7 and 10 year tables. Ask again next quarter.",
-    "seo_line": "As at 30 September 2026, the highest returning Balanced fund over 10 years was QuayStreet Balanced at 8.1% a year after fees. Over 3 years it was Kernel Balanced at 13.4%."
-   },
+   "lead": "As at 30 September 2026, the highest returning Balanced fund over 10 years was QuayStreet Balanced at 8.1% a year after fees. Over 3 years it was Kernel Balanced at 13.4%.",
+   "reigns": [
+    {
+     "per": "3 year",
+     "text": "Milford Balanced (Q4 2020); Smart Ethica (Q1 2021 to Q2 2021); Pie Balanced (Q3 2021); Smart Ethica (Q4 2021); Milford Balanced (Q1 2022); Pathfinder Balanced (Q2 2022 to Q3 2022); Milford Balanced (Q4 2022 to Q1 2023); Pathfinder Balanced (Q2 2023); QuayStreet Balanced (Q3 2023 to Q3 2024); QuayStreet Socially Responsible Investment (Q4 2024 to Q4 2025); Kernel Balanced (Q1 2026 to Q3 2026)."
+    },
+    {
+     "per": "5 year",
+     "text": "Milford Balanced (Q4 2020 to Q1 2024); Pathfinder Balanced (Q2 2024 to Q3 2024); QuayStreet Balanced (Q4 2024); Milford Balanced (Q1 2025); QuayStreet Socially Responsible Investment (Q2 2025); QuayStreet Balanced (Q3 2025 to Q3 2026)."
+    },
+    {
+     "per": "7 year",
+     "text": "Milford Balanced (Q4 2020 to Q3 2024); QuayStreet Balanced (Q4 2024); Milford Balanced (Q1 2025 to Q2 2025); QuayStreet Socially Responsible Investment (Q3 2025 to Q4 2025); QuayStreet Balanced (Q1 2026 to Q3 2026)."
+    },
+    {
+     "per": "10 year",
+     "text": "Milford Balanced (Q4 2020 to Q4 2025); QuayStreet Balanced (Q1 2026); Milford Balanced (Q2 2026); QuayStreet Balanced (Q3 2026)."
+    }
+   ],
+   "handover": [
+    {
+     "per": "3 yr",
+     "state": "held",
+     "name": "Kernel Balanced"
+    },
+    {
+     "per": "5 yr",
+     "state": "held",
+     "name": "QuayStreet Balanced"
+    },
+    {
+     "per": "7 yr",
+     "state": "held",
+     "name": "QuayStreet Balanced"
+    },
+    {
+     "per": "10 yr",
+     "state": "changed",
+     "from": "Milford Balanced",
+     "to": "QuayStreet Balanced"
+    }
+   ],
    "meta": {
     "title": "Best performing Balanced KiwiSaver funds | BetterSaver",
     "description": "The best performing Balanced KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top balanced fund over 10 years was QuayStreet Balanced at 8.1% a year after fees."
@@ -546,68 +1231,258 @@
      [
       "FND697",
       15.54,
-      0.24
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND135",
       15.22,
-      0.81
+      0.81,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND1160",
       15.09,
-      0.98
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/growth-fund/"
      ]
     ],
     "p5": [
      [
       "FND826",
       10.48,
-      1.25
+      1.25,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND697",
       8.3,
-      0.24
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND42062",
       8.03,
-      1.17
+      1.17,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-growth-option/"
      ]
     ],
     "p10": [
      [
       "FND697",
       9.89,
-      0.24
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND826",
       9.72,
-      1.25
+      1.25,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND750",
       9.68,
-      1.05
+      1.05,
+      "/kiwisaver-funds/milford-kiwisaver-plan/active-growth-fund/"
      ]
     ],
     "p7": [
      [
       "FND826",
       10.12,
-      1.25
+      1.25,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/growth-fund/"
      ],
      [
       "FND14930",
       9.96,
-      1.35
+      1.35,
+      "/kiwisaver-funds/pathfinder-kiwisaver-plan/growth-fund/"
      ],
      [
       "FND697",
       9.3,
-      0.24
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/growth-fund/"
+     ]
+    ]
+   },
+   "ext": {
+    "p3": [
+     [
+      "ASB Growth",
+      14.89,
+      0.7,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "QuayStreet Growth",
+      14.88,
+      1.25,
+      "/kiwisaver-funds/quaystreet-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "AMP Global Select Growth",
+      14.77,
+      1.15,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/global-select-growth-fund/"
+     ],
+     [
+      "Westpac Growth",
+      14.69,
+      0.55,
+      "/kiwisaver-funds/westpac-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "BNZ Growth",
+      14.48,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "SBS Wealth Lifestages Growth Option",
+      14.19,
+      1.17,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-growth-option/"
+     ],
+     [
+      "New Zealand Defence Force Growth",
+      14.1,
+      0.79,
+      "/kiwisaver-funds/new-zealand-defence-force-kiwisaver-scheme/growth-fund/"
+     ]
+    ],
+    "p5": [
+     [
+      "ASB Growth",
+      7.98,
+      0.7,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "AMP Growth",
+      7.72,
+      0.81,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "InvestNow Foundation Series Growth",
+      7.52,
+      0.38,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/foundation-series-growth-fund/"
+     ],
+     [
+      "BNZ Growth",
+      7.37,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "InvestNow Milford Active Growth",
+      7.37,
+      1.05,
+      "/kiwisaver-funds/investnow-kiwisaver-scheme/milford-active-growth-fund/"
+     ],
+     [
+      "Generate Growth",
+      7.36,
+      1.25,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "Smart Growth",
+      7.34,
+      0.61,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/growth-fund/"
+     ]
+    ],
+    "p7": [
+     [
+      "Milford Active Growth",
+      9.28,
+      1.05,
+      "/kiwisaver-funds/milford-kiwisaver-plan/active-growth-fund/"
+     ],
+     [
+      "MAS Growth",
+      8.96,
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "BNZ Growth",
+      8.39,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "AMP Global Select Growth",
+      8.39,
+      1.15,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/global-select-growth-fund/"
+     ],
+     [
+      "ASB Growth",
+      8.31,
+      0.7,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "Generate Growth",
+      8.23,
+      1.25,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "Pie Growth",
+      8.12,
+      1.03,
+      "/kiwisaver-funds/pie-kiwisaver-scheme/growth-fund/"
+     ]
+    ],
+    "p10": [
+     [
+      "MAS Growth",
+      9.34,
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "Generate Growth",
+      9.17,
+      1.25,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "BNZ Growth",
+      8.99,
+      0.45,
+      "/kiwisaver-funds/bnz-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "ASB Growth",
+      8.9,
+      0.7,
+      "/kiwisaver-funds/asb-kiwisaver-scheme/growth-fund/"
+     ],
+     [
+      "AMP Global Select Growth",
+      8.74,
+      1.15,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/global-select-growth-fund/"
+     ],
+     [
+      "Fisher Funds Growth",
+      8.72,
+      1.23,
+      "/kiwisaver-funds/fisher-funds-kiwisaver-plan/growth-fund/"
+     ],
+     [
+      "AMP Growth",
+      8.51,
+      0.81,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/growth-fund/"
      ]
     ]
    },
@@ -622,12 +1497,50 @@
     "hold": 7,
     "cad": 7
    },
-   "sentences": {
-    "commentary": "Since December 2020 the 3 year #1 in Growth has changed 10 times and been held by 7 different funds, a new name at the top roughly every 7 months. Last year's 3 year #1, Simplicity Growth, today ranks 1st of 40 growth funds, still on top, for now.",
-    "cherry": "Simplicity Growth tops the 3 and 10 year tables. QuayStreet Growth tops the 5 and 7 year tables.",
-    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Growth funds: Simplicity Growth tops the 3 and 10 year tables. QuayStreet Growth tops the 5 and 7 year tables. Ask again next quarter.",
-    "seo_line": "As at 30 September 2026, the highest returning Growth fund over 10 years was Simplicity Growth at 9.9% a year after fees. Over 3 years it was Simplicity Growth at 15.5%."
-   },
+   "lead": "As at 30 September 2026, the highest returning Growth fund over 10 years was Simplicity Growth at 9.9% a year after fees. Over 3 years it was Simplicity Growth at 15.5%.",
+   "reigns": [
+    {
+     "per": "3 year",
+     "text": "Generate Growth (Q4 2020); Milford Active Growth (Q1 2021 to Q2 2021); Pie Growth (Q3 2021 to Q4 2021); Milford Active Growth (Q1 2022); Pathfinder Growth (Q2 2022 to Q4 2022); Milford Active Growth (Q1 2023 to Q3 2023); QuayStreet Growth (Q4 2023 to Q2 2025); Simplicity Growth (Q3 2025); QuayStreet Growth (Q4 2025 to Q1 2026); AMP Growth (Q2 2026); Simplicity Growth (Q3 2026)."
+    },
+    {
+     "per": "5 year",
+     "text": "Milford Active Growth (Q4 2020 to Q1 2024); Pathfinder Growth (Q2 2024 to Q4 2024); Milford Active Growth (Q1 2025 to Q2 2025); QuayStreet Growth (Q3 2025 to Q3 2026)."
+    },
+    {
+     "per": "7 year",
+     "text": "Milford Active Growth (Q4 2020 to Q4 2025); QuayStreet Growth (Q1 2026); Pathfinder Growth (Q2 2026); QuayStreet Growth (Q3 2026)."
+    },
+    {
+     "per": "10 year",
+     "text": "Milford Active Growth (Q4 2020 to Q2 2026); Simplicity Growth (Q3 2026)."
+    }
+   ],
+   "handover": [
+    {
+     "per": "3 yr",
+     "state": "changed",
+     "from": "AMP Growth",
+     "to": "Simplicity Growth"
+    },
+    {
+     "per": "5 yr",
+     "state": "held",
+     "name": "QuayStreet Growth"
+    },
+    {
+     "per": "7 yr",
+     "state": "changed",
+     "from": "Pathfinder Growth",
+     "to": "QuayStreet Growth"
+    },
+    {
+     "per": "10 yr",
+     "state": "changed",
+     "from": "Milford Active Growth",
+     "to": "Simplicity Growth"
+    }
+   ],
    "meta": {
     "title": "Best performing Growth KiwiSaver funds | BetterSaver",
     "description": "The best performing Growth KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top growth fund over 10 years was Simplicity Growth at 9.9% a year after fees."
@@ -692,68 +1605,258 @@
      [
       "FND37625",
       19.03,
-      0.25
+      0.25,
+      "/kiwisaver-funds/kernel-kiwisaver-plan/high-growth-fund/"
      ],
      [
       "FND37523",
       18.4,
-      1.31
+      1.31,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/socially-responsible-geared-growth-fund/"
      ],
      [
       "FND1162",
       18.28,
-      0.98
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/global-equities/"
      ]
     ],
     "p5": [
      [
       "FND42061",
       9.89,
-      1.24
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-aggressive-option/"
      ],
      [
       "FND2926",
       9.73,
-      1.24
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/high-growth-fund/"
      ],
      [
       "FND38",
       9.13,
-      0.88
+      0.88,
+      "/kiwisaver-funds/new-zealand-defence-force-kiwisaver-scheme/shares-fund/"
      ]
     ],
     "p10": [
      [
       "FND1162",
       11.7,
-      0.98
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/global-equities/"
      ],
      [
       "FND1286",
       11.64,
-      1.41
+      1.41,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/geared-growth-fund/"
      ],
      [
       "FND928",
       10.66,
-      1.27
+      1.27,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/focused-growth-fund/"
      ]
     ],
     "p7": [
      [
       "FND1162",
       11.31,
-      0.98
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/global-equities/"
      ],
      [
       "FND15503",
       11.0,
-      1.15
+      1.15,
+      "/kiwisaver-funds/milford-kiwisaver-plan/aggressive-fund/"
      ],
      [
       "FND1286",
       10.72,
-      1.41
+      1.41,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/geared-growth-fund/"
+     ]
+    ]
+   },
+   "ext": {
+    "p3": [
+     [
+      "Simplicity High Growth",
+      18.05,
+      0.24,
+      "/kiwisaver-funds/simplicity-kiwisaver-scheme/high-growth-fund/"
+     ],
+     [
+      "New Zealand Defence Force Shares",
+      17.68,
+      0.88,
+      "/kiwisaver-funds/new-zealand-defence-force-kiwisaver-scheme/shares-fund/"
+     ],
+     [
+      "AMP Aggressive",
+      17.37,
+      0.82,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/aggressive-fund/"
+     ],
+     [
+      "SBS Wealth Lifestages Aggressive Option",
+      17.12,
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-aggressive-option/"
+     ],
+     [
+      "MAS Aggressive",
+      16.89,
+      0.97,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/aggressive-fund/"
+     ],
+     [
+      "SBS Wealth High Growth",
+      16.84,
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/high-growth-fund/"
+     ],
+     [
+      "Booster Geared Growth",
+      16.72,
+      1.41,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/geared-growth-fund/"
+     ]
+    ],
+    "p5": [
+     [
+      "MAS Global Equities",
+      9.1,
+      0.98,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/global-equities/"
+     ],
+     [
+      "AMP Aggressive",
+      8.99,
+      0.82,
+      "/kiwisaver-funds/amp-kiwisaver-scheme/aggressive-fund/"
+     ],
+     [
+      "Generate Focused Growth",
+      8.9,
+      1.27,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/focused-growth-fund/"
+     ],
+     [
+      "Smart High Growth",
+      8.89,
+      0.63,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/high-growth-fund/"
+     ],
+     [
+      "Booster Asset Class Growth",
+      8.71,
+      1.25,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/asset-class-growth-fund/"
+     ],
+     [
+      "Booster Socially Responsible High Growth",
+      8.35,
+      1.24,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/socially-responsible-high-growth-fund/"
+     ],
+     [
+      "New Zealand Defence Force High Growth",
+      8.28,
+      0.86,
+      "/kiwisaver-funds/new-zealand-defence-force-kiwisaver-scheme/high-growth-fund/"
+     ]
+    ],
+    "p7": [
+     [
+      "Booster Socially Responsible High Growth",
+      10.54,
+      1.24,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/socially-responsible-high-growth-fund/"
+     ],
+     [
+      "New Zealand Defence Force Shares",
+      10.16,
+      0.88,
+      "/kiwisaver-funds/new-zealand-defence-force-kiwisaver-scheme/shares-fund/"
+     ],
+     [
+      "MAS Aggressive",
+      10.14,
+      0.97,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/aggressive-fund/"
+     ],
+     [
+      "SBS Wealth Lifestages Aggressive Option",
+      9.79,
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-aggressive-option/"
+     ],
+     [
+      "Generate Focused Growth",
+      9.76,
+      1.27,
+      "/kiwisaver-funds/generate-kiwisaver-scheme/focused-growth-fund/"
+     ],
+     [
+      "Smart High Growth",
+      9.68,
+      0.63,
+      "/kiwisaver-funds/smart-kiwisaver-scheme/high-growth-fund/"
+     ],
+     [
+      "SBS Wealth High Growth",
+      9.67,
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/high-growth-fund/"
+     ]
+    ],
+    "p10": [
+     [
+      "Booster Socially Responsible High Growth",
+      10.66,
+      1.24,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/socially-responsible-high-growth-fund/"
+     ],
+     [
+      "New Zealand Defence Force Shares",
+      10.57,
+      0.88,
+      "/kiwisaver-funds/new-zealand-defence-force-kiwisaver-scheme/shares-fund/"
+     ],
+     [
+      "MAS Aggressive",
+      10.54,
+      0.97,
+      "/kiwisaver-funds/mas-kiwisaver-scheme/aggressive-fund/"
+     ],
+     [
+      "SBS Wealth Lifestages Aggressive Option",
+      10.32,
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/lifestages-aggressive-option/"
+     ],
+     [
+      "SBS Wealth High Growth",
+      10.24,
+      1.24,
+      "/kiwisaver-funds/sbs-wealth-kiwisaver-scheme/high-growth-fund/"
+     ],
+     [
+      "Mercer Responsible Shares",
+      10.14,
+      0.93,
+      "/kiwisaver-funds/mercer-kiwisaver-scheme/responsible-shares/"
+     ],
+     [
+      "Booster High Growth",
+      9.59,
+      1.3,
+      "/kiwisaver-funds/booster-kiwisaver-scheme/high-growth-fund/"
      ]
     ]
    },
@@ -768,12 +1871,49 @@
     "hold": 8,
     "cad": 6
    },
-   "sentences": {
-    "commentary": "Since December 2020 the 3 year #1 in Aggressive has changed 11 times and been held by 8 different funds, a new name at the top roughly every 6 months. Last year's 3 year #1, Booster Socially Responsible Geared Growth, today ranks 2nd of 28 aggressive funds.",
-    "cherry": "Kernel High Growth tops the 3 year table. SBS Wealth Lifestages Aggressive Option tops the 5 year table. MAS Global Equities tops the 7 and 10 year tables.",
-    "faq_best": "It depends on the timeframe you pick. As at 30 September 2026, in Aggressive funds: Kernel High Growth tops the 3 year table. SBS Wealth Lifestages Aggressive Option tops the 5 year table. MAS Global Equities tops the 7 and 10 year tables. Ask again next quarter.",
-    "seo_line": "As at 30 September 2026, the highest returning Aggressive fund over 10 years was MAS Global Equities at 11.7% a year after fees. Over 3 years it was Kernel High Growth at 19.0%."
-   },
+   "lead": "As at 30 September 2026, the highest returning Aggressive fund over 10 years was MAS Global Equities at 11.7% a year after fees. Over 3 years it was Kernel High Growth at 19.0%.",
+   "reigns": [
+    {
+     "per": "3 year",
+     "text": "Booster Geared Growth (Q4 2020); NZ Funds Growth Strategy (Q1 2021 to Q3 2021); Booster Geared Growth (Q4 2021); NZ Funds Growth Strategy (Q1 2022 to Q3 2022); Milford Aggressive (Q4 2022 to Q2 2023); Booster Asset Class Growth (Q3 2023); Milford Aggressive (Q4 2023 to Q1 2024); SBS Wealth High Growth (Q2 2024 to Q3 2024); Generate Focused Growth (Q4 2024); Kernel High Growth (Q1 2025); Booster Socially Responsible Geared Growth (Q2 2025 to Q4 2025); Kernel High Growth (Q1 2026 to Q3 2026)."
+    },
+    {
+     "per": "5 year",
+     "text": "Booster Geared Growth (Q4 2020); NZ Funds Growth Strategy (Q1 2021 to Q3 2021); Booster Geared Growth (Q4 2021 to Q1 2022); NZ Funds Growth Strategy (Q2 2022 to Q3 2022); Booster Socially Responsible High Growth (Q4 2022); Booster Geared Growth (Q1 2023); Booster Socially Responsible High Growth (Q2 2023 to Q3 2023); Booster Geared Growth (Q4 2023); Booster Socially Responsible High Growth (Q1 2024); Milford Aggressive (Q2 2024 to Q2 2025); Booster Asset Class Growth (Q3 2025); SBS Wealth Lifestages Aggressive Option (Q4 2025); SBS Wealth High Growth (Q1 2026); SBS Wealth Lifestages Aggressive Option (Q2 2026 to Q3 2026)."
+    },
+    {
+     "per": "7 year",
+     "text": "Booster Geared Growth (Q4 2020); NZ Funds Growth Strategy (Q1 2021); Booster Geared Growth (Q2 2021 to Q1 2025); Booster Socially Responsible High Growth (Q2 2025); Booster Geared Growth (Q3 2025 to Q2 2026); MAS Global Equities (Q3 2026)."
+    },
+    {
+     "per": "10 year",
+     "text": "Booster Geared Growth (Q4 2020); NZ Funds Growth Strategy (Q1 2021 to Q3 2021); Booster Geared Growth (Q4 2021 to Q1 2022); NZ Funds Growth Strategy (Q2 2022 to Q3 2022); Booster Geared Growth (Q4 2022 to Q2 2026); MAS Global Equities (Q3 2026)."
+    }
+   ],
+   "handover": [
+    {
+     "per": "3 yr",
+     "state": "held",
+     "name": "Kernel High Growth"
+    },
+    {
+     "per": "5 yr",
+     "state": "held",
+     "name": "SBS Wealth Lifestages Aggressive Option"
+    },
+    {
+     "per": "7 yr",
+     "state": "changed",
+     "from": "Booster Geared Growth",
+     "to": "MAS Global Equities"
+    },
+    {
+     "per": "10 yr",
+     "state": "changed",
+     "from": "Booster Geared Growth",
+     "to": "MAS Global Equities"
+    }
+   ],
    "meta": {
     "title": "Best performing Aggressive KiwiSaver funds | BetterSaver",
     "description": "The best performing Aggressive KiwiSaver funds over 3, 5, 7 and 10 years. As at 30 September 2026 the top aggressive fund over 10 years was MAS Global Equities at 11.7% a year after fees."
