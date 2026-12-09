@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Import the BetterSaver site-load CSV into data/finder/*.json.
 
-Usage: python3 -I scripts/import_site_load.py <site_load.csv> <data_as_at YYYY-MM-DD> [page_data_funds.csv]
+Usage: python3 -I scripts/import_site_load.py <site_load.csv> <data_as_at YYYY-MM-DD> [page_data_funds.csv] [page_data_schemes.csv]
 
 The optional page-data CSV (bettersaver_page_data_funds_v1 and later) adds the
 fields the site file doesn't carry, joined on fund_id: worst calendar year,
 holdings count and top-5 coverage. Every figure the site file does carry
 (fees, returns, averages, ratings, ethics) still comes from the site file
 (Joe, 9 Dec 2026: stay on v78.20 figures).
+
+The optional page-data schemes CSV supplies each scheme's About text (Joe,
+9 Dec 2026: use the new About text), matched on the scheme name.
 
 Who pays BetterSaver a fee comes from data/finder/partners.json, never from
 the CSV: that list changes and a wrong "doesn't pay us" is a disclosure error.
@@ -21,6 +24,7 @@ from datetime import datetime
 
 CSV_PATH, AS_AT = sys.argv[1], sys.argv[2]
 PAGE_DATA_PATH = sys.argv[3] if len(sys.argv) > 3 else None
+PAGE_SCHEMES_PATH = sys.argv[4] if len(sys.argv) > 4 else None
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'finder')
 
 CAT_ORDER = ['Aggressive', 'Growth', 'Balanced', 'Conservative', 'Defensive', 'Other']
@@ -66,6 +70,14 @@ if PAGE_DATA_PATH:
 partners_path = os.path.join(OUT, 'partners.json')
 partners_cfg = json.load(open(partners_path)) if os.path.exists(partners_path) else None
 paying = {x.strip().lower() for x in (partners_cfg or {}).get('schemes', [])}
+# funds inside a paying scheme that don't pay us, as "Scheme name / fund name"
+not_paying = {x.strip().lower() for x in (partners_cfg or {}).get('funds_that_do_not_pay', [])}
+
+about_by_scheme = {}
+if PAGE_SCHEMES_PATH:
+    for r in csv.DictReader(open(PAGE_SCHEMES_PATH, newline='', encoding='utf-8-sig')):
+        if (r.get('about') or '').strip():
+            about_by_scheme[r['scheme_name'].strip().lower()] = r['about'].strip()
 
 # --- categories ---
 cats = []
@@ -121,6 +133,10 @@ for r in rows:
         name = name[len(prov) + 1:]
         label = name
 
+    # brand casing: the source has one fund as "Kiwisaver Cash Fund"
+    name = re.sub(r'\bKiwisaver\b', 'KiwiSaver', name)
+    label = re.sub(r'\bKiwisaver\b', 'KiwiSaver', label)
+
     variant = ''
     launch_label = expected_label = None
     if not rec:
@@ -161,6 +177,9 @@ for r in rows:
         'restricted': sslug in restricted_slugs,
         'status': 'open',
     }
+    if partners_cfg is not None:
+        f['pays_fee'] = (scheme.lower() in paying
+                         and f"{scheme} / {r['fund_name'].strip()}".lower() not in not_paying)
     if launch_label: f['launch_label'] = launch_label
     if expected_label: f['rating_expected_label'] = expected_label
     # --- fund-page detail fields (stage 2; pages build when the design lands) ---
@@ -246,7 +265,8 @@ for r in rows:
 
     s = schemes.setdefault(sslug, {
         'scheme_slug': sslug, 'scheme_name': scheme, 'provider_name': prov,
-        'members': 0, 'value_nzd': 0.0, 'about': no_emdash(r['provider_description'].strip()),
+        'members': 0, 'value_nzd': 0.0,
+        'about': no_emdash(about_by_scheme.get(scheme.lower()) or r['provider_description'].strip()),
         'partner_flags': [], 'restricted': sslug in restricted_slugs, 'status': 'open',
     })
     s['members'] += int(num(r['num_investors']) or 0)
@@ -260,6 +280,9 @@ for s in sorted(schemes.values(), key=lambda x: x['scheme_name']):
     # disclosure line: only when partners.json exists; otherwise hidden
     if partners_cfg is not None:
         s['pays_fee'] = s['scheme_name'].strip().lower() in paying
+        # funds in a paying scheme that don't pay, for the scheme-level line
+        s['non_paying_funds'] = sorted(f['fund_label'] for f in funds
+                                       if f['scheme_slug'] == s['scheme_slug'] and s['pays_fee'] and not f.get('pays_fee'))
     s['partnered'] = any(flags)
     v = s.pop('value_nzd')
     s['total_value'] = money(v)

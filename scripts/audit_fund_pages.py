@@ -55,7 +55,9 @@ ETH = [('Adult entertainment','adult_entertainment'),('Alcohol','alcohol'),
 pd = {}
 if PD_PATH:
     pd = {r['fund_id'].strip(): r for r in csv.DictReader(open(PD_PATH, newline='', encoding='utf-8-sig'))}
-paying = {x.strip() for x in json.load(open('data/finder/partners.json'))['schemes']}
+_pc = json.load(open('data/finder/partners.json'))
+paying = {x.strip() for x in _pc['schemes']}
+not_paying = {x.strip().lower() for x in _pc.get('funds_that_do_not_pay', [])}
 mix = json.load(open('data/finder/mix_means.json'))
 
 def band_of(a):
@@ -267,9 +269,9 @@ for r in rows:
         if len(re.findall(r'data-switch-fund="?' + re.escape(fslug) + r'(?=["\s>])', raw)) != 2: err(rel, 'hero button / switch card missing')
         if f"Ready to switch to the {prov}" not in text: err(rel, 'switch card heading missing')
     if 'Not sure this is the right fund?' not in text: err(rel, 'quiz CTA not retitled')
-    pays = scheme in paying
-    if pays and f"{prov} pays us a fee if you switch." not in text: err(rel, 'disclosure wrong (should say pays)')
-    if not pays and f"{prov} doesn't pay us a fee when you switch." not in text: err(rel, 'disclosure wrong (should say does not pay)')
+    pays = scheme in paying and f"{scheme} / {r['fund_name'].strip()}".lower() not in not_paying
+    if pays and f"{prov} pays us a fee if you switch to this fund." not in text: err(rel, 'disclosure wrong (should say pays)')
+    if not pays and f"{prov} doesn't pay us a fee when you switch to this fund." not in text: err(rel, 'disclosure wrong (should say does not pay)')
     if f"Your fees with {prov} are the same whether you switch through BetterSaver or go direct." not in text:
         err(rel, 'disclosure fees sentence missing')
 

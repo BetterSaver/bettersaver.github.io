@@ -17,6 +17,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The fund aims to provide investors with capital growth over the long-term, by investing primarily in a broad spread of Australasian and international equities, with a small amount held in cash.",
    "grade_explainer": "Strong after-fee returns.",
@@ -149,6 +150,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in growth assets and is designed for investors that want an aggressive investment option that invests in shares and property. Negative annual returns may occur once in every 2-4 years on average.",
    "grade_explainer": "Solid after-fee returns and consistent.",
@@ -289,6 +291,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Global Equities Fund usually invests only in growth assets. The Fund aims to provide higher returns over the long term. It is suitable for investors who are prepared to accept a higher level of investment risk to potentially achieve a higher return.",
    "grade_explainer": "Strong after-fee returns.",
@@ -417,6 +420,7 @@
   "risk": 5,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests almost entirely in shares. May be suitable for investors seeking exposure mostly to shares and who are comfortable with a high level of volatility in returns.",
    "grade_explainer": "",
@@ -545,6 +549,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Socially Responsible High Growth Fund is suited to investors who seek potentially higher returns on average over long term periods (ten years plus), allowing for short to medium term ups and downs, whilst excluding investments which do not satisfy certain socially responsible investment criteria. We aim to achieve this by investing predominantly in growth assets, with little or no allocation to income assets, and the application of our Responsible Investment Policy.",
    "grade_explainer": "Solid after-fee returns.",
@@ -681,6 +686,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund\u2019s objective is to maximise capital growth after fees but before tax over the minimum recommended investment timeframe of ten years. _x000D_\n_x000D_\n_x000D_\n_x000D_\nIt primarily invests in international equities, with a moderate allocation to Australasian equities.",
    "grade_explainer": "Exceptional after-fee returns and reasonably steady.",
@@ -813,6 +819,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "This life cycle investment stage is 85% invested in the SBS Wealth High Growth Fund and 15% in the SBS Wealth Focused Growth Fund, which is regarded as providing appropriate levels of risk and return for a person aged 0-49.",
    "grade_explainer": "",
@@ -945,6 +952,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that aims to provide growth, primarily through holding growth assets with a low allocation to income assets. The fund aims to achieve high returns, in exchange there will be larger movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -1081,6 +1089,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Geared Growth Fund is suited to investors who seek higher returns, including increased potential returns via leverage, on average over extended periods (fifteen years plus), allowing for more significant short to medium term ups and downs. We aim to achieve this by investing predominantly in growth assets, with little or no allocation to income assets, and the use of leverage to provide increased exposure.",
    "grade_explainer": "Exceptional after-fee returns.",
@@ -1217,6 +1226,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Focused Growth Fund aims to provide a higher return over the long term.  It invests in an actively managed portfolio made up predominantly of growth assets with a minor allocation to income assets.  Volatility is likely to be high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "Solid after-fee returns.",
@@ -1353,6 +1363,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests almost entirely in growth assets such as shares and real assets, with only a small amount invested in defensive assets such as fixed interest and cash. May be suitable for investors wanting to invest predominantly in growth assets, who want higher long-term returns and are comfortable with high volatility in returns. This fund is managed with reference to environmental, social and governance (ESG) factors and is certified by the Responsible Investment Association of Australasia.",
    "grade_explainer": "",
@@ -1493,6 +1504,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The High Growth Fund is suited to investors who seek potentially higher returns on average over long term periods (ten years plus), allowing for short to medium term ups and downs. We aim to achieve this by investing predominantly in growth assets, with little or no allocation to income assets.",
    "grade_explainer": "",
@@ -1629,6 +1641,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests almost entirely in shares. May be suitable for investors seeking exposure mostly to shares and who are comfortable with a high level of volatility in returns. This fund is managed with reference to environmental, social and governance (ESG) factors and is certified by the Responsible Investment Association of Australasia.",
    "grade_explainer": "Solid after-fee returns and reasonable fees.",
@@ -1757,6 +1770,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Aggressive Fund invests mainly in growth assets with a small allocation to income assets. The Fund aims to provide higher returns over the long term. It is suitable for investors who are prepared to accept a higher level of investment risk to potentially achieve a higher return.",
    "grade_explainer": "",
@@ -1889,6 +1903,7 @@
   "risk": 5,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests almost entirely in growth assets such as shares and real assets, with only a small amount invested in defensive assets such as fixed interest and cash. May be suitable for investors wanting to invest predominantly in growth assets, who want higher long-term returns and are comfortable with high volatility in returns.",
    "grade_explainer": "",
@@ -2029,6 +2044,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Asset Class Growth Fund is suited to investors who seek potentially relatively high returns on average over the longer-term periods (ten years plus), allowing for short to medium term ups and downs. We aim to achieve this by investing primarily in growth assets, with a moderate allocation of income assets. Exposure is achieved by primarily investing in DFA Australia Limited (Dimensional) funds, utilising their Sustainability Trusts where available.",
    "grade_explainer": "",
@@ -2161,6 +2177,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Shielded Growth Fund is suited to investors who seek potentially relatively high returns over longer term periods (seven years plus), allowing for short to medium term ups and downs, whilst partially shielding the fund against some of the more significant short-term risks. We aim to achieve this by investing predominantly in growth assets, with little or no allocation to income assets.",
    "grade_explainer": "",
@@ -2297,6 +2314,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of the Growth Strategy is to grow your investment over the long term by investing in growth assets and other authorised assets with active management. The fund is anticipated to mainly own and trade New Zealand, Australian and international shares and/or hedge funds over the minimum suggested timeframe.",
    "grade_explainer": "",
@@ -2433,6 +2451,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of the Inflation Strategy is to mitigate the impact of inflation on your investment over the medium and/or long term. The fund is anticipated to mainly own and trade New Zealand, Australian and international shares over the minimum suggested timeframe.",
    "grade_explainer": "",
@@ -2569,6 +2588,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2022",
   "rating_expected_label": "February 2027",
   "detail": {
@@ -2666,6 +2686,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2023",
   "rating_expected_label": "August 2028",
   "detail": {
@@ -2799,6 +2820,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2023",
   "rating_expected_label": "August 2028",
   "detail": {
@@ -2932,6 +2954,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "November 2023",
   "rating_expected_label": "November 2028",
   "detail": {
@@ -3065,6 +3088,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "November 2023",
   "rating_expected_label": "November 2028",
   "detail": {
@@ -3194,6 +3218,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "March 2022",
   "rating_expected_label": "March 2027",
   "detail": {
@@ -3331,6 +3356,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2025",
   "rating_expected_label": "April 2030",
   "detail": {
@@ -3462,6 +3488,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "March 2025",
   "rating_expected_label": "March 2030",
   "detail": {
@@ -3597,6 +3624,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2025",
   "rating_expected_label": "July 2030",
   "detail": {
@@ -3732,6 +3760,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -3837,6 +3866,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2025",
   "rating_expected_label": "July 2030",
   "detail": {
@@ -3936,6 +3966,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "October 2026",
   "rating_expected_label": "October 2031",
   "detail": {
@@ -4032,6 +4063,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2026",
   "rating_expected_label": "July 2031",
   "detail": {
@@ -4163,6 +4195,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2026",
   "rating_expected_label": "July 2031",
   "detail": {
@@ -4282,6 +4315,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2025",
   "rating_expected_label": "July 2030",
   "detail": {
@@ -4389,6 +4423,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2023",
   "rating_expected_label": "May 2028",
   "detail": {
@@ -4490,6 +4525,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2023",
   "rating_expected_label": "July 2028",
   "detail": {
@@ -4587,6 +4623,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2022",
   "rating_expected_label": "April 2027",
   "detail": {
@@ -4724,6 +4761,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "December 2024",
   "rating_expected_label": "December 2029",
   "detail": {
@@ -4841,6 +4879,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2023",
   "rating_expected_label": "August 2028",
   "detail": {
@@ -4974,6 +5013,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "April 2025",
   "rating_expected_label": "April 2030",
   "detail": {
@@ -5113,6 +5153,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2025",
   "rating_expected_label": "May 2030",
   "detail": {
@@ -5244,6 +5285,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "April 2024",
   "rating_expected_label": "April 2029",
   "detail": {
@@ -5377,6 +5419,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "December 2025",
   "rating_expected_label": "December 2030",
   "detail": {
@@ -5472,6 +5515,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2024",
   "rating_expected_label": "February 2029",
   "detail": {
@@ -5569,6 +5613,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2023",
   "rating_expected_label": "April 2028",
   "detail": {
@@ -5706,6 +5751,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "September 2024",
   "rating_expected_label": "September 2029",
   "detail": {
@@ -5839,6 +5885,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that invests in a portfolio weighted towards growth assets but with some income asset exposure. The underlying fund incorporates certain responsible investment considerations and is exposed to investment strategies that seek to limit exposure to companies involved in specific business practices",
    "grade_explainer": "Exceptional after-fee returns and consistent.",
@@ -5959,6 +6006,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that invests mainly in growth assets",
    "grade_explainer": "",
@@ -6063,6 +6111,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "To provide high total returns allowing for large movements of value up and down. The number of years with negative returns are generally expected to be higher than the Balanced Fund but lower than the Aggressive Fund. We manage asset allocation and currency hedging over the medium to long term relative to the target investment mix. We focus on cost effective management. The Growth Fund invests in income and growth assets with a target investment mix of 22% income assets and 78% growth assets.",
    "grade_explainer": "Strong after-fee returns and consistent.",
@@ -6195,6 +6244,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund provides investors with a limited exposure to income assets, but most of its investments are in growth assets.",
    "grade_explainer": "Exceptional after-fee returns and very low fees.",
@@ -6331,6 +6381,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund\u2019s objective is to provide annual returns of 10% after fees but before tax over the minimum recommended investment timeframe of seven years._x000D_\n_x000D_\n_x000D_\n_x000D_\nIt is a diversified fund that primarily invests in equities, with a moderate allocation to fixed interest securities.",
    "grade_explainer": "Exceptional after-fee returns and very consistent.",
@@ -6463,6 +6514,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Growth Fund invests in a diversified portfolio with an emphasis on growth assets. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "Exceptional after-fee returns and consistent.",
@@ -6595,6 +6647,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund invests mostly in growth assets, which generally have higher levels of risk with the potential for higher returns. It also has a modest allocation to income assets, which generally have lower levels of risk and potential returns. It aims to achieve higher returns over the long term.",
    "grade_explainer": "Strong after-fee returns and reasonably steady.",
@@ -6727,6 +6780,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests predominantly in growth assets such as shares and real assets, with only a limited amount in defensive assets such as fixed interest and cash. This fund may be suited to investors wanting to invest mostly in growth assets who are comfortable accepting more volatile returns than those expected from the Responsible Balanced fund with a view to achieving higher longer-term returns. This fund is managed with reference to environmental, social and governance (ESG) factors and is certified by the Responsible Investment Association of Australasia.",
    "grade_explainer": "Solid after-fee returns and reasonably steady.",
@@ -6867,6 +6921,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that primarily invests in shares, with a moderate allocation to fixed interest securities",
    "grade_explainer": "",
@@ -6963,6 +7018,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Growth Fund is suited to investors who seek potentially relatively high returns on average over longer-term periods (seven years plus), allowing for short to medium term ups and downs. We aim to achieve this by investing primarily in growth assets, with a moderate allocation of income assets.",
    "grade_explainer": "",
@@ -7099,6 +7155,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Growth Fund aims to provide a high return over the medium to long term.  It invests in an actively managed portfolio made up largely of growth assets with a small allocation to income assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "Strong after-fee returns and consistent.",
@@ -7235,6 +7292,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that aims to provide growth, primarily through holding growth assets diversified with a lower allocation to lower-risk income assets. The fund aims to achieve medium to high returns, in exchange there will be larger movements up and down in the value of your investments.",
    "grade_explainer": "Strong after-fee returns and reasonable fees.",
@@ -7371,6 +7429,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund aims to provide higher returns over the long term than the Balanced Fund. The fund invests primarily in growth assets but also has an allocation to income assets. Volatility is expected to be higher than the Balanced Fund but lower than the High Growth Fund in the Westpac KiwiSaver Scheme.",
    "grade_explainer": "",
@@ -7507,6 +7566,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Aims to provide a high level of capital growth over the medium to long term (at least 7 years). The fund invests mostly in growth assets, with a modest allocation to income assets.",
    "grade_explainer": "",
@@ -7643,6 +7703,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund invests mainly in growth assets with a modest allocation to income assets. The Fund aims to provide strong returns over the long term. It is suitable for investors who are prepared to accept a high level of investment risk to potentially achieve a high return.",
    "grade_explainer": "Strong after-fee returns.",
@@ -7775,6 +7836,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mostly in growth assets and is designed for investors that want a growth investment option. Negative annual returns may occur once in every 3-5 years on average.",
    "grade_explainer": "Solid after-fee returns and consistent.",
@@ -7915,6 +7977,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "This life cycle investment stage invests 5% in the SBS Wealth Focused Growth Fund, 75% in the SBS Wealth High Growth Fund and 20% in the SBS Wealth Income Fund, which is regarded as providing appropriate levels of risk and return for a person aged 50-54.",
    "grade_explainer": "",
@@ -8047,6 +8110,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "An ethical portfolio with a higher exposure to growth assets and a lower exposure to income assets. This Fund\u2019s value is likely to fluctuate more than the Balanced Fund or Conservative Fund.",
    "grade_explainer": "Solid after-fee returns and reasonably steady.",
@@ -8187,6 +8251,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Growth Selection fund invests in a lesser exposure to cash and fixed interest investments and a greater exposure to equity and property investments. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than a composite benchmark. Investors can expect moderate to high levels of movement up and down in value and, longer-term returns that are higher than those of the Summer Balanced Selection (but with more risk).",
    "grade_explainer": "",
@@ -8323,6 +8388,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests predominantly in growth assets such as shares and real assets with only a limited amount in defensive assets such as fixed interest and cash. May be suitable for investors wanting to invest mostly in growth assets who are comfortable accepting more volatile returns than those expected from the Balanced fund with a view to achieving higher longer-term returns.",
    "grade_explainer": "",
@@ -8463,6 +8529,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund invests mainly in growth assets (equities, listed property and listed infrastructure), with a small exposure to income assets (cash and cash equivalents and fixed interest). The fund may also invest in alternative assets. The Growth Fund aims to achieve (after the fund charge and before tax) over the long term high returns, allowing for large ups and downs in value.",
    "grade_explainer": "",
@@ -8595,6 +8662,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund invests mainly in growth assets (equities, listed property and listed infrastructure), with a small exposure to income assets (cash and cash equivalents and fixed interest). The fund may also invest in alternative assets. The Growth Fund aims to achieve (after the fund charge and before tax) over the long term high returns, allowing for large ups and downs in value.",
    "grade_explainer": "",
@@ -8727,6 +8795,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is a well-diversified portfolio that aims to provide growth, primarily through holding diversified growth assets with a lower allocation to lower-risk income assets. The fund aims to achieve medium to high returns, in exchange there will be larger movements up and down in the value of the investments.",
    "grade_explainer": "",
@@ -8831,6 +8900,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Growth Fund invests mainly in growth assets (equities, listed property and listed infrastructure), with some exposure to income assets (cash and cash equivalents and fixed interest). The fund may also invest in alternative assets. The Balanced Growth Fund aims to achieve (after the fund charge and before tax) over the long term moderate to high returns, allowing for moderate to large ups and downs in value.",
    "grade_explainer": "",
@@ -8963,6 +9033,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Growth Fund invests mainly in growth assets (equities, listed property and listed infrastructure), with some exposure to income assets (cash and cash equivalents and fixed interest). The fund may also invest in alternative assets. The Balanced Growth Fund aims to achieve (after the fund charge and before tax) over the long term moderate to high returns, allowing for moderate to large ups and downs in value.",
    "grade_explainer": "",
@@ -9095,6 +9166,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "Aims to grow your investment over the long term by investing mainly in growth assets.",
    "grade_explainer": "",
@@ -9231,6 +9303,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund invests mainly in growth assets (equities, listed property and listed infrastructure), with a small exposure to income assets (cash and cash equivalents and fixed interest). The fund may also invest in alternative assets. The Growth Fund aims to achieve (after the fund charge and before tax) over the long term high returns, allowing for large ups and downs in value.",
    "grade_explainer": "",
@@ -9363,6 +9436,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified ethical portfolio with a higher exposure to growth assets and a lower exposure to income assets",
    "grade_explainer": "",
@@ -9467,6 +9541,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Growth Fund invests mainly in growth assets (equities, listed property and listed infrastructure), with some exposure to income assets (cash and cash equivalents and fixed interest). The fund may also invest in alternative assets. The Balanced Growth Fund aims to achieve (after the fund charge and before tax) over the long term moderate to high returns, allowing for moderate to large ups and downs in value.",
    "grade_explainer": "",
@@ -9599,6 +9674,7 @@
   "risk": 7,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Amanah Growth Fund may only hold investments which comply with the Ethical Mandate of Amanah KiwiSaver Plan. The fund\u2019s investment objective is to increase the rate of average annual return to investors over the long-term, while strictly complying with the restrictions of Amanah KiwiSaver Plan\u2019s Ethical Mandate.",
    "grade_explainer": "",
@@ -9705,6 +9781,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Pie KiwiSaver Growth Fund seeks to maximise capital growth for members over a period exceeding 7 years. The Fund invests primarily in International and Australasian equities with a focus on globally-known brands, along with a cash and fixed interest exposure, directly and/or through investment in other funds also managed by Pie Funds.",
    "grade_explainer": "",
@@ -9837,6 +9914,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that is best suited to a long-term investor who can tolerate volatility of returns in the expectation of potential higher returns, and has time on their side",
    "grade_explainer": "",
@@ -9937,6 +10015,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Aims to achieve long-term growth through a diversified portfolio of largely growth assets, with a small proportion to defensive assets.",
    "grade_explainer": "",
@@ -10073,6 +10152,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that invests in a portfolio weighted towards growth assets but with some income asset exposure",
    "grade_explainer": "",
@@ -10168,6 +10248,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that invests primarily in New Zealand and international equities, but will also hold cash and fixed interest securities",
    "grade_explainer": "",
@@ -10264,6 +10345,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund aims to achieve a return which exceeds the benchmark return by 2.00% p.A. Over a rolling three-year period before fees, expenses and taxes. The Fund invests across a range of actively managed funds to create a diversified portfolio with a focus on higher risk assets.",
    "grade_explainer": "",
@@ -10400,6 +10482,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2022",
   "rating_expected_label": "February 2027",
   "detail": {
@@ -10497,6 +10580,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "March 2022",
   "rating_expected_label": "March 2027",
   "detail": {
@@ -10634,6 +10718,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund invests mainly in growth assets such as equities and alternative assets (comprising forests, forest land, smart energy and private equity). It has a small exposure to fixed interest, mortgages and cash. It is designed to have a medium to high risk profile and to appeal to investors with a long term investment horizon.",
    "grade_explainer": "",
@@ -10726,6 +10811,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2025",
   "rating_expected_label": "April 2030",
   "detail": {
@@ -10857,6 +10943,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2025",
   "rating_expected_label": "April 2030",
   "detail": {
@@ -10988,6 +11075,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -11089,6 +11177,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -11202,6 +11291,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -11307,6 +11397,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2026",
   "rating_expected_label": "July 2031",
   "detail": {
@@ -11410,6 +11501,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2026",
   "rating_expected_label": "July 2031",
   "detail": {
@@ -11533,6 +11625,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2023",
   "rating_expected_label": "August 2028",
   "detail": {
@@ -11634,6 +11727,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2024",
   "rating_expected_label": "April 2029",
   "detail": {
@@ -11767,6 +11861,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Growth Fund target asset allocations are 70% in growth assets and 30% in income assets. Its objective is to achieve positive real returns over the medium to long term, while managing volatility through diversification of the Fund\u2019s assets.",
    "grade_explainer": "",
@@ -11859,6 +11954,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "January 2023",
   "rating_expected_label": "January 2028",
   "detail": {
@@ -11964,6 +12060,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2026",
   "rating_expected_label": "February 2031",
   "detail": {
@@ -12063,6 +12160,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "January 2023",
   "rating_expected_label": "January 2028",
   "detail": {
@@ -12168,6 +12266,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "To provide moderate to high total returns allowing for moderate to high movements of value up and down.  The number of years with negative returns are generally expected to be higher than the Moderate Fund but lower than the Growth Fund in the ASB KiwiSaver Scheme. We manage asset allocation and currency hedging over the medium to long term relative to the target investment mix. We focus on cost effective management. The Balanced Fund invests in income and growth assets with a target investment mix of 42% income assets and 58% growth assets.",
    "grade_explainer": "Strong after-fee returns and reasonably steady.",
@@ -12300,6 +12399,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that invests in a balance of income and growth assets. The underlying fund incorporates certain responsible investment considerations and is exposed to investment strategies that seek to limit exposure to companies involved in specific business practices",
    "grade_explainer": "Exceptional after-fee returns and very low fees.",
@@ -12420,6 +12520,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Balanced Fund invests in a diversified portfolio with a balance between fixed interest and growth assets. The investment objective is to provide a level of return above the fund's benchmark over the long term.",
    "grade_explainer": "Exceptional after-fee returns and consistent.",
@@ -12552,6 +12653,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund\u2019s objective is to provide capital growth after fees but before tax over the minimum recommended investment timeframe of five years._x000D_\n_x000D_\n_x000D_\n_x000D_\nIt is a diversified fund that primarily invests in equities, with a significant allocation to fixed interest securities.",
    "grade_explainer": "Exceptional after-fee returns and consistent.",
@@ -12688,6 +12790,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund provides investors with an exposure to a mix of growth and income assets.",
    "grade_explainer": "",
@@ -12824,6 +12927,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mainly in growth assets such as shares and real assets with about 40% invested in defensive assets such as fixed interest and cash. May be suitable for investors who want a diversified investment with exposure to shares, real assets, fixed interest and cash. This fund can be expect to have a higher degree of volatility in returns than can be expected from the Responsible Moderate fund and is more suited to investors who can invest for the long term. This fund is managed with reference to environmental, social and governance (ESG) factors and is certified by the Responsible Investment Association of Australasia.",
    "grade_explainer": "",
@@ -12964,6 +13068,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Balanced Fund is suited to investors who seek a medium level of returns on average over medium term periods (five years plus), allowing for shorter-term ups and downs. We aim to achieve this by investing in a mix of income and growth assets.",
    "grade_explainer": "",
@@ -13100,6 +13205,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund invests largely in growth assets, which generally have higher levels of risk with the potential for higher returns. It also has a sizeable allocation to income assets, which generally have lower levels of risk and potential returns. It aims to achieve a medium level of return over the medium to long term.",
    "grade_explainer": "",
@@ -13232,6 +13338,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund aims to provide medium returns over the medium to long term. The fund has a higher target allocation to growth assets than to income assets. Volatility is expected to be higher than the Default Balanced Fund but lower than the Growth Fund in the Westpac KiwiSaver Scheme.",
    "grade_explainer": "",
@@ -13368,6 +13475,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that has a balance of risk through holding growth assets and an allocation to lower-risk income assets. The fund aims to achieve medium returns, in exchange there will be some movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -13504,6 +13612,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that has an allocation to growth assets that broadly equals the allocation to lower-risk income assets. The fund aims to achieve medium returns, in exchange there will be some movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -13640,6 +13749,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The guiding philosophy of the Socially Responsible Investment Fund is to endeavour to have a diversified portfolio of investments that are considered to be environmentally and socially sustainable, whilst still applying our traditional portfolio investment criteria. \nThe fund invests in fixed interest and growth assets which are selected in accordance with our Socially Responsible Investment Policy (SRI Policy). The SRI Policy contains information relating to the benefits of investing in the Socially Responsible Investment Fund and is available on the offer register, disclose-register.Companiesoffice.Govt.Nz and the QuayStreet website, quaystreet.Com/socially-responsible-investment-process.",
    "grade_explainer": "Exceptional after-fee returns and consistent.",
@@ -13772,6 +13882,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "This life cycle investment stage invests 60% in the SBS Wealth High Growth Fund and 40% in the SBS Wealth Income Fund, which is regarded as providing appropriate levels of risk and return for a person aged 55-59.",
    "grade_explainer": "",
@@ -13904,6 +14015,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Moderate Fund aims to provide moderate returns over the medium term. The fund has a higher target allocation to income assets than to growth assets. Volatility is expected to be higher than the Conservative Fund but lower than the Default Balanced Fund in the Westpac KiwiSaver Scheme.",
    "grade_explainer": "",
@@ -14040,6 +14152,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in a mix of income and growth assets and is designed for investors that want a balanced investment option. Negative annual returns may occur once in every 5-7 years on average.",
    "grade_explainer": "Strong after-fee returns and reasonably steady.",
@@ -14180,6 +14293,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Aims to provide a medium level of capital growth over the medium to long term (at least 5 years). The fund invests similar proportions in income and growth assets.",
    "grade_explainer": "",
@@ -14320,6 +14434,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of the fund is to provide an entry level option, which uses a passive investment approach to gain exposure to a balanced mix of income and growth assets. The fund is anticipated to mainly own New Zealand, Australian and international bonds and shares over the minimum suggested timeframe.",
    "grade_explainer": "",
@@ -14452,6 +14567,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Balanced Selection fund invests in a balanced mix of cash, fixed interest, equity and property investments. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than a composite benchmark. Investors can expect moderate to high levels of movement up and down in value and, longer-term returns that are higher than those of the Summer Conservative Selection (but with more risk), and lower than those of the Summer Growth Selection (but with less risk).",
    "grade_explainer": "",
@@ -14588,6 +14704,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "To provide moderate total returns allowing for moderate movements of value up and down.  The number of years with negative returns are generally expected to be higher than the Conservative Fund but lower than the Balanced Fund in the ASB KiwiSaver Scheme. We manage asset allocation and currency hedging over the medium to long term relative to the target investment mix. We focus on cost effective management. The Moderate Fund invests in income and growth assets with a target investment mix of 64% income assets and 36% growth assets.",
    "grade_explainer": "",
@@ -14720,6 +14837,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund\u2019s objective is to provide moderate returns and capital growth after fees but before tax over the minimum recommended investment timeframe of four years._x000D_\n_x000D_\n_x000D_\n_x000D_\nIt is a diversified fund that primarily invests in fixed interest securities with a significant allocation to equities.",
    "grade_explainer": "",
@@ -14856,6 +14974,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mainly in growth assets such as share and real assets, with about 40% invested in defensive assets such as fixed interest and cash. May be suitable for investors who want a diversified investment with exposure to shares, real assets, fixed interest and cash, who are comfortable with a higher degree of volatility in returns than can be expected from the Moderate fund and who can invest for the long term.",
    "grade_explainer": "",
@@ -14996,6 +15115,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "An ethical portfolio with a balance between growth assets and income assets. This Fund\u2019s value is likely to fluctuate more than the Conservative Fund but less than the Growth Fund.",
    "grade_explainer": "Strong after-fee returns and reasonably steady.",
@@ -15136,6 +15256,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Designed for investors that want a balance between stability of returns and growth of their investment over the long term. Provides exposure to a diverse selection of global companies and income assets that align with our Responsible Investment Policy. We exclude assets that do not meet our socially responsible investment standards, and increase or decrease exposure to companies based on their environmental, social and governance (ESG) factors.",
    "grade_explainer": "",
@@ -15272,6 +15393,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mainly in defensive assets such as fixed interest and cash, with about 40% invested in growth assets such as shares and real assets. This fund may be suitable for investors who want to invest in a fund with a broad mix of assets and who are comfortable with a higher degree of volatility in returns than can be expected from the Responsible Conservative fund. This fund is managed with reference to environmental, social and governance (ESG) factors and is certified by the Responsible Investment Association of Australasia.",
    "grade_explainer": "",
@@ -15412,6 +15534,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Moderate Fund invests largely in income assets, which generally have lower levels of risk with the potential for lower returns. It also has a sizeable allocation to growth assets, which generally have higher levels of risk and potential returns. It aims to achieve moderate returns over the medium term.",
    "grade_explainer": "",
@@ -15544,6 +15667,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund invests mainly in growth assets with a moderate allocation to income assets. The Fund aims to provide a medium level of return over the medium to long term. It is suitable for investors who are prepared to accept a medium level of investment risk to potentially achieve a medium return.",
    "grade_explainer": "",
@@ -15676,6 +15800,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that has a balance of risk through holding growth assets and an allocation to lower-risk income assets. The fund aims to achieve medium returns, in exchange there will be some movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -15808,6 +15933,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund invests in similar amounts of income assets (cash and cash equivalents and fixed interest) and growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Balanced Fund aims to achieve (after the fund charge and before tax) over the long term moderate returns, allowing for moderate ups and downs in value.",
    "grade_explainer": "",
@@ -15940,6 +16066,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund invests in similar amounts of income assets (cash and cash equivalents and fixed interest) and growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Balanced Fund aims to achieve (after the fund charge and before tax) over the long term moderate returns, allowing for moderate ups and downs in value.",
    "grade_explainer": "",
@@ -16072,6 +16199,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Moderate Fund aims to provide a modest to medium return over the short to medium term.  It invests in an actively managed portfolio made up of slightly more income assets than growth assets.  Volatility is likely to be low to medium.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -16208,6 +16336,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that primarily invests in lower-risk income assets with a moderate allocation to growth assets. The fund aims to achieve modest to medium returns, in exchange there may be small movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -16344,6 +16473,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Socially Responsible Balanced Fund is suited to investors who seek a medium level of returns on average over medium term periods (five years plus), allowing for shorter-term ups and downs, whilst excluding investments which do not satisfy certain socially responsible investment criteria. We aim to achieve this by investing in a mix of income and growth assets, and the application of our Responsible Investment Policy.",
    "grade_explainer": "",
@@ -16480,6 +16610,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that primarily invests in equities, with a significant allocation to fixed interest securities",
    "grade_explainer": "Exceptional after-fee returns and consistent.",
@@ -16580,6 +16711,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund invests in similar amounts of income assets (cash and cash equivalents and fixed interest) and growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Balanced Fund aims to achieve (after the fund charge and before tax) over the long term moderate returns, allowing for moderate ups and downs in value.",
    "grade_explainer": "",
@@ -16712,6 +16844,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Moderate Fund invests mainly in income assets with a moderate allocation to growth assets. The Fund aims to provide moderate returns over the short to medium term. It is suitable for investors who are prepared to accept some investment risk to potentially achieve a moderate return.",
    "grade_explainer": "",
@@ -16844,6 +16977,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The fund aims to provide a balance between stability of returns and growing your investment over the long term by investing in a mix of income and growth assets.",
    "grade_explainer": "",
@@ -16980,6 +17114,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "This life cycle investment stage invests 40% in the SBS Wealth High Growth Fund, 50% in the SBS Wealth Income Fund and 10% in the SBS Wealth Cash Fund which is regarded as providing appropriate levels of risk and return for a person aged 60-64.",
    "grade_explainer": "",
@@ -17112,6 +17247,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mainly in defensive assets such as fixed interest and cash, with about 40% invested in growth assets such as shares and real assets. May be suitable for investors who want to invest in a broad mix of assets and who are comfortable with a higher degree of volatility in returns than can be expected from the Conservative fund.",
    "grade_explainer": "",
@@ -17252,6 +17388,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a globally diversified fund that provides a moderate exposure to growth assets. The underlying fund invests in a mix of directly owned assets and other managed funds",
    "grade_explainer": "",
@@ -17352,6 +17489,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified portfolio with a slightly higher allocation to a mix of growth assets (e.G. Shares and listed infrastructure) relative to a mix of income assets (e.G. Cash and fixed interest). The fund is managed with reference to environmental, social and governance factors and has exposure to investment strategies targeting sustainability themes",
    "grade_explainer": "",
@@ -17456,6 +17594,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Moderate Fund is suited to investors who seek moderate returns on average over medium term periods (three years plus), allowing for some shorter-term ups and downs. We aim to achieve this by investing mainly in income assets, while including a moderate allocation of growth assets.",
    "grade_explainer": "",
@@ -17592,6 +17731,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Pie KiwiSaver Balanced Fund seeks to provide members with steady capital growth over a period exceeding 5 years. The Fund invests in equities with a reasonable allocation towards fixed interest, directly and/or through investment in other funds also managed by Pie Funds.",
    "grade_explainer": "",
@@ -17724,6 +17864,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Asset Class Balanced Fund is suited to investors who seek a medium level of returns on average over medium term periods (five years plus), allowing for shorter-term ups and downs. We aim to achieve this by investing in a mix of income and growth assets. Exposure is achieved by primarily investing in DFA Australia Limited (Dimensional) funds, utilising their Sustainability Trusts where available.",
    "grade_explainer": "",
@@ -17856,6 +17997,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Socially Responsible Moderate Fund is suited to investors who seek moderate returns on average over medium term periods (three years plus), allowing for some shorter-term ups and downs, whilst excluding investments which do not satisfy certain socially responsible investment criteria. We aim to achieve this by investing mainly in income assets, while including a moderate allocation of growth assets, and the application of our Responsible Investment Policy.",
    "grade_explainer": "",
@@ -17992,6 +18134,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund aims to achieve a return which exceeds the benchmark return by 1.50% p.A. Over a rolling three-year period before fees, expenses and taxes. The Fund invests across a range of actively managed funds to create a diversified portfolio with a balanced mix of lower and higher risk assets.",
    "grade_explainer": "",
@@ -18128,6 +18271,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2022",
   "rating_expected_label": "February 2027",
   "detail": {
@@ -18229,6 +18373,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "December 2021",
   "rating_expected_label": "December 2026",
   "detail": {
@@ -18362,6 +18507,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "December 2021",
   "rating_expected_label": "December 2026",
   "detail": {
@@ -18499,6 +18645,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund has a similar level of exposures to both growth assets (principally equities but also alternative assets comprising forests, forest land, smart energy and private equity) and income assets (fixed interest, mortgages and cash). It is designed to have a medium risk profile and to appeal to investors willing to accept medium risk to pursue long term growth.",
    "grade_explainer": "",
@@ -18591,6 +18738,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "December 2021",
   "rating_expected_label": "December 2026",
   "detail": {
@@ -18728,6 +18876,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "May 2022",
   "rating_expected_label": "May 2027",
   "detail": {
@@ -18865,6 +19014,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -18970,6 +19120,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -19075,6 +19226,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "October 2026",
   "rating_expected_label": "October 2031",
   "detail": {
@@ -19171,6 +19323,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2023",
   "rating_expected_label": "August 2028",
   "detail": {
@@ -19308,6 +19461,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2026",
   "rating_expected_label": "July 2031",
   "detail": {
@@ -19411,6 +19565,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "November 2022",
   "rating_expected_label": "November 2027",
   "detail": {
@@ -19548,6 +19703,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2024",
   "rating_expected_label": "April 2029",
   "detail": {
@@ -19681,6 +19837,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in a wide range of assets, about 60% comprising growth assets such as shares and 40% comprising income assets such as bonds and cash.  Suited to longer-term investors who want a diversified portfolio of assets with a high exposure to shares and other growth assets and are willing to accept more ups and downs than can be expected from the Conservative Portfolio.",
    "grade_explainer": "",
@@ -19769,6 +19926,7 @@
   "risk": 5,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "October 2021",
   "rating_expected_label": "October 2026",
   "detail": {
@@ -19858,6 +20016,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Balanced Fund target asset allocations are 50% in growth assets and 50% in income assets. Its objective is to achieve positive real returns over the medium to long term through investment in a balanced mix of growth and income assets.",
    "grade_explainer": "",
@@ -19950,6 +20109,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "June 2026",
   "rating_expected_label": "June 2031",
   "detail": {
@@ -20049,6 +20209,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "January 2023",
   "rating_expected_label": "January 2028",
   "detail": {
@@ -20154,6 +20315,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "December 2021",
   "rating_expected_label": "December 2026",
   "detail": {
@@ -20287,6 +20449,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "December 2021",
   "rating_expected_label": "December 2026",
   "detail": {
@@ -20424,6 +20587,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "December 2021",
   "rating_expected_label": "December 2026",
   "detail": {
@@ -20561,6 +20725,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Defensive Conservative Fund aims to provide stable returns over the short to medium term. The fund invests primarily in income assets but also has a 20% target allocation to growth assets. Volatility is expected to be higher than the Cash Fund but lower than the Conservative Fund in the Westpac KiwiSaver Scheme.",
    "grade_explainer": "Consistent and solid after-fee returns.",
@@ -20697,6 +20862,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund aims to provide stable returns over the short to medium term. The fund invests primarily in income assets but also has a 25% target allocation to growth assets. Volatility is expected to be higher than the Defensive Conservative Fund but lower than the Moderate Fund in the Westpac KiwiSaver Scheme.",
    "grade_explainer": "Reasonably steady and solid after-fee returns.",
@@ -20833,6 +20999,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The fund aims to provide stable returns over the long term by investing mainly in income assets with a modest allocation to growth assets.",
    "grade_explainer": "Exceptional after-fee returns and reasonable fees.",
@@ -20965,6 +21132,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Conservative Fund invests in a diversified portfolio with an emphasis on conservative assets such as fixed interest investments. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "Consistent and exceptional after-fee returns.",
@@ -21097,6 +21265,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a diversified portfolio that primarily invests in lower-risk income assets with a conservative allocation to growth assets. The fund aims to preserve the value of your investments and achieve modest returns, in exchange there may be small movements up and down in the value of your investments. This fund is closed to new investors.",
    "grade_explainer": "",
@@ -21233,6 +21402,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Conservative Fund is suited to investors who seek modest returns on average over the short to medium term, allowing for some shorter-term ups and downs. We aim to achieve this by investing primarily in income assets, while including some growth assets.",
    "grade_explainer": "",
@@ -21369,6 +21539,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that primarily invests in fixed interest securities, with a moderate allocation to equities",
    "grade_explainer": "Consistent and strong after-fee returns.",
@@ -21469,6 +21640,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund\u2019s objective is to provide moderate returns and protect capital after fees but before tax over the minimum recommended investment timeframe of three years._x000D_\n_x000D_\n_x000D_\n_x000D_\nIt is a diversified fund that primarily invests in fixed interest securities, with a moderate allocation to equities.",
    "grade_explainer": "Consistent and exceptional after-fee returns.",
@@ -21605,6 +21777,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mostly in defensive assets such as fixed interest, with only limited investment in growth assets such as shares. May be suitable for investors who want to achieve slightly higher returns than those expected from investing solely in the Cash fund. Investors need to be comfortable with the possibility of some fluctuations in returns. This fund is managed with reference to environmental, social and governance (ESG) factors and is certified by the Responsible Investment Association of Australasia.",
    "grade_explainer": "",
@@ -21737,6 +21910,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "To provide modest total returns allowing for modest movements of value up and down. The number of years with negative returns are generally expected to be higher than the NZ Cash Fund but lower than the Moderate Fund in the ASB KiwiSaver Scheme. We manage asset allocation and currency hedging over the medium to long term relative to the target investment mix. We focus on cost effective management. The Conservative Fund invests in income and growth assets with a target investment mix of 80% income assets and 20% growth assets.",
    "grade_explainer": "",
@@ -21869,6 +22043,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The First Home Buyer Fund invests mostly in income assets, which generally have lower levels of risk with the potential for lower returns. It also has a small allocation to growth assets, which generally have higher levels of risk and potential returns. It aims to achieve relatively stable returns over the short to medium term.",
    "grade_explainer": "Consistent and solid after-fee returns.",
@@ -22001,6 +22176,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund invests mainly in income assets (cash and cash equivalents and fixed interest), with a smaller exposure to growth assets (equities, listed property and listed infrastructure).The fund may also invest in alternative assets. The Conservative Fund aims to achieve (after the fund charge and before tax)  over the long term low relatively stable returns, allowing for small ups and downs in value.",
    "grade_explainer": "",
@@ -22133,6 +22309,7 @@
   "risk": 3,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mostly in defensive assets such as fixed interest and cash, with only limited investment in growth assets such as shares and real assets. May be suitable for investors who want to achieve slightly higher returns than those expected from investing solely in the Cash fund. Investors need to be comfortable with the possibility of some fluctuations in returns.",
    "grade_explainer": "",
@@ -22265,6 +22442,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Conservative Selection fund invests in a greater exposure to cash and fixed interest investments and a lesser exposure to equity and property investments. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than a composite benchmark. Investors can expect low to moderate levels of movement up and down in value, and longer-term returns that are lower than those of the Summer Balanced Selection (but with less risk).",
    "grade_explainer": "Reasonably steady and solid after-fee returns.",
@@ -22401,6 +22579,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund invests mostly in income assets, which generally have lower levels of risk with the potential for lower returns. It also has a modest allocation to growth assets, which generally have higher levels of risk and potential returns.  It aims to achieve relatively stable returns over the short to medium term.",
    "grade_explainer": "",
@@ -22533,6 +22712,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that primarily invests in lower-risk income assets with a conservative allocation to growth assets. The fund aims to achieve modest to medium returns, in exchange there may be small movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -22669,6 +22849,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Aims to protect capital and provide a moderate return over the medium term (at least 3 years). The fund invests mostly in income assets, with a modest allocation to growth assets",
    "grade_explainer": "",
@@ -22809,6 +22990,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests mostly in income assets and is designed for investors that want a conservative investment option. Negative annual returns may occur once in every 7-10 years on average.",
    "grade_explainer": "Reasonably steady and exceptional after-fee returns.",
@@ -22949,6 +23131,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Income Fund will invest in a diversified portfolio with an emphasis on income producing assets such as New Zealand and International fixed interest investments and derivatives. The fund may include an allocation to growth assets. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term. The fund aims to make quarterly distributions.",
    "grade_explainer": "Consistent and exceptional after-fee returns.",
@@ -23085,6 +23268,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "This life cycle investment stage invests 30% in the SBS Wealth High Growth Fund 55% in the SBS Wealth Income Fund and 15% in the SBS Wealth Cash Fund, which is regarded as providing appropriate levels of risk and return for a person aged 65+.",
    "grade_explainer": "",
@@ -23217,6 +23401,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund invests mainly in income assets with a modest allocation to growth assets. The Fund aims to preserve capital while providing a steady return over the short to medium term. It is suitable for investors who want to take a more cautious approach and accept a smaller amount of investment risk to potentially achieve a more stable return.",
    "grade_explainer": "",
@@ -23349,6 +23534,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "An ethical portfolio with a higher exposure to income assets and a lower exposure to growth assets. This Fund\u2019s value is unlikely to fluctuate as much as the Balanced Fund or Growth Fund.",
    "grade_explainer": "Consistent and exceptional after-fee returns.",
@@ -23485,6 +23671,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The fund aims to provide stable returns over the long term by investing mainly in\nIncome assets with a small allocation to growth assets.",
    "grade_explainer": "",
@@ -23621,6 +23808,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund invests mainly in income assets (cash and cash equivalents and fixed interest), with a smaller exposure to growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Conservative Fund aims to achieve (after the fund charge and before tax) over the long term low relatively stable returns, allowing for small ups and downs in value.",
    "grade_explainer": "",
@@ -23753,6 +23941,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Aims to provide a moderate investment return by investing mainly in defensive assets with some growth assets.",
    "grade_explainer": "",
@@ -23889,6 +24078,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Capital Guaranteed Fund is suited to investors who seek relatively modest returns allowing for some shorter-term ups and downs, supported by a capital guarantee. We aim to achieve this by investing primarily in income assets, while including some growth assets.",
    "grade_explainer": "Very consistent and solid after-fee returns.",
@@ -24021,6 +24211,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Balanced Fund invests mainly in income assets (cash and cash equivalents and fixed interest), with some exposure to growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Conservative Balanced Fund aims to achieve (after the fund charge and before tax) over the long term low to moderate returns, allowing for small to moderate ups and downs in value.",
    "grade_explainer": "",
@@ -24153,6 +24344,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund provides investors with a limited exposure to growth assets, but most of its investments are in income assets.",
    "grade_explainer": "",
@@ -24289,6 +24481,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that primarily invests in lower-risk income assets with a conservative allocation to growth assets. The fund aims to achieve modest to medium returns, in exchange there may be small movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -24393,6 +24586,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Balanced Fund invests mainly in income assets (cash and cash equivalents and fixed interest), with some exposure to growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Conservative Balanced Fund aims to achieve (after the fund charge and before tax) over the long term low to moderate returns, allowing for small to moderate ups and downs in value.",
    "grade_explainer": "",
@@ -24525,6 +24719,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund aims to achieve a return which exceeds the benchmark return by 1.00% p.A. Over a rolling three-year period before fees, expenses and taxes. The Fund invests across a range of actively managed funds to create a diversified portfolio with a focus on lower risk assets.",
    "grade_explainer": "",
@@ -24661,6 +24856,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Pie KiwiSaver Conservative Fund seeks to preserve members\u2019 capital with modest capital growth over a period exceeding 3 years. The Fund invests primarily in fixed interest and cash, with an allocation to equities, directly and/or through investment in other funds also managed by Pie Funds.",
    "grade_explainer": "",
@@ -24773,6 +24969,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Balanced Fund invests mainly in income assets (cash and cash equivalents and fixed interest), with some exposure to growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Conservative Balanced Fund aims to achieve (after the fund charge and before tax) over the long term low to moderate returns, allowing for small to moderate ups and downs in value.",
    "grade_explainer": "",
@@ -24905,6 +25102,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified fund that invests across a number of asset classes both in New Zealand and internationally. These include cash, fixed interest, and equities",
    "grade_explainer": "",
@@ -25001,6 +25199,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund invests mainly in income assets (cash and cash equivalents and fixed interest), with a smaller exposure to growth assets (equities, listed property and listed infrastructure). The fund may also invest in alternative assets. The Conservative Fund aims to achieve (after the fund charge and before tax) over the long term low relatively stable returns, allowing for small ups and downs in value.",
    "grade_explainer": "",
@@ -25133,6 +25332,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Asset Class Conservative Fund is suited to investors who seek modest returns on average over the short to medium term, allowing for some shorter-term ups and downs. We aim to achieve this by investing primarily in income assets, while including some growth assets. Exposure is achieved by primarily investing in DFA Australia Limited (Dimensional) funds, utilising their Sustainability Trusts where available.",
    "grade_explainer": "",
@@ -25265,6 +25465,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2022",
   "rating_expected_label": "February 2027",
   "detail": {
@@ -25366,6 +25567,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "May 2022",
   "rating_expected_label": "May 2027",
   "detail": {
@@ -25503,6 +25705,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2024",
   "rating_expected_label": "May 2029",
   "detail": {
@@ -25608,6 +25811,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2023",
   "rating_expected_label": "August 2028",
   "detail": {
@@ -25745,6 +25949,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "February 2022",
   "rating_expected_label": "February 2027",
   "detail": {
@@ -25846,6 +26051,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "August 2025",
   "rating_expected_label": "August 2030",
   "detail": {
@@ -25981,6 +26187,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2024",
   "rating_expected_label": "April 2029",
   "detail": {
@@ -26114,6 +26321,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests about 80% in bonds and cash with about 20% in shares and other growth assets.  Suited to shorter-term investors who want fairly consistent returns with less ups and downs than can be expected from the Balanced Portfolio.",
    "grade_explainer": "",
@@ -26202,6 +26410,7 @@
   "risk": 3,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Conservative Fund target asset allocations are 20% in growth assets and 80% in income assets. Its objective is to reduce the likelihood of negative returns over the short term, while still providing an opportunity for positive real returns over the longer term.",
    "grade_explainer": "",
@@ -26294,6 +26503,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "January 2023",
   "rating_expected_label": "January 2028",
   "detail": {
@@ -26399,6 +26609,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Cash Fund invests in a range of cash and cash equivalent investments. The Fund aims to achieve stable returns over the short term. It is suitable for investors who require an investment with very low volatility.",
    "grade_explainer": "Very consistent and exceptional after-fee returns.",
@@ -26527,6 +26738,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Cash Fund invests in cash and cash equivalents. These may include investments issued by New Zealand and Australian registered banks, governments, corporations or local authorities. The Cash Fund aims to achieve (after the fund charge and before tax) over the short term lower but stable returns, allowing for smaller ups and downs in value.",
    "grade_explainer": "Very consistent and very low fees.",
@@ -26655,6 +26867,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Cash Fund invests in cash and cash equivalents. These may include investments issued by New Zealand and Australian registered banks, governments, corporations or local authorities. The Cash Fund aims to achieve (after the fund charge and before tax) over the short term lower but stable returns, allowing for smaller ups and downs in value.",
    "grade_explainer": "Very consistent and very low fees.",
@@ -26783,6 +26996,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Cash Fund aims to provide stable returns over the short term. The fund invests in income assets of a short term nature such as bank deposits, floating rate notes and money market securities. Volatility is expected to be the lowest of the funds in the Westpac KiwiSaver Scheme.",
    "grade_explainer": "Consistent and exceptional after-fee returns.",
@@ -26911,6 +27125,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund aims to provide stable returns and reduce the potential of capital loss over the short to medium term by investing in cash and New Zealand short term fixed interest assets.",
    "grade_explainer": "Very consistent and exceptional after-fee returns.",
@@ -27024,8 +27239,8 @@
  {
   "fund_slug": "kiwisaver-cash-fund",
   "scheme_slug": "milford-kiwisaver-plan",
-  "fund_name": "Kiwisaver Cash Fund",
-  "fund_label": "Kiwisaver Cash Fund",
+  "fund_name": "KiwiSaver Cash Fund",
+  "fund_label": "KiwiSaver Cash Fund",
   "risk_type": "defensive",
   "public_rating": "recommended",
   "verdict_variant": "",
@@ -27039,6 +27254,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund's objective is to target a return above the New Zealand Official Cash Rate after fees but before tax._x000D_\n_x000D_\n_x000D_\n_x000D_\nIt primarily invests in New Zealand cash, short-dated debt securities and term deposits.",
    "grade_explainer": "Very consistent and very low fees.",
@@ -27167,6 +27383,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Cash Fund invests in income assets, including New Zealand short-term cash securities and cash equivalent securities. It aims to achieve stable returns over the short term.",
    "grade_explainer": "Consistent and low fees.",
@@ -27295,6 +27512,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Cash Fund invests in cash and cash equivalents. These may include investments issued by New Zealand and Australian registered banks, governments, corporations or local authorities. The Cash Fund aims to achieve (after the fund charge and before tax) over the short term lower but stable returns, allowing for smaller ups and downs in value.",
    "grade_explainer": "Consistent and very low fees.",
@@ -27423,6 +27641,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand cash (including term deposits) and is designed to provide a return (before tax, fees and other expenses) that outperforms the S&P/NZX Bank Bills 90-Day Index over rolling one-year periods.",
    "grade_explainer": "Very consistent and strong after-fee returns.",
@@ -27551,6 +27770,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "To provide exposure to a portfolio of investment grade short term deposits and fixed interest investments with New Zealand registered banks. The number of years with negative returns are generally expected to be less than other funds in the ASB KiwiSaver Scheme. We focus on cost effective management. The NZ Cash Fund invests in a target investment mix of 100% income assets.",
    "grade_explainer": "Consistent and low fees.",
@@ -27679,6 +27899,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund aims to outperform the Bloomberg NZ Bond Bank Bill Index by 0.20% p.A. Over a rolling three-year period before fees, expenses and taxes. The fund aims to provide investors with regular income by constructing an actively managed investment portfolio of short-term deposits and bonds whilst preserving capital value.",
    "grade_explainer": "",
@@ -27807,6 +28028,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests entirely in cash and short term interest bearing investments. Designed for investors who want no exposure to growth assets or where the funds may be required in the shorter term.",
    "grade_explainer": "Consistent and low fees.",
@@ -27935,6 +28157,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Fund aims to provide stable returns and reduce the potential of capital loss over the short to medium term by investing in cash and fixed interest assets.",
    "grade_explainer": "",
@@ -28063,6 +28286,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed portfolio of bank bills, floating rate notes and short term deposits and securities, and is a very low risk investment product that targets capital security. Environmental, Social and Governance characteristics are integrated into the investment process where applicable",
    "grade_explainer": "Consistent and low fees.",
@@ -28155,6 +28379,7 @@
   "risk": 2,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests entirely in cash and short term interest bearing investments. Designed for investors who want no exposure to growth assets or where the funds may be required in the short term.",
    "grade_explainer": "",
@@ -28283,6 +28508,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Fixed Interest Fund invests in a diversified portfolio of fixed interest and derivative investments, with an emphasis on corporate bonds. The investment objective is to provide a level of return above the New Zealand corporate fixed interest market over the long term, consistent with the fund\u2019s benchmark. The fund aims to make quarterly distributions.",
    "grade_explainer": "",
@@ -28411,6 +28637,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand bonds and is designed to provide a return (before tax, fees and other expenses) that outperforms the S&P/NZX A-Grade Corporate Bond Index over rolling three-year periods.",
    "grade_explainer": "",
@@ -28539,6 +28766,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer New Zealand Cash fund invests in cash, cash equivalents and short-term New Zealand debt security assets. We aim to provide returns (before fees, taxes and other expenses) above the Official Cash Rate (OCR) over a rolling 12 month period.",
    "grade_explainer": "Consistent and solid after-fee returns.",
@@ -28667,6 +28895,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This is a single sector fund which primarily invests in cash and short-term deposits. The fund aims to achieve modest, stable returns with a very low level of investment risk, in exchange there should be no significant short-term movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -28795,6 +29024,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Enhanced Cash Fund is suited to investors who seek a modest positive return over both the short and long term. We aim to achieve this by investing entirely in income assets.",
    "grade_explainer": "",
@@ -28923,6 +29153,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The fund aims to provide investors with a low-risk investment option that invests predominantly in income producing assets, the majority of these being cash and fixed interest investments. The Fund may also hold high dividend yielding equities and/or listed property and infrastructure investments.",
    "grade_explainer": "",
@@ -29016,7 +29247,7 @@
     {
      "scheme_slug": "milford-kiwisaver-plan",
      "fund_slug": "kiwisaver-cash-fund",
-     "title": "Milford Kiwisaver Cash Fund",
+     "title": "Milford KiwiSaver Cash Fund",
      "fee_pct": 0.2,
      "ret5_pct": 3.78,
      "listed": true
@@ -29051,6 +29282,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in bank products, term deposits, and short dated money market instruments to provide a high degree of liquidity to investors.",
    "grade_explainer": "",
@@ -29171,6 +29403,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This Fund provides exposure to fixed interest instruments.",
    "grade_explainer": "",
@@ -29299,6 +29532,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified portfolio of predominantly investment grade New Zealand dollar denominated fixed interest securities",
    "grade_explainer": "",
@@ -29427,6 +29661,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in income assets and is designed for investors that want an investment in New Zealand and international fixed interest. Negative annual returns may occur once in every 7-10 years on average.",
    "grade_explainer": "",
@@ -29528,7 +29763,7 @@
     {
      "scheme_slug": "milford-kiwisaver-plan",
      "fund_slug": "kiwisaver-cash-fund",
-     "title": "Milford Kiwisaver Cash Fund",
+     "title": "Milford KiwiSaver Cash Fund",
      "fee_pct": 0.2,
      "ret5_pct": 3.78,
      "listed": true
@@ -29555,6 +29790,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The New Zealand Fixed Interest Fund invests mainly in New Zealand fixed interest assets. Investments may include fixed interest assets in New Zealand dollars, or issued by New Zealand located or incorporated entities and hedged back to New Zealand dollars, and cash and cash equivalents. The New Zealand Fixed Interest Fund aims to achieve a return (after the fund charge and before tax) that over the long-term is broadly in line with the relevant market index.",
    "grade_explainer": "",
@@ -29683,6 +29919,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer New Zealand Fixed Interest fund invests in New Zealand fixed interest assets. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than the Bloomberg NZBond Composite 0+ Yr Index.",
    "grade_explainer": "",
@@ -29811,6 +30048,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed portfolio of fixed interest securities. It is a medium risk investment product, focusing predominantly on government bonds and corporate securities in the New Zealand market. Environmental, Social and Governance characteristics are integrated into the investment process where applicable",
    "grade_explainer": "",
@@ -29903,6 +30141,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international bonds and is designed to reflect the return (before tax, fees and other expenses) on international bond markets of developed economies.",
    "grade_explainer": "",
@@ -30031,6 +30270,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund aims to outperform the Bloomberg NZBond Credit 0+ Year Index by 0.70% p.A. Over a rolling three year period before fees, expenses and taxes. The fund aims to provide investors with regular income by constructing an actively managed investment portfolio of New Zealand bonds, deposits and cash whilst preserving the capital value.",
    "grade_explainer": "",
@@ -30159,6 +30399,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in UK cash and is designed to reflect the return (before tax, fees and other expenses) of the UK cash market.",
    "grade_explainer": "",
@@ -30255,6 +30496,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed investment grade portfolio that invests mainly in New Zealand Government bond and corporate bond fixed interest securities",
    "grade_explainer": "",
@@ -30342,6 +30584,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Global Fixed Interest fund invests in international fixed interest assets. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than the Bloomberg Global Aggregate Total Return Index (hedged to New Zealand dollars).",
    "grade_explainer": "",
@@ -30438,6 +30681,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The S&P/NZX NZ Government Bond Fund invests in New Zealand bonds and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX NZ Government Bond Index.",
    "grade_explainer": "",
@@ -30566,6 +30810,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a passively managed international fixed interest portfolio that is designed to track the return of the Bloomberg MSCI Global Aggregate SRI Select ex-Fossil Fuels Index (100% hedged to the New Zealand dollar on an after-tax basis). The Underlying Fund is managed to specific 'sustainable investment' criteria which aim to avoid investments in certain companies or activities, and encourage investment in companies with strong environmental, social and governance characteristics",
    "grade_explainer": "",
@@ -30658,6 +30903,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified portfolio of actively managed fixed interest securities, cash and derivatives. The predominant investment is in securities issued by governments, supranationals, local authorities, and corporates. May also invest in emerging market debt, asset backed securities, mortgage backed securities, structured notes, bank loans, high yield securities, mortgage derivatives, preferred securities, unrated securities, cash and cash equivalents, and derivative instruments, including currency hedging instruments",
    "grade_explainer": "",
@@ -30750,6 +30996,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Global Aggregate Bond Fund invests in international bonds and is designed to track the return (before tax, fees and other expenses) of the Bloomberg Global Aggregate Total Return Index Hedged NZD",
    "grade_explainer": "",
@@ -30846,6 +31093,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The International Fixed Interest Fund invests mainly in international fixed interest assets. Investment may include fixed interest assets issued by governments or international companies, and cash and cash equivalents. The International Fixed Interest Fund aims to achieve a return (after the fund charge and before tax) that over the long-term is broadly in line with the relevant market index.",
    "grade_explainer": "",
@@ -30974,6 +31222,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international bonds and is designed to provide returns (before tax, fees and other expenses) consistent with the Bloomberg Global Aggregate Ex Treasury Total Return Index (100% NZD Hedged).",
    "grade_explainer": "",
@@ -31102,6 +31351,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a portfolio of international fixed interest securities and is actively managed using a multi-manager approach. Targets being fully hedged back to New Zealand dollars",
    "grade_explainer": "",
@@ -31230,6 +31480,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This is a single sector fund that aims to primarily preserve the value of your investment with some capital growth by mainly investing in NZ Government bonds.",
    "grade_explainer": "",
@@ -31358,6 +31609,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of the Income Strategy is to generate gains by investing in income assets and other assets with active management. The fund is anticipated to mainly own and trade New Zealand, Australian and international bonds over the minimum suggested timeframe.",
    "grade_explainer": "",
@@ -31451,7 +31703,7 @@
     {
      "scheme_slug": "milford-kiwisaver-plan",
      "fund_slug": "kiwisaver-cash-fund",
-     "title": "Milford Kiwisaver Cash Fund",
+     "title": "Milford KiwiSaver Cash Fund",
      "fee_pct": 0.2,
      "ret5_pct": 3.78,
      "listed": true
@@ -31486,6 +31738,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This is a single sector fund with a diversified portfolio of international fixed interest securities. The fund aims to primarily preserve the value of your investment with some capital growth by investing in fixed interest securities issues in bond markets around the world (which may include NZ bond markets).",
    "grade_explainer": "",
@@ -31614,6 +31867,7 @@
   "risk": 2,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "May 2022",
   "rating_expected_label": "May 2027",
   "detail": {
@@ -31715,6 +31969,7 @@
   "risk": 3,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is invested principally in term deposits with New Zealand-registered banks but also has a small exposure to a loan made on arm\u2019s length terms to an organisation within the Brethren Christian Fellowship. The investments includes a loan for property and the investment in a fixed income investment product was closed. Further diversification could happen once the fund reaches a critical size (as determined by the Trustee). The current investment objective for the fund is to achieve a real return (before investment costs and tax) which exceeds the return of the S&P/NZX 90 Day Bank Bill Index over rolling one-year periods.",
    "grade_explainer": "",
@@ -31794,6 +32049,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Income Fund invests solely in income assets (fixed interest, mortgages and cash). It is designed to have a low risk profile and to appeal to investors close to retirement (who consider they may not have enough time to ride out investment highs or lows) or are more risk averse.",
    "grade_explainer": "",
@@ -31878,6 +32134,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "May 2022",
   "rating_expected_label": "May 2027",
   "detail": {
@@ -32007,6 +32264,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2024",
   "rating_expected_label": "July 2029",
   "detail": {
@@ -32136,6 +32394,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "July 2024",
   "rating_expected_label": "July 2029",
   "detail": {
@@ -32265,6 +32524,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "November 2022",
   "rating_expected_label": "November 2027",
   "detail": {
@@ -32394,6 +32654,7 @@
   "risk": 1,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "launch_label": "April 2025",
   "rating_expected_label": "April 2030",
   "detail": {
@@ -32493,6 +32754,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "launch_label": "April 2023",
   "rating_expected_label": "April 2028",
   "detail": {
@@ -32626,6 +32888,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that aims to provide growth, primarily through holding growth assets with a low allocation to income assets. The fund aims to achieve high returns, in exchange there will be larger movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -32736,6 +32999,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that has a balance of risk through holding growth assets and an allocation to lower-risk income assets. The fund aims to achieve medium returns, in exchange there will be some movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -32846,6 +33110,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that primarily invests in lower-risk income assets with a conservative allocation to growth assets. The fund aims to achieve modest to medium returns, in exchange there may be small movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -32956,6 +33221,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is a well-diversified portfolio that aims to provide growth, primarily through holding diversified growth assets with a lower allocation to lower-risk income assets. The fund aims to achieve medium to high returns, in exchange there will be larger movements up and down in the value of the investments.",
    "grade_explainer": "",
@@ -33034,6 +33300,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that aims to provide growth, primarily through holding growth assets diversified with a lower allocation to lower-risk income assets. The fund aims to achieve medium to high returns, in exchange there will be larger movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -33144,6 +33411,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that has an allocation to growth assets that broadly equals the allocation to lower-risk income assets. The fund aims to achieve medium returns, in exchange there will be some movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -33254,6 +33522,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund has a well-diversified portfolio that primarily invests in lower-risk income assets with a moderate allocation to growth assets. The fund aims to achieve modest to medium returns, in exchange there may be small movements up and down in the value of your investments.",
    "grade_explainer": "",
@@ -33364,6 +33633,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "GlidePath Age 25 is a representation of the GlidePath life cycle. This investment option is fully invested in the Aggressive Fund.",
    "grade_explainer": "",
@@ -33472,6 +33742,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "GlidePath age 40 is a representation of the GlidePath life cycle. This investment options invests 32% in the Aggressive Fund and 68% in the Growth Fund.",
    "grade_explainer": "",
@@ -33580,6 +33851,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "GlidePath age 55 is a representation of the GlidePath life cycle. This investment option invests 11% in the Growth Fund and 89% in the Balanced Fund.",
    "grade_explainer": "",
@@ -33688,6 +33960,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "GlidePath age 65 is a representation of the GlidePath life cycle. This investment option invests 17% in the Balanced Fund and 83% in the Conservative Fund.",
    "grade_explainer": "",
@@ -33796,6 +34069,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "GlidePath age 75 is a representation of the GlidePath life cycle. This investment option invests 92% in the Conservative Fund and 8% in the Cash Fund.",
    "grade_explainer": "",
@@ -33904,6 +34178,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 0 - 35 years old investment option aims to provide a higher return over the long term.  It invests in an actively managed portfolio made up predominantly of growth assets with a minor allocation of income assets.  Volatility is likely to be high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34014,6 +34289,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 36-45 years old investment option aims to provide a high return over the medium to long term.   It invests in an actively managed portfolio made up largely of growth assets with a small allocation to income assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34124,6 +34400,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 46-55 years old investment option aims to provide a medium return over the medium term.  It invests in an actively managed portfolio made up of slightly more growth assets than income assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34234,6 +34511,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 56-60 years old investment option aims to provide a modest to medium return over the short to medium term.  It invests in an actively managed portfolio made up of slightly more income assets than growth assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34344,6 +34622,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 61-64 years old investment option aims to provide a modest to medium return over the short to medium term.  It invests in an actively managed portfolio made up of slightly more income assets than growth assets.  Volatility is likely to be low to medium.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34454,6 +34733,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 65-75 years old investment option aims to provide a modest return over the short to medium term.  It invests in an actively managed portfolio made up of slightly more income assets than growth assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34564,6 +34844,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones 76+ years old investment option aims to provide a modest return over the short term.  It invests in an actively managed portfolio made up largely of income assets with a small allocation of growth assets.  Volatility is likely to be low to medium.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34674,6 +34955,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones Growth 0-50 years old investment option aims to provide a higher return over the long term.  It invests in an actively managed portfolio made up predominantly of growth assets with a minor allocation of income assets.  Volatility is likely to be high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34784,6 +35066,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones Growth 51-55 years old investment option aims to provide a high return over the medium to long term.   It invests in an actively managed portfolio made up largely of growth assets with a small allocation to income assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -34894,6 +35177,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones Growth 56-60 years old investment option aims to provide a medium return over the medium term.  It invests in an actively managed portfolio made up of slightly more growth assets than income assets.  Volatility is likely to be medium to high. Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -35004,6 +35288,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones Growth 61-75 years old investment option aims to provide a modest to medium return over the short to medium term.  It invests in an actively managed portfolio made up of slightly more income assets than growth assets.  Volatility is likely to be low to medium.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -35114,6 +35399,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Stepping Stones Growth 76+ years old investment option aims to provide a modest return over the short term.  It invests in an actively managed portfolio made up largely of income assets with a small allocation of growth assets.  Volatility is likely to be low to medium.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -35224,6 +35510,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This investment option invests 100% in the Hive Aurora Growth Fund.",
    "grade_explainer": "",
@@ -35334,6 +35621,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This investment option invests 50% in the Hive Aurora Growth Fund and 50% in the Hive Aurora Conservative Fund.",
    "grade_explainer": "",
@@ -35444,6 +35732,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This investment option invests 15% in the Hive Aurora Growth Fund and 85% in the Hive Aurora Conservative Fund.",
    "grade_explainer": "",
@@ -35554,6 +35843,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of Life Cycle is to allocate your investment across the three funds (Strategies) in the Scheme based on your age to ensure your investment is allocated in a manner consistent with your investment timeframe. At age 0-54, your investment will be allocated as follows: 5% to the Income Strategy; 10% to the Inflation Strategy; and 85% to the Growth Strategy.",
    "grade_explainer": "",
@@ -35664,6 +35954,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of Life Cycle is to allocate your investment across the three funds (Strategies) in the Scheme based on your age to ensure your investment is allocated in a manner consistent with your investment timeframe. At age 65, your investment will be allocated as follows: 27% to the Income Strategy; 34% to the Inflation Strategy; and 39% to the Growth Strategy.",
    "grade_explainer": "",
@@ -35774,6 +36065,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The objective of Life Cycle is to allocate your investment across the three funds (Strategies) in the Scheme based on your age to ensure your investment is allocated in a manner consistent with your investment timeframe. At age 75, your investment will be allocated as follows: 35% to the Income Strategy; 34% to the Inflation Strategy; and 31% to the Growth Strategy.",
    "grade_explainer": "",
@@ -35884,6 +36176,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Aggressive Fund target asset allocations are 90% in growth assets and 10% in income assets. Its objective is to achieve a high level of real returns over the medium to long term, accepting that the returns may be subject to significant short term variations.",
    "grade_explainer": "",
@@ -35950,6 +36243,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Automatic Fund is a life cycle investment option. Each month, between the ages of 20 and 80, the Automatic Fund will automatically and smoothly change a member\u2019s target investments to a more conservative mix. Its objective is to achieve an improved long term outcome by accepting a higher investment risk and return volatility in the early stages of a member\u2019s working life as a trade-off for potentially higher returns.",
    "grade_explainer": "",
@@ -36016,6 +36310,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Automatic Fund is a life cycle investment option. Each month, between the ages of 20 and 80, the Automatic Fund will automatically and smoothly change a member\u2019s target investments to a more conservative mix. Its objective is to achieve an improved long term outcome by accepting a higher investment risk and return volatility in the early stages of a member\u2019s working life as a trade-off for potentially higher returns.",
    "grade_explainer": "",
@@ -36082,6 +36377,7 @@
   "risk": 4,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Automatic Fund is a life cycle investment option. Each month, between the ages of 20 and 80, the Automatic Fund will automatically and smoothly change a member\u2019s target investments to a more conservative mix. Its objective is to achieve an improved long term outcome by accepting a higher investment risk and return volatility in the early stages of a member\u2019s working life as a trade-off for potentially higher returns.",
    "grade_explainer": "",
@@ -36148,6 +36444,7 @@
   "risk": 3,
   "restricted": true,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Automatic Fund is a life cycle investment option. Each month, between the ages of 20 and 80, the Automatic Fund will automatically and smoothly change a member\u2019s target investments to a more conservative mix. Its objective is to achieve an improved long term outcome by accepting a higher investment risk and return volatility in the early stages of a member\u2019s working life as a trade-off for potentially higher returns.",
    "grade_explainer": "",
@@ -36214,6 +36511,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 20 investment will be allocated 5% to income assets and 95% to growth assets.",
    "grade_explainer": "",
@@ -36328,6 +36626,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 30 investment will be allocated 20.8% to income assets and 79.2% to growth assets.",
    "grade_explainer": "",
@@ -36442,6 +36741,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 40 investment will be allocated 20.8% to income assets and 79.2% to growth assets.",
    "grade_explainer": "",
@@ -36556,6 +36856,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 50 investment will be allocated 25.8% to income assets and 74.2% to growth assets.",
    "grade_explainer": "",
@@ -36670,6 +36971,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 60 investment will be allocated 42.6% to income assets and 57.4% to growth assets.",
    "grade_explainer": "",
@@ -36784,6 +37086,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 70 investment will be allocated 60.4% to income assets and 39.6% to growth assets.",
    "grade_explainer": "",
@@ -36898,6 +37201,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Smart Age Steps automatically sets the proportion of your investment in income and growth assets based on your age. As you get older, the proportion of your investment in more volatile growth assets will be reduced, lowering the expected size of the ups and downs in the value of your investment. This option may be suitable if you are saving for retirement (assumed to be age 65), and assumes you will continue to invest your savings and spend them over your retirement period. Your Smart Age Steps - Age 80 investment will be allocated 90.1% to income assets and 9.9% to growth assets.",
    "grade_explainer": "",
@@ -37012,6 +37316,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This is a single sector fund with exposure to equity securities of companies that are listed on the NZ and Australian stock exchange. The fund aims to achieve long term capital growth through exposure to shares of companies listed in New Zealand and Australia.",
    "grade_explainer": "",
@@ -37114,6 +37419,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This is a single sector fund with exposure to a diversified international equities portfolio. The fund aims to achieve long term capital growth through exposure to equities of companies listed on stock exchanges around the world.",
    "grade_explainer": "",
@@ -37216,6 +37522,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Australasian Fund aims to provide a higher return over the long term.  It invests in an actively managed portfolio of growth assets located predominantly in New Zealand and Australia with a very minor allocation of income assets.  Volatility is likely to be medium to high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -37324,6 +37631,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Global Fund aims to provide a higher return over the long term.  It invests in an actively managed portfolio of growth assets predominantly made up of mid to large cap international equities with a very minor allocation of income assets.  Volatility is likely to be high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -37428,6 +37736,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The Thematic  Fund aims to provide a higher return over the long term.  It invests in an actively managed portfolio of growth assets predominantly made up of mid to large cap international equities based on investment themes that are considered to have high growth potential with a very minor allocation of income assets.  Volatility is likely to be high.  Returns will vary and may be low or negative at times.",
    "grade_explainer": "",
@@ -37532,6 +37841,7 @@
   "risk": 7,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund aims to outperform the benchmark of an absolute return of 10% per annum over a rolling five-year period before fees, expenses and taxes. The fund provides access to a global share portfolio that offers thematic exposure to disruptive innovation across a number of sectors, and geographies.",
    "grade_explainer": "",
@@ -37634,6 +37944,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund provides a relatively concentrated actively managed portfolio of global equities to achieve long term capital growth. High level of volatility.",
    "grade_explainer": "",
@@ -37736,6 +38047,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund aims to outperform the S&P/NZX 50 Index Gross (with Imputation Credits) by 3.00% p.A. Over a rolling three year period before fees, expenses and taxes. This fund aims to provide investors with an exposure to New Zealand and Australian equity markets from an actively managed investment portfolio with potential for growth of income and capital. The fund will exclude certain securities under a socially responsible investment framework.",
    "grade_explainer": "",
@@ -37838,6 +38150,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund aims to provide a higher return over the long term by investing in an actively managed portfolio of growth assets predominately made up of mid-large cap international equities with a very minor allocation of income assets.",
    "grade_explainer": "",
@@ -37912,6 +38225,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in the Munro Global Growth Climate Leaders PIE Fund. This actively managed fund invests in a portfolio of 15 to 25 global companies focused on enabling or benefiting from decarbonisation. The underlying fund aims to maximise long-term capital growth and outperform its benchmark over a rolling 5-year period.",
    "grade_explainer": "",
@@ -37988,6 +38302,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a diversified portfolio of international shares which is actively managed",
    "grade_explainer": "",
@@ -38090,6 +38405,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed portfolio that typically invests in New Zealand and Australian listed companies",
    "grade_explainer": "",
@@ -38160,6 +38476,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed global shares fund. The underlying investment manager uses a mix of fundamental and quantitative analysis to select companies",
    "grade_explainer": "",
@@ -38230,6 +38547,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an underlying fund that invests into ETFs that invests in shares of large, mid-sized and small companies listed on international stock markets. The underlying fund incorporates certain responsible investment considerations and is exposed to investment strategies that seek to limit exposure to companies involved in specific business practices",
    "grade_explainer": "",
@@ -38298,6 +38616,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a single sector fund that invests into an ETF that in turn invests in shares of large, mid-sized and small companies listed on international stock markets",
    "grade_explainer": "",
@@ -38368,6 +38687,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a single sector fund that invests into an ETF that in turn invests in shares of the largest companies listed on stock markets in the United States",
    "grade_explainer": "",
@@ -38438,6 +38758,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an underlying fund that invests into an ETF that in turn that invests in shares of the largest non-financial companies listed on the Nasdaq stock exchange",
    "grade_explainer": "",
@@ -38502,6 +38823,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a single sector fund that invests into an ETF that in turn invests in shares of large, mid-sized and small companies listed on international stock markets",
    "grade_explainer": "",
@@ -38568,6 +38890,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a single sector fund that invests into an ETF that in turn invests in shares of the largest companies listed on stock markets in the United States",
    "grade_explainer": "",
@@ -38638,6 +38961,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an underlying fund that invests into an ETF that in turn invests in high dividend yielding shares issued by companies in the United States that have a record of consistently paying dividends",
    "grade_explainer": "",
@@ -38706,6 +39030,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a portfolio of actively managed New Zealand and Australian listed equities. The underlying fund is a high conviction fund where the portfolio will consist of companies Harbour have researched and have a high belief will perform over the medium to longer-term",
    "grade_explainer": "",
@@ -38776,6 +39101,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed global shares fund that invests primarily in a portfolio of securities of companies which are traded, listed or due to be listed, on recognised exchanges and/or markets throughout the world",
    "grade_explainer": "",
@@ -38846,6 +39172,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a passively managed international shares portfolio that is designed to track the return of the MSCI All Country World ex-Tobacco Index. Environmental, Social and Governance characteristics are integrated into the underlying managers' investment processes",
    "grade_explainer": "",
@@ -38912,6 +39239,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed fund that invests in a global portfolio of property securities listed on stock exchanges around the world. Environmental, Social and Governance characteristics are integrated into the investment process",
    "grade_explainer": "",
@@ -38978,6 +39306,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to a passively managed New Zealand shares portfolio that is designed to track the return of the S&P/NZX 50 Index. Environmental, Social and Governance characteristics are integrated into the underlying investment managers' investment processes",
    "grade_explainer": "",
@@ -39044,6 +39373,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed portfolio that typically invests in New Zealand and Australian listed equities",
    "grade_explainer": "",
@@ -39114,6 +39444,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an international shares fund that is actively managed using a multi-manager approach",
    "grade_explainer": "",
@@ -39216,6 +39547,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an international shares fund that is actively managed using a multi-manager approach. The underlying fund targets being fully hedged back to New Zealand dollars",
    "grade_explainer": "",
@@ -39318,6 +39650,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed portfolio of shares of New Zealand and Australian property trusts, companies and other property related securities with exposure to property and property-related sectors",
    "grade_explainer": "",
@@ -39388,6 +39721,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Provides exposure to an actively managed fund that invests in global equities across various listed equity markets",
    "grade_explainer": "",
@@ -39494,6 +39828,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is passively managed and invests in NZX listed financial products whose normal free-float market capitalisation is between $75 million and $1.25 billion and who are outside of the S&P/NZX 20 Index",
    "grade_explainer": "",
@@ -39596,6 +39931,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel S&P 500 (Unhedged) Fund\ufffds investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P 500 (NZD) Index",
    "grade_explainer": "",
@@ -39698,6 +40034,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel S&P 500 (NZD Hedged) Fund\ufffds investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P 500 NZD Hedged Index",
    "grade_explainer": "",
@@ -39800,6 +40137,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel Australia 100 Fund\ufffds investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P/ASX 100 (WM) (NZD) Index.",
    "grade_explainer": "",
@@ -39900,6 +40238,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel Emerging Markets Fund\ufffds investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P Emerging Markets BMI (NZD) Index",
    "grade_explainer": "",
@@ -39970,6 +40309,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel Global ESG Fund\ufffds investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P World PAB ESG Ex-Non-Pharma Animal Testing (NZD) Index.",
    "grade_explainer": "",
@@ -40072,6 +40412,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel Global ESG (NZD Hedged) Fund\ufffds investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P World PAB ESG Ex-Non-Pharma Animal Testing (NZD Hedged) Index.",
    "grade_explainer": "",
@@ -40174,6 +40515,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel Global Infrastructure Fund invests in globally listed pure-play infrastructure companies and is designed to track the Dow Jones Brookfield Global Infrastructure Index (NZD)",
    "grade_explainer": "",
@@ -40276,6 +40618,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel Global Infrastructure (NZD Hedged) Fund invests in globally listed pure-play infrastructure companies and is designed to track the Dow Jones Brookfield Global Infrastructure (NZD Hedged) Index",
    "grade_explainer": "",
@@ -40378,6 +40721,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is passively managed and invests in globally listed real estate investment trusts (REITs) and real estate operating companies (REOCs) traded globally. Company weights are modified to tilt a higher investment to companies with stronger ESG characteristics as calculated by GRESB. The Fund targets a position of being fully hedged back to New Zealand dollars",
    "grade_explainer": "",
@@ -40480,6 +40824,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is passively managed and invests in financial products listed on the NZX and is designed to track the S&P/NZX 20 Index.",
    "grade_explainer": "",
@@ -40582,6 +40927,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel NZ 50 ESG Tilted tracks the S&P/NZX 50 Portfolio ESG Tilted Index. Using the internationally acclaimed Corporate Sustainability Assessment from S&P Dow Jones, each company included in the S&P/NZX 50 Portfolio Index is given an ESG score and re-weighted accordingly",
    "grade_explainer": "",
@@ -40684,6 +41030,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund is passively managed and invests in financial products listed on the NZX.",
    "grade_explainer": "",
@@ -40782,6 +41129,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel S&P Global 100 Fund invests in globally listed multi-national, blue chip companies and is designed to track the S&P Global 100 ex-Controversial Weapons Index (NZD) (Custom)",
    "grade_explainer": "",
@@ -40884,6 +41232,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel S&P Global 100 (NZd Hedged) Fund invests in globally listed multi-national, blue chip companies and is designed to track the S&P Global 100 ex-Controversial Weapons (NZD Hedged) Index (Custom).",
    "grade_explainer": "",
@@ -40986,6 +41335,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel S&P Global Clean Energy Fund tracks the\ufffdS&P Developed Ex-Korea Clean Energy Index.\ufffdThis fund invests in companies from developed markets with significant or total clean \nEnergy exposure and low carbon-to-revenue footprints according to independent \nAssessors Trucost",
    "grade_explainer": "",
@@ -41088,6 +41438,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel S&P Global Dividend Aristocrats Fund invests in globally listed multi-national, blue chip companies and is designed to track the S&P Developed ex-Korea Dividend Aristocrats Quality Income Index (NZD).",
    "grade_explainer": "",
@@ -41190,6 +41541,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel World ex-US Fund's investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P World Ex-U.S., Controversial Weapons and Tobacco (NZD) Index.",
    "grade_explainer": "",
@@ -41290,6 +41642,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Kernel World ex-US (NZD Hedged) Fund's investment objective is to provide a return (before tax, fees and expenses) that closely matches the return on the S&P World Ex-U.S., Controversial Weapons and Tobacco (NZD Hedged) Index.",
    "grade_explainer": "",
@@ -41390,6 +41743,7 @@
   "risk": 7,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund will invest in underlying Funds that will invest directly in Bitcoin.",
    "grade_explainer": "",
@@ -41472,6 +41826,7 @@
   "risk": 7,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund will invest in companies that are  assisting in the transistion away from fossil fuels and toward clean energy.",
    "grade_explainer": "",
@@ -41550,6 +41905,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This Fund provides exposure to emerging markets including Eastern Europe, the Middle East, South America, Africa and Asia including China.",
    "grade_explainer": "",
@@ -41628,6 +41984,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund provides investors an exposure to the New Zealand share market.",
    "grade_explainer": "",
@@ -41734,6 +42091,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "To provide investors with an exposure to the New Zealand property market.",
    "grade_explainer": "",
@@ -41840,6 +42198,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "This Fund provides exposure to the share markets of Europe, Australasia, Singapore, Hong Kong, Japan and Israel. The Fund will invest in underlying funds to provide this desired exposure. The Fund expects to deliver a negative return once in every 3-4 years",
    "grade_explainer": "",
@@ -41918,6 +42277,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund provides investors an exposure to the US share market. The Fund invests in underlying funds to provide this exposure. The Fund expects to deliver a negative return once in every 4-5 years.",
    "grade_explainer": "",
@@ -41996,6 +42356,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Australasian Property Fund invests mainly in New Zealand and Australian listed property assets. Investments may include companies, funds or trusts that invest in property and are listed or intend to list, and cash and cash equivalents. The Australasian Property Fund aims to achieve a return (after the fund charge and before tax) that over the long-term outperforms the relevant market index.",
    "grade_explainer": "",
@@ -42098,6 +42459,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Australasian Share Fund invests mainly in New Zealand and Australian equities. Investments may include equities in companies that are listed or intend to list on the New Zealand or Australian stock exchanges, and cash and cash equivalents. The Australasian Share Fund aims to achieve a return (after the fund charge and before tax) that over the long-term outperforms the relevant market index.",
    "grade_explainer": "",
@@ -42200,6 +42562,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The International Property Fund invests mainly in international listed property assets. Investments may include companies, funds or trusts that invest in property and are listed or are soon to be listed, and cash and cash equivalents. The International Property Fund aims to achieve a return (after the fund charge and before tax) that over the long-term outperforms the relevant market index.",
    "grade_explainer": "",
@@ -42302,6 +42665,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The International Share Fund invests mainly in international equities. Investments may include equities in companies that are listed or are soon to be listed on a stock exchange, and cash and cash equivalents. The International Share Fund aims to achieve a return (after the fund charge and before tax) that over the long-term outperforms the relevant market index.",
    "grade_explainer": "",
@@ -42404,6 +42768,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Select International Share Fund invests mainly in international equities with a focus on environmental, social and governance (ESG) considerations. Investments may include equities in companies that are listed on a recognised stock exchange, and cash and cash equivalents. The Select International Share Fund aims to achieve a return (after the fund charge and before tax) that over the long-term outperforms the relevant market index.",
    "grade_explainer": "",
@@ -42506,6 +42871,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Altum Fund invests in a concentrated portfolio of Australasian shares that can also include international shares, cash, fixed interest investments and derivatives. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "",
@@ -42608,6 +42974,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet Australian Equity Fund invests predominantly in companies that are in the S&P/ASX 200 Total Return Index. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "",
@@ -42710,6 +43077,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet International Equity Fund invests in a portfolio of shares from the international market, diversifying investors away from the New Zealand dollar. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "",
@@ -42812,6 +43180,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet International Equity (NZD Hedged) Fund invests in a portfolio of shares from the international market where currency exposure is fully hedged to the New Zealand dollar. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "",
@@ -42914,6 +43283,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The QuayStreet New Zealand Equity Fund invests predominantly in companies that are in the S&P/NZX 50 Gross Index. The investment objective is to provide a level of return above the fund\u2019s benchmark over the long term.",
    "grade_explainer": "",
@@ -43016,6 +43386,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": true,
   "detail": {
    "blurb": "The fund aims to provide investors with a higher risk investment option that achieves capital growth over the long term. The Fund invests in a concentrated selection of international equities, with a small amount in cash.",
    "grade_explainer": "",
@@ -43120,6 +43491,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The fund invests wholly in the Pie Global Growth 2 Fund, whose objective is to generate capital growth which outperforms the market index by investing predominantly in listed international large companies.",
    "grade_explainer": "",
@@ -43186,6 +43558,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests wholly in a US exchange traded fund (ETF) that seeks to provide exposure to global companies in well-established and emerging markets. Aims to achieve returns similar to its benchmark, the Morningstar Global All Cap Target Exposure Index (NZD) Index.",
    "grade_explainer": "",
@@ -43254,6 +43627,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests wholly in a US exchange traded fund (ETF) that provides exposure to large US companies. Aims to achieve returns similar to its benchmark, the Morningstar US Target Exposure TR NZD Index.",
    "grade_explainer": "",
@@ -43322,6 +43696,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Australian Equities fund invests mostly in Australian shares, and can invest in New Zealand listed shares where the company has meaningful operations in Australia. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than the S&P/ASX 200 Accumulation Index, 50% hedged to the New Zealand dollar.",
    "grade_explainer": "",
@@ -43432,6 +43807,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Global Equities fund invests in international shares. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than the MSCI ACWI Net Total Return Index, 50% hedged to the New Zealand dollar.",
    "grade_explainer": "",
@@ -43538,6 +43914,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer Listed Property fund invests in listed financial products issued by entities whose principal business involves the owning or managing of property, property-like assets or real assets. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than the S&P/NZX All Real Estate Gross with Imputation Index.",
    "grade_explainer": "",
@@ -43648,6 +44025,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Summer New Zealand Equities fund invests mostly in New Zealand shares, and can invest in Australian listed shares where the company has meaningful operations in New Zealand. We aim to achieve long-term returns (before fees, taxes and other expenses) greater than the S&P/NZX50 Gross with Imputation Index.",
    "grade_explainer": "",
@@ -43758,6 +44136,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international shares and is designed to track the return (before tax, fees and other expenses) of the FTSE Developed Asia Pacific All Cap Index.",
    "grade_explainer": "",
@@ -43832,6 +44211,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian shares and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX Dividend Opportunities Index.",
    "grade_explainer": "",
@@ -43934,6 +44314,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian shares and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX 200 Financials Ex-A-REIT Index.",
    "grade_explainer": "",
@@ -44036,6 +44417,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian shares and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX Mid Cap 50 Index.",
    "grade_explainer": "",
@@ -44138,6 +44520,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian property and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX 200 A-REIT Equal Weight Index.",
    "grade_explainer": "",
@@ -44240,6 +44623,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian shares and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX 200 Resources Index.",
    "grade_explainer": "",
@@ -44342,6 +44726,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian shares and is designed to reflect the return (before tax, fees and other expenses) of the Australian share market.",
    "grade_explainer": "",
@@ -44444,6 +44829,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in Australian shares and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX 20 Index.",
    "grade_explainer": "",
@@ -44546,6 +44932,7 @@
   "risk": 3,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Castle Point 5 Oceans Fund invests in the Castle Point 5 Oceans Fund managed by Castle Point Funds Management Limited with the objective of outperforming (after fees and other expenses, but before tax) the Reserve Bank of New Zealand Official Cash Rate by 3% per annum over the medium to long-term.",
    "grade_explainer": "",
@@ -44620,6 +45007,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international shares and is designed to track the return (before tax, fees and other expenses) of the FTSE Emerging Markets All Cap China A Inclusion Index.",
    "grade_explainer": "",
@@ -44694,6 +45082,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international shares and is designed to track the return (before tax, fees and other expenses) of the FTSE Developed Europe All Cap Index.",
    "grade_explainer": "",
@@ -44768,6 +45157,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international property and is designed to track the return (before tax, fees and other expenses) of the FTSE EPRA Nareit Developed ex-Australia Rental Net Tax Index (100% NZD Hedged)",
    "grade_explainer": "",
@@ -44842,6 +45232,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand shares and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX 50 High Dividend Index.",
    "grade_explainer": "",
@@ -44944,6 +45335,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand shares and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX Mid Cap Index.",
    "grade_explainer": "",
@@ -45046,6 +45438,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand property and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX Real Estate Select Index.",
    "grade_explainer": "",
@@ -45148,6 +45541,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand shares and is designed to reflect the return (before tax, fees and other expenses) of the New Zealand share market.",
    "grade_explainer": "",
@@ -45250,6 +45644,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand shares and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX 10 Index.",
    "grade_explainer": "",
@@ -45352,6 +45747,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in New Zealand shares and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX 50 Portfolio Index.",
    "grade_explainer": "",
@@ -45454,6 +45850,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international shares and is designed to track the return (before tax, fees and other expenses) of the MSCI World ex Australia Screened Index.",
    "grade_explainer": "",
@@ -45556,6 +45953,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international shares and is designed to track the return (before tax, fees and other expenses) of the MSCI World ex Australia Screened Index (100% NZD Hedged).",
    "grade_explainer": "",
@@ -45658,6 +46056,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The S&P/ASX 200 Fund invests in Australian shares and is designed to track the return (before tax, fees and other expenses) of the S&P/ASX 200 Total Return Index.",
    "grade_explainer": "",
@@ -45760,6 +46159,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The S&P/NZX 50 Fund invests in New Zealand shares and is designed to track the return (before tax, fees and other expenses) of the S&P/NZX 50 Gross with Imputation Index.",
    "grade_explainer": "",
@@ -45862,6 +46262,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Total World (NZD Hedged) Fund invests in international shares and is designed to track the return (before tax, fees and other expenses) of the FTSE Global All Cap Index (100% NZD Hedged).",
    "grade_explainer": "",
@@ -45936,6 +46337,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in international shares and is designed to track the return (before tax, fees and other expenses) of the FTSE Global All Cap Index.",
    "grade_explainer": "",
@@ -46006,6 +46408,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in US shares and is designed to track the return (before tax, fees and other expenses) of the S&P 500 Index.",
    "grade_explainer": "",
@@ -46076,6 +46479,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in US shares and is designed to track the return (before tax, fees and other expenses) of the CRSP US Large Cap Growth Index.",
    "grade_explainer": "",
@@ -46150,6 +46554,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in US shares and is designed to track the return (before tax, fees and other expenses) of the CRSP US Large Cap Value Index.",
    "grade_explainer": "",
@@ -46228,6 +46633,7 @@
   "risk": 5,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in US shares and is designed to track the return (before tax, fees and other expenses) of the CRSP US Mid Cap Index.",
    "grade_explainer": "",
@@ -46306,6 +46712,7 @@
   "risk": 6,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "Invests in US shares and is designed to track the return (before tax, fees and other expenses) of the CRSP US Small Cap Index.",
    "grade_explainer": "",
@@ -46376,6 +46783,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund is designed to provide investors with exposure to a wide range of domestic and global assets. The Fund invests approximately two thirds in growth assets such as shares, property and infrastructure and approximately a third into more defensive assets which will predominantly be made of investment grade bonds. The Manager will use active management to enhance returns and manage downside risks.",
    "grade_explainer": "",
@@ -46440,6 +46848,7 @@
   "risk": 4,
   "restricted": false,
   "status": "open",
+  "pays_fee": false,
   "detail": {
    "blurb": "The Fund aims to provide investors with exposure to a diversified range of global and domestic investments which make a positive environmental or social impact while aiming to exceed the return benchmark. All investments are assessed against the United Nations Sustainable Development Goals (SDGs).",
    "grade_explainer": "",
