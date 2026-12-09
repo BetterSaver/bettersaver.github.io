@@ -106,7 +106,7 @@
 <div class="ret-grid fee-grid">
 {{ $hasAvgFee := and (not $isOther) (ne $cat.group_avg_fee nil) }}
 <div class="fact"><span class="fact-label">Annual fee</span><span class="ret-big{{ if $hasAvgFee }} {{ if lt $f.fee_pct $cat.group_avg_fee }}val-good{{ else }}val-warn{{ end }}{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span>{{ if $hasAvgFee }}<span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_fee }}</span>{{ end }}</div>
-<div class="fact"><span class="fact-label">Fees on $10,000</span><span class="ret-big{{ if $hasAvgFee }} {{ if lt $f.fee_pct $cat.group_avg_fee }}val-good{{ else }}val-warn{{ end }}{{ end }}">${{ lang.FormatNumberCustom 0 (mul $f.fee_pct 100) }}</span><span class="vs-avg">a year{{ if $hasAvgFee }}, avg ${{ lang.FormatNumberCustom 0 (mul $cat.group_avg_fee 100) }}{{ end }}</span></div>
+<div class="fact"><span class="fact-label">Fees on $40,000</span><span class="ret-big{{ if $hasAvgFee }} {{ if lt $f.fee_pct $cat.group_avg_fee }}val-good{{ else }}val-warn{{ end }}{{ end }}">${{ lang.FormatNumberCustom 0 (mul $f.fee_pct 400) }}</span><span class="vs-avg">a year{{ if $hasAvgFee }}, avg ${{ lang.FormatNumberCustom 0 (mul $cat.group_avg_fee 400) }}{{ end }}</span></div>
 </div>
 {{- /* Worst calendar year comes from the page data (lowest full Jan to Dec year).
      The site file's worst_year_pct is the worst ROLLING 12 months, so it is only
