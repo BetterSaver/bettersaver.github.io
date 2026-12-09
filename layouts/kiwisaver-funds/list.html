@@ -15,7 +15,7 @@
      until params.finder.fund_links_live = true. */ -}}
 {{ $fundsOn := partial "finder/fund-links-on.html" . }}
 {{ $schemes := slice }}
-{{ range hugo.Data.finder.schemes }}{{ if eq .status "open" }}{{ $schemes = $schemes | append . }}{{ end }}{{ end }}
+{{ range site.Data.finder.schemes }}{{ if eq .status "open" }}{{ $schemes = $schemes | append . }}{{ end }}{{ end }}
 <div class="finder-scope">
 
 <section class="fx-hero">
@@ -77,7 +77,7 @@
 {{ range sort $schemes "scheme_name" "asc" }}
 {{ $s := . }}
 {{ $n := 0 }}
-{{ range hugo.Data.finder.funds }}{{ if and (eq .scheme_slug $s.scheme_slug) (eq .status "open") }}
+{{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $s.scheme_slug) (eq .status "open") }}
 {{ $n = add $n 1 }}
 {{ end }}{{ end }}
 {{- /* data-nz / data-default kept on rows in case the filters return (30 Nov). */ -}}
@@ -108,10 +108,10 @@
 {{ $fdata := dict }}
 {{ range $c := slice "Defensive" "Conservative" "Balanced" "Growth" "Aggressive" }}
   {{ $rows := slice }}
-  {{ range hugo.Data.finder.funds }}
+  {{ range site.Data.finder.funds }}
     {{ if and (eq .status "open") (eq .risk_type (lower $c)) }}
       {{ $f := . }}
-      {{ $prov := "" }}{{ range hugo.Data.finder.schemes }}{{ if eq .scheme_slug $f.scheme_slug }}{{ $prov = .provider_name }}{{ end }}{{ end }}
+      {{ $prov := "" }}{{ range site.Data.finder.schemes }}{{ if eq .scheme_slug $f.scheme_slug }}{{ $prov = .provider_name }}{{ end }}{{ end }}
       {{ $r := dict }}
       {{ with $f.ret3_pct }}{{ $r = merge $r (dict "3" .) }}{{ end }}
       {{ with $f.ret5_pct }}{{ $r = merge $r (dict "5" .) }}{{ end }}
@@ -131,7 +131,7 @@
 <div class="fx-typepills" id="cc-cats" role="group" aria-label="Risk level"></div>
 <div class="fx-typepills" id="cc-periods" role="group" aria-label="Return period"></div>
 </div>
-<p class="fx-count cc-fine">Returns are annualised, after fees and before tax. Past performance isn&rsquo;t a reliable indicator of future returns. Data: BetterSaver dataset {{ hugo.Data.finder.review.dataset_version | default "" }}, as at {{ dateFormat "2 January 2006" hugo.Data.finder.review.data_as_at }}.</p>
+<p class="fx-count cc-fine">Returns are annualised, after fees and before tax. Past performance isn&rsquo;t a reliable indicator of future returns. Data: BetterSaver dataset {{ site.Data.finder.review.dataset_version | default "" }}, as at {{ dateFormat "2 January 2006" site.Data.finder.review.data_as_at }}.</p>
 </div>
 </section>
 <section class="fx-wrap fx-list">
@@ -255,10 +255,10 @@
 <section class="fx-wrap">
 {{ partial "finder/faq-block.html" . }}
 <section class="accuracy">
-  <div><span class="acc-label">Data as at</span><span class="acc-value">{{ dateFormat "2 January 2006" hugo.Data.finder.review.data_as_at }}</span></div>
-  <div><span class="acc-label">Last reviewed</span><span class="acc-value">{{ dateFormat "2 January 2006" hugo.Data.finder.review.last_reviewed }}</span></div>
-  <div><span class="acc-label">Source</span><span class="acc-value">{{ hugo.Data.finder.review.source_label }}</span></div>
-  <div><span class="acc-label">Next review</span><span class="acc-value">{{ dateFormat "2 January 2006" hugo.Data.finder.review.next_review }}</span></div>
+  <div><span class="acc-label">Data as at</span><span class="acc-value">{{ dateFormat "2 January 2006" site.Data.finder.review.data_as_at }}</span></div>
+  <div><span class="acc-label">Last reviewed</span><span class="acc-value">{{ dateFormat "2 January 2006" site.Data.finder.review.last_reviewed }}</span></div>
+  <div><span class="acc-label">Source</span><span class="acc-value">{{ site.Data.finder.review.source_label }}</span></div>
+  <div><span class="acc-label">Next review</span><span class="acc-value">{{ dateFormat "2 January 2006" site.Data.finder.review.next_review }}</span></div>
 </section>
 <div class="page-footer">
   <p class="fsp">{{ $g.fsp_line }}</p>

@@ -1,18 +1,18 @@
 {{- /* Scheme (provider) page, stage 1, per the v2 design. Fund names are plain text; per-fund
-     pages arrive with stage 2. Data: hugo.Data.finder (schemes, funds, categories, market,
+     pages arrive with stage 2. Data: site.Data.finder (schemes, funds, categories, market,
      review). Everything on this page is generated from the dataset: the Started / NZ-owned /
      Default provider facts render only once those columns exist in the site-load CSV. */ -}}
 {{ $s := .Params.scheme }}
 {{ $g := .Site.Params.finder }}
-{{ $r := hugo.Data.finder.review }}
+{{ $r := site.Data.finder.review }}
 {{ $fundLinks := partial "finder/fund-links-on.html" . }}
-{{ $mkt := hugo.Data.finder.market }}
+{{ $mkt := site.Data.finder.market }}
 {{ $slug := $s.scheme_slug }}
 {{ $prov := $s.provider_name }}
 {{ $funds := slice }}
-{{ range hugo.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}{{ $funds = $funds | append . }}{{ end }}{{ end }}
+{{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}{{ $funds = $funds | append . }}{{ end }}{{ end }}
 {{ $rec := where $funds "public_rating" "recommended" }}
-{{ $cats := hugo.Data.finder.categories }}
+{{ $cats := site.Data.finder.categories }}
 
 {{- /* Performance stats: funds with a 5-yr return and a comparable group average */ -}}
 {{ $rated := slice }}{{ $above := slice }}
@@ -277,7 +277,7 @@
 <h2 class="rule-head">Providers people compare with <strong>{{ $prov }}</strong></h2>
 <div class="prov-grid">
 {{ range $s.consider }}
-{{ $c := index (where hugo.Data.finder.schemes "scheme_slug" .) 0 }}
+{{ $c := index (where site.Data.finder.schemes "scheme_slug" .) 0 }}
 {{ with $c }}
 <a class="side-card" href="/kiwisaver-funds/{{ .scheme_slug }}/">
 <span class="side-copy">

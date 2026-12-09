@@ -8,12 +8,12 @@
 {{ $s := .Params.scheme }}
 {{ $d := $f.detail }}
 {{ $g := .Site.Params.finder }}
-{{ $r := hugo.Data.finder.review }}
-{{ $mkt := hugo.Data.finder.market }}
+{{ $r := site.Data.finder.review }}
+{{ $mkt := site.Data.finder.market }}
 {{ $prov := $s.provider_name }}
 {{ $label := $f.fund_label }}
 {{ $full := printf "%s %s" $prov $label }}
-{{ $cat := dict }}{{ range hugo.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+{{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
 {{ $isOther := eq $f.risk_type "other" }}
 {{ $catWord := lower $cat.label }}
 {{ $schemeURL := printf "/kiwisaver-funds/%s/" $s.scheme_slug }}
@@ -154,7 +154,7 @@
 </div>
 {{- /* Per-category copy, written once and signed off (data/finder/mix_means.json).
      Only approved entries render. */ -}}
-{{ with index hugo.Data.finder.mix_means $cat.label }}{{ if .approved }}
+{{ with index site.Data.finder.mix_means $cat.label }}{{ if .approved }}
 <p class="mix-means"><strong>What that means:</strong> {{ .text }}</p>
 {{ end }}{{ end }}
 </div>
