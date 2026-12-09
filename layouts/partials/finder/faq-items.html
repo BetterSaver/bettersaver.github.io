@@ -10,7 +10,7 @@
   {{ $prov := $s.provider_name }}
   {{ $label := $f.fund_label }}
   {{ $full := printf "%s %s" $prov $label }}
-  {{ $cat := dict }}{{ range hugo.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+  {{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
   {{ $isOther := eq $f.risk_type "other" }}
   {{ $catWord := lower $cat.label }}
   {{ $v := partial "finder/verdict-meta.html" (dict "fund" $f "cat" $cat) }}
@@ -72,7 +72,7 @@
   {{ $slug := $s.scheme_slug }}
   {{ $prov := $s.provider_name }}
   {{ $total := 0 }}{{ $rec := 0 }}{{ $minFee := 99.0 }}{{ $maxFee := 0.0 }}{{ $recNames := slice }}
-  {{ range hugo.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}
+  {{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}
     {{ $total = add $total 1 }}
     {{ if eq .public_rating "recommended" }}{{ $rec = add $rec 1 }}{{ $recNames = $recNames | append (.fund_label | default .fund_name) }}{{ end }}
     {{ if lt .fee_pct $minFee }}{{ $minFee = .fee_pct }}{{ end }}
@@ -91,7 +91,7 @@
   {{ else }}
   {{ $faqs = $faqs | append (dict "q" (printf "Is %s a good KiwiSaver provider?" $prov) "a" (printf "None of %s's %d KiwiSaver funds currently meet our criteria. Funds can move on or off our list at each review." $prov $total)) }}
   {{ end }}
-  {{ $mktFee := printf "%.2f%%" hugo.Data.finder.market.avg_fee_pct }}
+  {{ $mktFee := printf "%.2f%%" site.Data.finder.market.avg_fee_pct }}
   {{ if eq $minFee $maxFee }}
   {{ $faqs = $faqs | append (dict "q" (printf "What are %s's KiwiSaver fees?" $prov) "a" (printf "Every %s KiwiSaver fund charges an annual fee of %.2f%% of your balance. The average across all KiwiSaver funds is around %s." $prov $minFee $mktFee)) }}
   {{ else }}

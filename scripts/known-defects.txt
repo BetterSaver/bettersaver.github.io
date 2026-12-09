@@ -36,3 +36,9 @@ links: /financial-tips/kiwisaver-contribution-rates-april-2026/
 # back to /admin/. The production build has no Tina admin, so on the live
 # site that link is a 404. On staging, where the screen is used, it works.
 links: /deploy/: a href='/admin/'
+
+# site.Data, not hugo.Data: Cloudflare builds staging with an older Hugo that
+# has no hugo.Data (switching broke every staging build on 9 Dec 2026), while
+# the pinned 0.161 warns that site.Data is deprecated. Move to hugo.Data only
+# once Cloudflare's HUGO_VERSION is pinned to 0.156 or later.
+build: .Site.Data was deprecated

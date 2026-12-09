@@ -2,7 +2,7 @@
      and a page per fund (stage 2) at [scheme]/[fund]/. Fund pages are built now
      but launch in January: noindexed, out of the sitemap, and nothing links to
      them until the one-release flip (links + index chart + sitemap). */}}
-{{ range hugo.Data.finder.schemes }}
+{{ range site.Data.finder.schemes }}
   {{ if eq .status "open" }}
   {{ $scheme := . }}
   {{/* SEO: title per the dev notes; "| BetterSaver" only while the total stays under 60 chars.
@@ -31,10 +31,10 @@
   {{ $.AddPage $page }}
 
   {{/* --- fund pages (stage 2; launch January) --- */}}
-  {{ range hugo.Data.finder.funds }}
+  {{ range site.Data.finder.funds }}
     {{ if and (eq .scheme_slug $scheme.scheme_slug) (eq .status "open") }}
     {{ $f := . }}
-    {{ $cat := dict }}{{ range hugo.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+    {{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
     {{ $prov := $scheme.provider_name }}
     {{ $full := printf "%s %s" $prov $f.fund_label }}
     {{/* Title: "[Provider] KiwiSaver [Fund]: Fees, Returns & Review"; don't double up
