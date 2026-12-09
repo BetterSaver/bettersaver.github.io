@@ -1,7 +1,7 @@
 {{/* Per-category leaderboard pages (SEO rule 2: per-category URLs capture
      "best performing [category] KiwiSaver fund" query shapes). Growth lives
      at the section index itself, so only the other four get subpages. */}}
-{{ range hugo.Data.leaderboard.leaderboard.categories }}
+{{ range site.Data.leaderboard.leaderboard.categories }}
 {{ if ne .id "gro" }}
 {{ $page := dict
   "path" .slug
