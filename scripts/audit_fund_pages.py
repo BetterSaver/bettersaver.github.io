@@ -168,30 +168,27 @@ for r in rows:
     elif 'per $40,000' in text:
         err(rel, 'dollar line shown without both figures')
 
-    # performance tiles
-    for ylab, col, ak in (('3 years','return_3yr_pct','r3'), ('5 years','return_5yr_pct','r5'),
-                          ('7 years','return_7yr_pct','r7'), ('10 years','return_10yr_pct','r10')):
+    # returns table (v8 layout, 10 Dec): "N-year return | this fund | category avg"
+    for ylab, col, ak in (('3-year return','return_3yr_pct','r3'), ('5-year return','return_5yr_pct','r5'),
+                          ('7-year return','return_7yr_pct','r7'), ('10-year return','return_10yr_pct','r10')):
         rv = num(r[col])
-        seg = re.search(ylab + r'\s+([\-0-9.]+%)(?:\s+avg ([\-0-9.]+%))?', text)
+        seg = re.search(re.escape(ylab) + r'\s+([\-0-9.]+%)(?:\s+([\-0-9.]+%|\u2013))?', text)
         if rv is None:
-            if seg and seg.group(1):
-                # tile must not exist: check the label isn't followed by a figure from this grid
-                pass
+            if seg: err(rel, f'{ylab} row shown without data')
             continue
-        if not seg: err(rel, f'{ylab} tile missing'); continue
+        if not seg: err(rel, f'{ylab} row missing'); continue
         if seg.group(1) != f"{rv:.2f}%": err(rel, f'{ylab} value {seg.group(1)} != {rv:.2f}%')
         if other:
             if seg.group(2): err(rel, f'{ylab} shows avg on Other fund')
         else:
             a = cat[ak]
-            if a is None and seg.group(2): err(rel, f'{ylab} unexpected avg')
-            if a is not None and seg.group(2) != f"{a:.2f}%": err(rel, f'{ylab} avg {seg.group(2)} != {a:.2f}%')
-            # colour
+            want_a = f"{a:.2f}%" if a is not None else "\u2013"
+            if seg.group(2) != want_a: err(rel, f'{ylab} avg {seg.group(2)} != {want_a}')
             if a is not None:
-                m2 = re.search(r'<span class="ret-big (val-good|val-warn)">' + re.escape(f"{rv:.2f}%"), page)
-                if m2:
-                    wantc = 'val-good' if rv > a else 'val-warn'
-                    if m2.group(1) != wantc: err(rel, f'{ylab} colour {m2.group(1)} != {wantc}')
+                m2 = re.search(re.escape(ylab) + r'</div>\s*<div class="vt-c vt-val (t-good|t-warn)">' + re.escape(f"{rv:.2f}%"), page)
+                wantc = 't-good' if rv > a else 't-warn'
+                if not m2: err(rel, f'{ylab} colour missing')
+                elif m2.group(1) != wantc: err(rel, f'{ylab} colour {m2.group(1)} != {wantc}')
 
     # worst year / vol
     pr = pd.get(r['fund_id'].strip(), {})
@@ -223,7 +220,8 @@ for r in rows:
             holds.append(((nm.title() if nm.isupper() else nm), pc))
     holds = holds[:5]
     if holds:
-        if f"Top {len(holds)} holdings" not in text: err(rel, 'holdings head missing')
+        hw = {5: 'five'}.get(len(holds), str(len(holds)))
+        if f"Its {hw} biggest investments" not in text: err(rel, 'holdings head missing')
         for nm, pc in holds:
             if nm not in text: err(rel, f'holding missing: {nm}')
             if f"{pc:.1f}%" not in text: err(rel, f'holding pct missing: {nm} {pc:.1f}%')
