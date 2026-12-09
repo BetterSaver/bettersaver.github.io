@@ -1117,3 +1117,26 @@ a.side-card{min-height:72px}
 }
 @media(min-width:561px){#fxs-rows .fx-thead{display:flex}}
 @media(min-width:721px){#fxs-rows .fx-thead{display:grid}}
+
+/* ===== 9 Dec: Funds view controls on phones ===== */
+/* a short label over each control replaces the instruction line */
+.chart-sec .chart-sub{display:none}
+#cc-cats,#cc-periods{display:grid;gap:6px;flex:1 1 100%;min-width:0;font-size:14px}
+#cc-cats::before,#cc-periods::before{grid-column:1/-1;margin:0 0 2px;font:600 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+#cc-cats::before{content:"Risk level"}
+#cc-periods::before{content:"Return period"}
+/* risk levels: equal-width buttons, three across (fewer with large phone text: widths are in text units) */
+#cc-cats{grid-template-columns:repeat(auto-fit,minmax(7em,1fr))}
+/* periods: one row, equal widths */
+/* four across when they fit, otherwise two by two (never three and one) */
+#cc-periods{grid-template-columns:repeat(auto-fit,minmax(clamp(22%,(4*4.9em + 18px - 100%)*999,45%),1fr))}
+#cc-cats .fx-type,#cc-periods .fx-type{padding:0 6px;white-space:nowrap;text-align:center}
+.chart-sec .chart-controls{gap:14px}
+@media(min-width:561px){
+.chart-sec .chart-sub{display:block}
+#cc-cats,#cc-periods{display:flex;gap:8px;flex:0 1 auto;font-size:16px}
+#cc-cats::before,#cc-periods::before{content:none}
+#cc-cats .fx-type,#cc-periods .fx-type{padding:0 16px}
+.chart-sec .chart-controls{gap:10px 18px}
+}
+@media(min-width:721px){#cc-cats .fx-type,#cc-periods .fx-type{padding:0 14px}}
