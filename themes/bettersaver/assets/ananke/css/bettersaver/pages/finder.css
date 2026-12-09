@@ -1340,3 +1340,5 @@ details.sec-card[open] .sec-chev{transform:rotate(180deg)}
 @media(min-width:1024px){.finder-scope #fxs-rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:721px){.finder-scope #fxs-rows>.fx-thead.fxs-grid>span.fx-th{display:none}}
 .finder-scope #fxs-rows>a.fx-row[hidden],.finder-scope #cc-list>a.fx-row[hidden]{display:none!important}
+/* fund without history for the chosen period (10 Dec) */
+.finder-scope .fx-cell-num.fx-noret{font:500 13px/1.3 var(--font-sans);color:var(--text-muted);font-style:normal;white-space:normal}
