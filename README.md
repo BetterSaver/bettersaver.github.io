@@ -60,6 +60,8 @@ Hosted: Cloudflare pages
 
 Deploy is done through a Cloudflare worker + wrangler. You can find the config file in /wrangler.jsonc & cfbuild.sh.
 
+The site is behind an HTTP password (staging-worker.js). The username is `staging`; the password is the `STAGING_PASSWORD` secret on the `bettersaver-staging` Worker in the Cloudflare dashboard. Never commit it: this repository is public.
+
 ## Release
 
 1. Branch off main
