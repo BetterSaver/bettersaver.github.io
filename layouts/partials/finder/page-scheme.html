@@ -1,0 +1,303 @@
+{{- /* Scheme (provider) page, stage 1, per the v2 design. Fund names are plain text; per-fund
+     pages arrive with stage 2. Data: site.Data.finder (schemes, funds, categories, market,
+     review). Information only (9 Dec): no verdict, list, rating or review wording. Everything on this page is generated from the dataset: the Started / NZ-owned /
+     Default provider facts render only once those columns exist in the site-load CSV. */ -}}
+{{ $s := .Params.scheme }}
+{{ $g := .Site.Params.finder }}
+{{ $r := site.Data.finder.review }}
+{{ $fundLinks := partial "finder/fund-links-on.html" . }}
+{{ $mkt := site.Data.finder.market }}
+{{ $slug := $s.scheme_slug }}
+{{ $prov := $s.provider_name }}
+{{ $funds := slice }}
+{{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}{{ $funds = $funds | append . }}{{ end }}{{ end }}
+{{ $cats := site.Data.finder.categories }}
+
+{{- /* Performance stats: funds with a 5-yr return and a comparable group average */ -}}
+{{ $comparable := slice }}{{ $above := slice }}
+{{ range $funds }}
+  {{ $f := . }}
+  {{ $cat := dict }}{{ range $cats }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+  {{ if and $f.ret5_pct $cat.group_avg_ret5 }}
+    {{ $comparable = $comparable | append $f }}
+    {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}{{ $above = $above | append $f }}{{ end }}
+  {{ end }}
+{{ end }}
+
+<section class="scheme-hero">
+<div class="scheme-hero-in">
+<nav class="crumbs" aria-label="Breadcrumb">
+<a href="/kiwisaver-funds/">KiwiSaver funds</a>
+<span class="chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 14) }}</span><span class="here">{{ $s.scheme_name }}</span>
+</nav>
+<p class="eyebrow">KiwiSaver scheme</p>
+<h1>{{ $prov }} <strong>{{ strings.TrimPrefix (printf "%s " $prov) $s.scheme_name }}</strong></h1>
+<div class="hero-row">
+<a class="hero-funds-btn" href="#funds">{{ if eq (len $funds) 1 }}Its only fund{{ else }}All {{ len $funds }} funds{{ end }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</div>
+</section>
+
+<article class="wrap-880 page-body scheme-page">
+
+<div class="facts-strip" aria-label="Quick facts">
+{{ with $s.provider_started }}
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fact-label">Started</span><span class="fact-value">{{ . }}</span></div>
+{{ end }}
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 2.9 6 1.5 6 4.3 0 1.3-1.2 2.2-3 2.2-1.3 0-2.4-.5-3-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="fact-label">KiwiSaver money managed</span><span class="fact-value">{{ $s.total_value }}</span></div>
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fact-label">KiwiSaver funds</span><span class="fact-value">{{ len $funds }}</span></div>
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.3l7-2.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="fact-label">Default provider</span><span class="fact-value">{{ if $s.default_provider }}<span class="yes-tick">{{ partial "finder/icon.html" (dict "name" "check-circle-filled" "size" 18) }}Yes</span>{{ else }}No{{ end }}</span></div>
+{{ with $s.nz_owned }}
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10.8" r="2.4" stroke="currentColor" stroke-width="2"/></svg></span><span class="fact-label">NZ-owned</span><span class="fact-value">{{ if eq (. | lower) "yes" }}<span class="yes-tick">{{ partial "finder/icon.html" (dict "name" "check-circle-filled" "size" 18) }}Yes</span>{{ else }}{{ . | title }}{{ end }}</span></div>
+{{ end }}
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></span><span class="fact-label">BetterSaver partner</span><span class="fact-value">{{ if $s.partnered }}<span class="yes-tick">{{ partial "finder/icon.html" (dict "name" "check-circle-filled" "size" 18) }}Yes</span>{{ else }}No{{ end }}</span></div>
+{{ if $s.restricted }}
+<div class="fact"><span class="fact-ico" aria-hidden="true">{{ partial "finder/icon.html" (dict "name" "alert" "size" 20) }}</span><span class="fact-label">Restricted scheme</span><span class="fact-value">Yes</span></div>
+{{ end }}
+</div>
+
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "building" "eyebrow" "The provider" "title" (printf "About <strong>%s</strong>" (htmlEscape $prov))) }}
+<div class="sec-body-wrap">
+<p class="sec-body">{{ $s.about }} Facts on this page are sourced from the Disclose Register and {{ $prov }}’s own disclosures.</p>
+</div>
+</details>
+
+{{ if or $s.sw_good $s.sw_warn }}
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "thumb" "eyebrow" "Strengths and watch-outs" "title" (cond (and $s.sw_good $s.sw_warn) (printf "Where <strong>%s</strong> stands out, and where it doesn&rsquo;t" (htmlEscape $prov)) (cond (gt (len $s.sw_good) 0) (printf "Where <strong>%s</strong> stands out" (htmlEscape $prov)) (printf "Worth weighing with <strong>%s</strong>" (htmlEscape $prov))))) }}
+<div class="sec-body-wrap">
+<div class="sw-grid">
+{{ if $s.sw_good }}
+<div class="sw-card">
+<span class="sw-eyebrow sw-good">Strengths</span>
+{{ range $s.sw_good }}
+<div class="sw-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#00D671"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ . }}.</span></div>
+{{ end }}
+</div>
+{{ end }}
+{{ if $s.sw_warn }}
+<div class="sw-card">
+<span class="sw-eyebrow sw-warn">Watch-outs</span>
+{{ range $s.sw_warn }}
+<div class="sw-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F6862A"/><path d="M8 12h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>{{ . }}.</span></div>
+{{ end }}
+</div>
+{{ end }}
+</div>
+<p class="fine-line">Every point above comes from the data on this page.</p>
+</div>
+</details>
+{{ end }}
+
+<section class="scheme-funds" id="funds">
+<h2 class="rule-head">Every <strong>{{ $prov }}</strong> KiwiSaver fund</h2>
+{{ if gt (len $comparable) 0 }}
+<p class="sec-body"><span id="rp-intro" data-prov="{{ $prov }}">{{ if eq (len $comparable) 1 }}{{ $prov }}’s only comparable fund {{ if eq (len $above) 1 }}has{{ else }}hasn’t{{ end }} beaten its category average after fees over five years.{{ else }}{{ len $above }} of the {{ len $comparable }} comparable {{ $prov }} funds have beaten their category averages after fees over five years.{{ end }}</span> Green means the fund beats the average; orange means it trails it.</p>
+{{ end }}
+{{ $has3 := false }}{{ $has7 := false }}{{ $has10 := false }}
+{{ range $funds }}{{ if .ret3_pct }}{{ $has3 = true }}{{ end }}{{ if .ret7_pct }}{{ $has7 = true }}{{ end }}{{ if .ret10_pct }}{{ $has10 = true }}{{ end }}{{ end }}
+{{ $periods := slice }}{{ if $has3 }}{{ $periods = $periods | append "3" }}{{ end }}{{ $periods = $periods | append "5" }}{{ if $has7 }}{{ $periods = $periods | append "7" }}{{ end }}{{ if $has10 }}{{ $periods = $periods | append "10" }}{{ end }}
+<div class="ftable-head">
+<span aria-hidden="true">Fund</span><span class="num" aria-hidden="true">Fee</span><span class="num ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn rp-btn" aria-haspopup="true"><span class="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ret-menu" id="rp-menu">{{ range $periods }}<button type="button" class="ret-opt{{ if eq . "5" }} ret-opt-on{{ end }}" data-period="{{ . }}">{{ . }}-yr return</button>{{ end }}</span>{{ else }}5-yr return{{ end }}</span><span aria-hidden="true"></span>
+</div>
+{{ range $cats }}
+{{ $cat := . }}
+{{ $catFunds := slice }}
+{{ range $funds }}{{ if eq .risk_type $cat.risk_type }}{{ $catFunds = $catFunds | append . }}{{ end }}{{ end }}
+{{ if gt (len $catFunds) 0 }}
+<details class="fgroup"{{ if ne $cat.label "Other" }} open{{ end }}>
+<summary class="fgroup-head fgroup-grid">
+<div class="fg-name">
+<h3>{{ $cat.label }}</h3>
+{{ if $cat.group_avg_ret5 }}<span class="fgroup-avg" data-ga3="{{ with $cat.group_avg_ret3 }}{{ printf "%.2f" . }}{{ end }}" data-ga5="{{ printf "%.2f" $cat.group_avg_ret5 }}" data-ga7="{{ with $cat.group_avg_ret7 }}{{ printf "%.2f" . }}{{ end }}" data-ga10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ $cat.label }} group average: <strong class="ga-val">{{ printf "%.2f%%" $cat.group_avg_ret5 }}</strong> a year over <span class="ga-yrs">5</span> years, after fees</span>{{ else }}<span class="fgroup-note">No group average: funds in the {{ $cat.label }} category aren't compared</span>{{ end }}
+</div>
+{{- /* Column headings sit in each category's grey header from 721px up (Joe, 9 Dec);
+     phones keep the Return period control above the list. */ -}}
+<span class="fg-col fg-col-fee" aria-hidden="true">Fee</span>
+<span class="fg-col fg-col-ret ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn rp-btn" aria-haspopup="true"><span class="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>{{ else }}5-yr return{{ end }}</span>
+</summary>
+{{ $sorted := sort $catFunds "ret5_pct" "desc" }}
+{{ range $sorted }}
+{{ $f := . }}
+<div class="frow" id="{{ $f.fund_slug }}">
+{{ if $fundLinks }}<a class="frow-name" href="/kiwisaver-funds/{{ $s.scheme_slug }}/{{ $f.fund_slug }}/">{{ else }}<span class="frow-name">{{ end }}{{ $prov }} {{ or $f.fund_name $f.fund_label }}{{ if $f.risk }}<span class="frow-sub">{{ if eq $cat.label "Other" }}Other{{ else if ne $f.growth_pct nil }}{{ $f.growth_pct }}% growth assets{{ else }}{{ $cat.label }}{{ end }} &middot; risk {{ $f.risk }} of 7</span>{{ end }}{{ if $fundLinks }}</a>{{ else }}</span>{{ end }}
+<span class="frow-fee num">{{ with $cat.group_avg_fee }}<span class="val-chip {{ if lt $f.fee_pct . }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" . }}</span>{{ else }}{{ printf "%.2f%%" $f.fee_pct }}{{ end }}</span>
+<span class="frow-ret num {{ if not $f.ret5_pct }}ret-na{{ end }}" data-rp
+ data-r3="{{ with $f.ret3_pct }}{{ printf "%.2f" . }}{{ end }}" data-a3="{{ with $cat.group_avg_ret3 }}{{ printf "%.2f" . }}{{ end }}"
+ data-r5="{{ with $f.ret5_pct }}{{ printf "%.2f" . }}{{ end }}" data-a5="{{ with $cat.group_avg_ret5 }}{{ printf "%.2f" . }}{{ end }}"
+ data-r7="{{ with $f.ret7_pct }}{{ printf "%.2f" . }}{{ end }}" data-a7="{{ with $cat.group_avg_ret7 }}{{ printf "%.2f" . }}{{ end }}"
+ data-r10="{{ with $f.ret10_pct }}{{ printf "%.2f" . }}{{ end }}" data-a10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
+{{- /* Switch pill on every fund row (no list status on public pages), never on
+     restricted schemes. Interim href is the quiz (the scheme page has no #switch
+     target); devs wire the real destination from data-switch-fund. */ -}}
+{{ if not $s.restricted }}<a class="btn-switch btn-switch-sm frow-sw" href="{{ $g.quiz_url }}" data-switch-fund="{{ $f.fund_slug }}" aria-label="Switch to the {{ $prov }} {{ or $f.fund_name $f.fund_label }}">Switch</a>{{ end }}
+</div>
+{{ end }}
+</details>
+{{ end }}
+{{ end }}
+<p class="table-fine">Fees are total annual fees. Returns are average yearly returns after fees over <span id="rp-fine">five years</span>, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Green means better than the category average for that period; orange means behind it. Past performance isn't a reliable indicator of future returns.</p>
+{{- /* Scheme-level commission disclosure under the fund list, because the Switch
+     buttons sit there. Partner-only (9 Dec): non-partners get no line at all. */ -}}
+{{ if and (not $s.restricted) $s.pays_fee }}
+<p class="fine-line sw-fine"><strong>{{ $prov }} pays us a fee if you switch{{ with $s.non_paying_funds }}, except to its {{ delimit . ", " " or " }}{{ end }}.</strong> Providers can't pay to change what's shown on this page, and your fees are the same whether you switch through BetterSaver or go direct.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
+{{ end }}
+
+<script>
+(function () {
+  var rows = document.querySelectorAll('[data-rp]');
+  if (!rows.length) return;
+  var btns = document.querySelectorAll('.rp-btn');
+  var words = { '3': 'three years', '5': 'five years', '7': 'seven years', '10': 'ten years' };
+  function apply(period) {
+    var beat = 0, comparable = 0;
+    rows.forEach(function (el) {
+      var v = el.getAttribute('data-r' + period);
+      var a = el.getAttribute('data-a' + period);
+      if (!v) { el.innerHTML = '<span class="na">&ndash;</span>'; return; }
+      if (!a) { el.textContent = parseFloat(v).toFixed(2) + '%'; return; }
+      var good = parseFloat(v) > parseFloat(a);
+      comparable++; if (good) beat++;
+      el.innerHTML = '<span class="val-chip ' + (good ? 'val-good' : 'val-warn') + '">' + parseFloat(v).toFixed(2) + '%</span><span class="vs-avg">avg ' + parseFloat(a).toFixed(2) + '%</span>';
+    });
+    document.querySelectorAll('.rp-head').forEach(function (h) { h.textContent = period + '-yr return'; });
+    // category average lines follow the period too
+    document.querySelectorAll('.fgroup-avg').forEach(function (g) {
+      var v = g.getAttribute('data-ga' + period);
+      g.querySelector('.ga-val').textContent = v ? v + '%' : '\u2013';
+      g.querySelector('.ga-yrs').textContent = period;
+    });
+    var fine = document.getElementById('rp-fine');
+    if (fine) fine.textContent = words[period];
+    var intro = document.getElementById('rp-intro');
+    if (intro) {
+      var prov = intro.getAttribute('data-prov');
+      if (comparable === 1) {
+        intro.textContent = prov + '\u2019s only comparable fund ' + (beat === 1 ? 'has' : 'hasn\u2019t') + ' beaten its category average after fees over ' + words[period] + '.';
+      } else {
+        intro.textContent = beat + ' of the ' + comparable + ' comparable ' + prov + ' funds have beaten their category averages after fees over ' + words[period] + '.';
+      }
+    }
+    document.querySelectorAll('.ret-opt, .ret-mob-pill').forEach(function (b) {
+      var on = b.getAttribute('data-period') === period;
+      b.classList.toggle('ret-opt-on', on && b.classList.contains('ret-opt'));
+      b.classList.toggle('ret-mob-on', on && b.classList.contains('ret-mob-pill'));
+    });
+  }
+  document.querySelectorAll('.ret-opt, .ret-mob-pill').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var menu = document.getElementById('rp-menu');
+      if (menu) menu.classList.remove('ret-menu-open');
+      apply(b.getAttribute('data-period'));
+    });
+  });
+  var menu = document.getElementById('rp-menu');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      // a heading inside a category header must not fold the category
+      e.preventDefault(); e.stopPropagation();
+      var cell = b.parentNode;
+      var open = menu.classList.contains('ret-menu-open') && menu.parentNode === cell;
+      cell.appendChild(menu);
+      menu.classList.toggle('ret-menu-open', !open);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (menu && !menu.contains(e.target)) menu.classList.remove('ret-menu-open');
+  });
+})();
+</script>
+</section>
+
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "heart" "eyebrow" "Ethics" "title" (printf "How ethical are <strong>%s</strong> funds?" (htmlEscape $prov))) }}
+<div class="sec-body-wrap">
+{{ $ethHasData := false }}{{ range $b := $s.ethics }}{{ if $b }}{{ $ethHasData = true }}{{ end }}{{ end }}
+{{ if not $ethHasData }}
+<p class="sec-body">{{ $prov }} doesn’t publish its holdings in enough detail for us to measure these exposures.</p>
+{{ else }}
+<p class="sec-body">How much of the scheme’s money sits in industries Kiwis most often ask to avoid, levelled against all KiwiSaver funds. Lower is better.</p>
+<div class="cmp-box">
+<div class="cmp-grid">
+<div class="cmp-pillrow"><span class="cmp-pill">Lower is better</span></div>
+<div class="cmp-head"></div>
+<div class="cmp-head">{{ $prov }} funds</div>
+<div class="cmp-head">All Kiwi&shy;Saver funds</div>
+{{ range slice "Adult entertainment" "Alcohol" "Animal testing" "Civilian weapons" "Gambling" "Nuclear power" "Tobacco" "Weapons of war" }}
+{{ $band := index $s.ethics (lower .) }}
+{{ $mb := index $mkt.ethics . }}
+<div class="cmp-cell cmp-label">{{ . }}</div>
+<div class="cmp-cell {{ if or (eq $band "None") (eq $band "Low") }}cell-good{{ else if eq $band "Medium" }}cell-warn{{ else if eq $band "High" }}cell-bad{{ else if $band }}cell-worst{{ end }}">{{ $band | default "No data" }}</div>
+<div class="cmp-cell {{ if or (eq $mb "None") (eq $mb "Low") }}cell-good{{ else if eq $mb "Medium" }}cell-warn{{ else if eq $mb "High" }}cell-bad{{ else if $mb }}cell-worst{{ end }}">{{ $mb | default "No data" }}</div>
+{{ end }}
+</div>
+</div>
+<div class="level-key" aria-label="Key">
+<span><i class="key-good"></i>None &middot; no direct exposure</span>
+<span><i class="key-good"></i>Low</span>
+<span><i class="key-warn"></i>Medium</span>
+<span><i class="key-bad"></i>High</span>
+<span><i class="key-worst"></i>Highest</span>
+</div>
+<p class="fine-line">A simple average across the scheme’s funds, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Funds in the Other category included.</p>
+{{ end }}
+</div>
+</details>
+
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "leaf" "eyebrow" "Sustainability" "title" (printf "How sustainable are <strong>%s</strong> funds?" (htmlEscape $prov))) }}
+<div class="sec-body-wrap">
+{{ if not $s.sus_band }}
+<p class="sec-body">{{ $prov }} doesn’t publish its holdings in enough detail for us to measure this.</p>
+{{ else }}
+<p class="sec-body">How well each fund’s holdings manage environmental, social and governance risk, measured against similar funds worldwide. Higher is better.</p>
+<div class="cmp-box">
+<div class="cmp-grid">
+<div class="cmp-pillrow"><span class="cmp-pill">Higher is better</span></div>
+<div class="cmp-head"></div>
+<div class="cmp-head">{{ $prov }} funds</div>
+<div class="cmp-head">All Kiwi&shy;Saver funds</div>
+<div class="cmp-cell cmp-label">Sustainability rating</div>
+<div class="cmp-cell {{ if eq $s.sus_band "Highest" }}cell-best{{ else if eq $s.sus_band "High" }}cell-good{{ else if eq $s.sus_band "Medium" }}cell-warn{{ else if eq $s.sus_band "Low" }}cell-bad{{ else }}cell-worst{{ end }}">{{ $s.sus_band }}</div>
+{{ $msb := $mkt.sus_band }}
+<div class="cmp-cell {{ if eq $msb "Highest" }}cell-best{{ else if eq $msb "High" }}cell-good{{ else if eq $msb "Medium" }}cell-warn{{ else if eq $msb "Low" }}cell-bad{{ else if $msb }}cell-worst{{ end }}">{{ $msb | default "No data" }}</div>
+</div>
+</div>
+<div class="level-key" aria-label="Key">
+<span><i class="key-worst"></i>None</span>
+<span><i class="key-bad"></i>Low</span>
+<span><i class="key-warn"></i>Medium</span>
+<span><i class="key-good"></i>High</span>
+<span><i class="key-best"></i>Highest</span>
+</div>
+{{ if gt $s.sus_high 0 }}
+<p class="sec-body">{{ $s.sus_high }} of the {{ $s.sus_rated }} {{ if eq $s.sus_rated 1 }}fund{{ else }}funds{{ end }} with a sustainability rating {{ if eq $s.sus_high 1 }}rates{{ else }}rate{{ end }} High or Highest against similar funds.</p>
+{{ end }}
+<p class="fine-line">Recalculated each quarter from the same data. Powered by Morningstar, as at {{ dateFormat "2 January 2006" $r.data_as_at }}.</p>
+{{ end }}
+</div>
+</details>
+
+{{ partial "finder/fold-script.html" . }}
+
+{{ partial "finder/faq-block.html" . }}
+
+<section class="cta-plain">
+<div class="cta-illust" aria-hidden="true"></div>
+<h2>Find a better KiwiSaver fund today</h2>
+<p class="cta-sub">Tell us a bit about yourself and we'll recommend a KiwiSaver fund that fits your situation, whether you're joining for the first time or switching.</p>
+<a class="btn-navy" href="{{ $g.quiz_url }}">Get my KiwiSaver recommendation</a>
+<p class="cta-fine">Takes about 2 minutes &amp; it's free</p>
+</section>
+
+<div class="data-band">
+  <div><span class="rb-label">Data as at</span><span class="rb-value">{{ dateFormat "2 January 2006" $r.data_as_at }}</span></div>
+  <div><span class="rb-label">Last updated</span><span class="rb-value">{{ dateFormat "2 January 2006" $r.last_reviewed }}</span></div>
+  <div><span class="rb-label">Source</span><span class="rb-value">{{ $r.source_label }}</span></div>
+  <div><span class="rb-label">Next update</span><span class="rb-value">{{ dateFormat "January 2006" $r.next_review }}</span></div>
+</div>
+
+<p class="page-disclaimer">{{ $g.fsp_line }}</p>
+</article>

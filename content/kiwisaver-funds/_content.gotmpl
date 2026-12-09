@@ -1,0 +1,89 @@
+{{/* Content adapter: generates a page per scheme from data/finder/schemes.json,
+     and a page per fund (stage 2) at [scheme]/[fund]/. Fund pages are built now
+     but launch in January: noindexed, out of the sitemap, and nothing links to
+     them until the one-release flip (links + index chart + sitemap). */}}
+{{ range site.Data.finder.schemes }}
+  {{ if eq .status "open" }}
+  {{ $scheme := . }}
+  {{/* SEO: title per the dev notes; "| BetterSaver" only while the total stays under 60 chars.
+       Meta description is generated with real figures (135-155 chars). */}}
+  {{ $title := printf "%s: Funds, Fees & Returns" .scheme_name }}
+  {{ if lt (add (len $title) 14) 60 }}{{ $title = printf "%s | BetterSaver" $title }}{{ end }}
+  {{ $desc := "" }}
+  {{/* Information only (9 Dec): facts and category comparisons, no list wording */}}
+  {{ $N := int .fund_count }}
+  {{ $sl := .scheme_slug }}{{ $cmp := 0 }}{{ $above := 0 }}
+  {{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $sl) (eq .status "open") }}{{ $fd := . }}
+    {{ range site.Data.finder.categories }}{{ if and (eq .risk_type $fd.risk_type) .group_avg_ret5 $fd.ret5_pct }}
+      {{ $cmp = add $cmp 1 }}{{ if gt $fd.ret5_pct .group_avg_ret5 }}{{ $above = add $above 1 }}{{ end }}
+    {{ end }}{{ end }}
+  {{ end }}{{ end }}
+  {{ $poss := cond (hasSuffix .provider_name "s") (printf "%s’" .provider_name) (printf "%s's" .provider_name) }}
+  {{ $lead := "" }}
+  {{ if eq $N 1 }}{{ $lead = printf "Compare %s only KiwiSaver fund: it charges %.2f%% a year" $poss (float .avg_fee_pct) }}
+  {{ else }}{{ $lead = printf "Compare %s %d KiwiSaver funds: fees average %.2f%% a year" $poss $N (float .avg_fee_pct) }}{{ end }}
+  {{ $perf := "." }}
+  {{ if eq $cmp 1 }}{{ $perf = printf ", and it has %s its category average after fees over five years." (cond (eq $above 1) "beaten" "trailed") }}
+  {{ else if gt $cmp 1 }}{{ $perf = printf ", and %d of %d comparable funds beat their category averages over five years." $above $cmp }}{{ end }}
+  {{ $desc = printf "%s%s" $lead $perf }}
+  {{/* longest closing phrase that keeps it within 155 characters */}}
+  {{ if eq $perf "." }}{{ $perf = ". Free to browse, no sign-up." }}{{ end }}
+  {{ range slice " See returns, holdings and ethical exposures." " See returns, holdings and ethics." " See returns and holdings." " See holdings." }}
+    {{ if and (eq (len $desc) (len (printf "%s%s" $lead $perf))) (le (add (len $desc) (len .)) 155) }}{{ $desc = printf "%s%s" $desc . }}{{ end }}
+  {{ end }}
+  {{ $page := dict
+    "path" .scheme_slug
+    "kind" "page"
+    "title" .scheme_name
+    "params" (dict
+      "record_type" "scheme"
+      "scheme" $scheme
+      "description" $desc
+      "seo" (dict "title" $title "description" $desc)
+    )
+  }}
+  {{ $.AddPage $page }}
+
+  {{/* --- fund pages (stage 2; launch January) --- */}}
+  {{ range site.Data.finder.funds }}
+    {{ if and (eq .scheme_slug $scheme.scheme_slug) (eq .status "open") }}
+    {{ $f := . }}
+    {{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+    {{ $prov := $scheme.provider_name }}
+    {{ $full := printf "%s %s" $prov $f.fund_label }}
+    {{/* Title: "[Provider] KiwiSaver [Fund]: Fees, Returns & Holdings"; don't double up
+         "KiwiSaver" for funds named after their scheme. */}}
+    {{ $base := printf "%s KiwiSaver %s" $prov $f.fund_label }}
+    {{ if strings.Contains $f.fund_label "KiwiSaver" }}{{ $base = $full }}{{ end }}
+    {{ $ftitle := printf "%s: Fees, Returns & Holdings" $base }}
+    {{ if lt (add (len $ftitle) 14) 60 }}{{ $ftitle = printf "%s | BetterSaver" $ftitle }}{{ end }}
+    {{ $isOther := eq $f.risk_type "other" }}
+    {{ $catWord := lower $cat.label }}
+    {{ $N := sub (int $cat.fund_count) 1 }}
+    {{ $fdesc := "" }}
+    {{ $feeTxt := printf "%.2f%%" $f.fee_pct }}
+    {{ if $isOther }}
+      {{ $fdesc = printf "The %s charges %s a year. See its returns, top holdings and ethical exposures, and how to switch to it today." $full $feeTxt }}
+    {{ else if ne $f.ret5_pct nil }}
+      {{ $fdesc = printf "The %s charges %s a year and returned %.2f%% p.a. over 5 years. See holdings, ethical exposures and how it compares with %d %s funds." $full $feeTxt $f.ret5_pct $N $catWord }}
+    {{ else }}
+      {{ $fdesc = printf "The %s charges %s a year. See its holdings and ethical exposures, and how it compares with %d %s funds." $full $feeTxt $N $catWord }}
+    {{ end }}
+    {{ $fpage := dict
+      "path" (printf "%s/%s" $scheme.scheme_slug $f.fund_slug)
+      "kind" "page"
+      "title" $full
+      "params" (dict
+        "record_type" "fund"
+        "fund" $f
+        "scheme" $scheme
+        "description" $fdesc
+        "sitemap_exclude" true
+        "seo" (dict "title" $ftitle "description" $fdesc "noindex" true)
+      )
+    }}
+    {{ $.AddPage $fpage }}
+    {{ end }}
+  {{ end }}
+  {{ end }}
+{{ end }}
