@@ -1068,3 +1068,14 @@ a.side-card{min-height:72px}
 .fx-boat-card{display:block;position:absolute;right:22px;bottom:calc(100% - 12px);width:120px}
 }
 @media(min-width:1100px){.fx-boat-card{width:136px}}
+
+/* ===== 9 Dec: column headings in each category's grey header (721px up) ===== */
+@media(min-width:721px){
+.scheme-funds .ftable-head{display:none}
+.scheme-funds summary.fgroup-head.fgroup-grid{display:grid;grid-template-columns:minmax(0,1fr) 88px 124px 88px;column-gap:16px;align-items:center;justify-content:normal}
+.scheme-funds summary.fgroup-head.fgroup-grid .fg-name{grid-column:1}
+.scheme-funds summary.fgroup-head .fg-col{display:flex;justify-content:flex-end;align-items:center;font:500 12px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.scheme-funds summary.fgroup-head .fg-col-fee{grid-column:2}
+.scheme-funds summary.fgroup-head .fg-col-ret{grid-column:3;position:relative}
+.finder-scope .scheme-funds summary.fgroup-head .ret-head-btn{min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text-muted);font:inherit;letter-spacing:inherit;text-transform:inherit}
+}
