@@ -529,7 +529,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "socially-responsible-high-growth-fund",
@@ -1883,7 +1883,7 @@
     }
    ]
   },
-  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for the recommended list."
+  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for our list."
  },
  {
   "fund_slug": "high-growth-fund",
@@ -2024,7 +2024,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "asset-class-growth-fund",
@@ -8509,7 +8509,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "growth-fund",
@@ -11934,7 +11934,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "smartshares-growth-fund",
@@ -13729,7 +13729,7 @@
     }
    ]
   },
-  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for the recommended list."
+  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for our list."
  },
  {
   "fund_slug": "socially-responsible-investment",
@@ -15095,7 +15095,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "balanced-fund",
@@ -15373,7 +15373,7 @@
     }
    ]
   },
-  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for the recommended list."
+  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for our list."
  },
  {
   "fund_slug": "responsible-moderate-fund",
@@ -17368,7 +17368,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "castle-point-5-oceans-fund",
@@ -19906,7 +19906,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "growth-portfolio",
@@ -19996,7 +19996,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "balanced-fund",
@@ -20089,7 +20089,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "milford-balanced-fund",
@@ -22422,7 +22422,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "conservative-selection",
@@ -23651,7 +23651,7 @@
     }
    ]
   },
-  "reason": "Holds its place on our recommended list against our returns, consistency, fees and quality criteria, reviewed each January."
+  "reason": "Holds its place on our list against our returns, consistency, fees and quality criteria, reviewed each January."
  },
  {
   "fund_slug": "conservative-fund",
@@ -26390,7 +26390,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "conservative-fund",
@@ -26483,7 +26483,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "smartshares-conservative-fund",
@@ -28488,7 +28488,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "fixed-interest",
@@ -30476,7 +30476,7 @@
     }
    ]
   },
-  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for the recommended list."
+  "reason": "Doesn't currently meet our combined returns, consistency, fees and quality criteria for our list."
  },
  {
   "fund_slug": "harbour-nz-core-fixed-interest-fund",
@@ -32029,7 +32029,7 @@
     }
    ]
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "income-fund",
@@ -36223,7 +36223,7 @@
    "top5_cov_ok": false,
    "similar": []
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "automatic-fund-age-20",
@@ -36290,7 +36290,7 @@
    "top5_cov_ok": false,
    "similar": []
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "automatic-fund-age-40",
@@ -36357,7 +36357,7 @@
    "top5_cov_ok": false,
    "similar": []
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "automatic-fund-age-60",
@@ -36424,7 +36424,7 @@
    "top5_cov_ok": false,
    "similar": []
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "automatic-fund-age-80",
@@ -36491,7 +36491,7 @@
    "top5_cov_ok": false,
    "similar": []
   },
-  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
+  "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our list."
  },
  {
   "fund_slug": "age-steps-age-20",

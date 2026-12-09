@@ -3,7 +3,7 @@
    Element-level rules are scoped under .finder-scope so the site header/footer keep their own styles. */
 :root{color-scheme:light;--font-sans:"General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-display:"STK Bureau Serif", Georgia, "Times New Roman", serif;--bs-navy:#242E54;--bs-purple:#9966FF;--bs-purple-contrast:#783CF0;--bs-happy-blue:#003399;--surface-subtle:#F3F5F9;--surface-muted:#ECEEF4;--text-default:rgba(36,46,84,.75);--text-muted:rgba(36,46,84,.55);--border-soft:rgba(36,46,84,.12);--border-mid:rgba(36,46,84,.18);--good-bg:rgba(0,214,113,.14);--good-ink:#0a7a45;--warn-bg:rgba(246,134,42,.16);--warn-ink:#a1550f;--bad-bg:rgba(241,55,92,.14);--bad-ink:#b3213f;--muted-pill-bg:rgba(36,46,84,.08);--dot-on:#00D671;--dot-off:rgba(36,46,84,.16)}
 .finder-scope a{color:var(--bs-happy-blue)}
-.finder-scope a:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.finder-scope a:hover{color:var(--bs-purple-contrast)}}
 .wrap-760{width:100%;max-width:760px;margin:0 auto}
 .wrap-880{width:100%;max-width:880px;margin:0 auto}
 .page-body{display:flex;flex-direction:column;gap:44px;padding:28px clamp(16px,5vw,32px)80px}
@@ -38,7 +38,7 @@
 .js-only{display:none}
 .scheme-rows{display:flex;flex-direction:column;border-top:1px solid var(--border-soft)}
 .scheme-row{display:grid;grid-template-columns:minmax(0,1fr)auto auto;align-items:center;gap:20px;padding:20px 12px;margin:0 -12px;border-bottom:1px solid var(--border-soft);text-decoration:none}
-.scheme-row:hover{background:rgba(153,102,255,5%)}
+@media(hover:hover){.scheme-row:hover{background:rgba(153,102,255,5%)}}
 .scheme-id{display:flex;flex-direction:column;gap:4px;min-width:0}
 .scheme-name{font:21px/1.25 var(--font-display);color:var(--bs-navy);text-wrap:pretty}
 .scheme-count{font:14px/1.3 var(--font-sans);color:var(--text-muted)}
@@ -119,7 +119,7 @@
 .working-box{margin-top:8px;padding:14px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--border-soft)}
 .working-box p{margin:0;font:14px/1.6 var(--font-sans);color:var(--text-default);text-wrap:pretty}
 .compare-link{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(153,102,255,.35);font:600 14px/1 var(--font-sans);color:var(--bs-purple-contrast);text-decoration:none}
-.compare-link:hover{background:rgba(153,102,255,8%);color:var(--bs-purple-contrast)}
+@media(hover:hover){.compare-link:hover{background:rgba(153,102,255,8%);color:var(--bs-purple-contrast)}}
 .faq{display:flex;flex-direction:column;gap:6px}
 .faq .rule-head{margin-bottom:8px}
 .faq details{border-bottom:1px solid var(--border-soft)}
@@ -137,10 +137,10 @@
 .cta-chip{display:inline-flex;align-items:center;gap:7px;font:500 14px/1.3 var(--font-sans);color:#fff}
 .cta-chip .tick{display:flex;color:#4ce39b}
 .btn-purple{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;height:48px;border-radius:999px;background:var(--bs-purple);font:600 16px/1 var(--font-sans);color:#fff;text-decoration:none;transition:background .2s ease}
-.btn-purple:hover{background:var(--bs-purple-contrast);color:#fff}
+@media(hover:hover){.btn-purple:hover{background:var(--bs-purple-contrast);color:#fff}}
 .side-cards{width:100%;max-width:420px;align-self:center;display:flex;flex-direction:column;gap:12px;margin-top:-28px}
 .side-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:12px;background:rgba(153,102,255,7%);box-shadow:inset 0 0 0 1px rgba(153,102,255,.2);text-decoration:none}
-.side-card:hover{background:rgba(153,102,255,.12)}
+@media(hover:hover){.side-card:hover{background:rgba(153,102,255,.12)}}
 .side-copy{display:flex;flex-direction:column;gap:3px;text-align:left}
 .side-title{font:600 15px/1.35 var(--font-sans);color:var(--bs-navy)}
 .side-sub{font:13px/1.45 var(--font-sans);color:var(--text-muted);text-wrap:pretty}
@@ -149,7 +149,7 @@
 .explore-label{margin:0;font:600 13px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .explore-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--border-soft);text-decoration:none}
-.explore-card:hover{background:var(--surface-subtle)}
+@media(hover:hover){.explore-card:hover{background:var(--surface-subtle)}}
 .accuracy{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px;padding:20px 24px;border-radius:12px;background:var(--surface-subtle)}
 .accuracy div{display:flex;flex-direction:column;gap:4px}
 .acc-label{font:500 12px/1.2 var(--font-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
@@ -208,7 +208,7 @@
 .footer-cols ul{list-style:none;margin:20px 0 0;padding:0}
 .footer-cols li{padding-bottom:10px;font-size:20px}
 .footer-cols a{text-decoration:none;font-family:var(--font-display)}
-.footer-cols a:hover{text-decoration:underline;color:#fff}
+@media(hover:hover){.footer-cols a:hover{text-decoration:underline;color:#fff}}
 .footer-cols ul.footer-left{text-align:right;padding-right:40px}
 .footer-cols ul.footer-right{padding-left:40px}
 .footer-right-wrap{border-left:1px solid rgba(255,255,255,.3)}
@@ -324,7 +324,7 @@
 .fx-filterlabel{font:600 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .fx-typepills{display:flex;flex-wrap:wrap;gap:8px}
 .fx-type{border:0;cursor:pointer;height:32px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--border-mid);font:500 13px/1 var(--font-sans);color:var(--bs-navy)}
-.fx-type:hover{background:var(--surface-subtle)}
+@media(hover:hover){.fx-type:hover{background:var(--surface-subtle)}}
 .fx-type-on{background:var(--bs-navy);color:#fff;box-shadow:none}
 .fx-airtoggle{margin-left:auto;border:0;cursor:pointer;height:40px;padding:0 16px;border-radius:999px;background:rgba(255,178,54,.15);box-shadow:inset 0 0 0 1.5px #F6862A;font:600 13px/1 var(--font-sans);color:var(--bs-navy)}
 .fx-airtoggle[aria-pressed=true]{background:var(--bs-navy);color:#fff;box-shadow:none}
@@ -355,13 +355,13 @@
 .fx-thead{padding:16px 22px 12px;border-bottom:1px solid var(--border-mid)}
 .fx-th{font:600 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);text-align:left}
 .fx-sort{border:0;background:0 0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.fx-sort:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.fx-sort:hover{color:var(--bs-purple-contrast)}}
 .fx-arrow::before{content:""}
 .fx-sort[data-state=desc] .fx-arrow::before{content:"\2193"}
 .fx-sort[data-state=asc] .fx-arrow::before{content:"\2191"}
 .fx-row{border-bottom:1px solid var(--border-soft);position:relative}
 .fx-row:last-child{border-bottom:0}
-.fx-row:hover{background:var(--surface-subtle)}
+@media(hover:hover){.fx-row:hover{background:var(--surface-subtle)}}
 .fx-row-sel{background:rgba(172,129,255,.1)}
 .fx-cell-check{display:none}
 .fx-cell-check.js-on{display:flex}
@@ -377,9 +377,9 @@
 .fx-cell-actions{display:flex;gap:6px;justify-content:flex-end}
 .fx-btn-outline, .fx-btn-solid{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border:0;border-radius:999px;font:600 13px/1 var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap}
 .fx-btn-outline{background:#fff;box-shadow:inset 0 0 0 1px var(--border-mid);color:var(--bs-navy)}
-.fx-btn-outline:hover{background:var(--surface-subtle)}
+@media(hover:hover){.fx-btn-outline:hover{background:var(--surface-subtle)}}
 .fx-btn-solid{background:var(--bs-purple);color:#fff}
-.fx-btn-solid:hover{background:var(--bs-purple-contrast);color:#fff}
+@media(hover:hover){.fx-btn-solid:hover{background:var(--bs-purple-contrast);color:#fff}}
 .fx-btn-solid:disabled{opacity:.45;cursor:not-allowed}
 .fx-emptystate{text-align:center;padding:48px 20px}
 .fx-emptystate[hidden]{display:none}
@@ -439,14 +439,14 @@ body.fx-traypad{padding-bottom:96px}
 .scheme-hero{background:#ECEEF4;color:var(--bs-navy);padding:clamp(28px,5vw,48px) clamp(16px,5vw,32px) clamp(80px,9vw,110px)}
 .scheme-hero-in{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .scheme-hero .crumbs a{color:var(--bs-happy-blue)}
-.scheme-hero .crumbs a:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.scheme-hero .crumbs a:hover{color:var(--bs-purple-contrast)}}
 .scheme-hero .crumbs .here, .scheme-hero .crumbs .chev{color:rgba(255,255,255,.65)}
 .scheme-hero h1{color:var(--bs-navy);font-size:clamp(32px,4.5vw,46px)}
 .scheme-hero .hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .scheme-hero .hero-funds-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--bs-navy);color:#fff;font:600 15px/1 var(--font-sans);text-decoration:none}
-.scheme-hero .hero-funds-btn:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.scheme-hero .hero-funds-btn:hover{color:var(--bs-purple-contrast)}}
 .scheme-hero .howrate{color:var(--bs-happy-blue);text-decoration:underline}
-.scheme-hero .howrate:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.scheme-hero .howrate:hover{color:var(--bs-purple-contrast)}}
 .fee-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fee-facts .fact{background:#fff;box-shadow:inset 0 0 0 1px var(--border-soft)}
 @media(max-width:640px){.fee-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -473,7 +473,7 @@ body.fx-traypad{padding-bottom:96px}
 .glance-panel{background:var(--surface-subtle);border-radius:16px;padding:14px}
 .glance-panel .fact{background:#fff;box-shadow:inset 0 0 0 1px var(--border-soft)}
 .finder-scope a.btn-purple{color:#fff}
-.finder-scope a.btn-purple:hover{color:#fff}
+@media(hover:hover){.finder-scope a.btn-purple:hover{color:#fff}}
 
 /* ==== v2 provider page design additions ==== */
 .pair-rows{display:flex;flex-direction:column;border-top:1px solid var(--border-soft)}
@@ -502,13 +502,13 @@ body.fx-traypad{padding-bottom:96px}
 .cta-plain h2{margin:0;font:400 clamp(30px,4.5vw,44px)/1.15 var(--font-display);letter-spacing:-.015em;color:var(--bs-navy);text-wrap:pretty}
 .cta-plain .cta-sub{margin:0;max-width:580px;font:400 16px/1.6 var(--font-sans);color:var(--text-muted);text-wrap:pretty}
 .btn-navy{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:999px;background:var(--bs-navy);color:#fff!important;font:600 16px/1.2 var(--font-sans);text-decoration:none}
-.btn-navy:hover{background:var(--bs-happy-blue);color:#fff}
+@media(hover:hover){.btn-navy:hover{background:var(--bs-happy-blue);color:#fff}}
 .cta-fine{margin:0;font:600 11px/1.2 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}
 @media(max-width:860px){.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .yes-tick{display:inline-flex;align-items:center;gap:6px}
 .yes-tick svg{color:var(--success)}
 .finder-scope a.btn-navy{color:#fff}
-.finder-scope a.btn-navy:hover{color:#fff}
+@media(hover:hover){.finder-scope a.btn-navy:hover{color:#fff}}
 
 /* v4: stands-out cards, level keys, value chips, consider grid */
 .level-key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
@@ -561,17 +561,17 @@ summary.fgroup-head.fgroup-grid{display:flex;align-items:center;justify-content:
 summary.fgroup-head .fg-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0}
 .fg-count{font:500 13px/1.2 var(--font-sans);color:var(--text-muted);white-space:nowrap;margin-left:auto;flex:none;min-width:max-content;padding-right:28px}
 details.fgroup:not([open])>summary.fgroup-head{padding-bottom:12px}
-.finder-scope summary.fgroup-head:hover h3{color:var(--bs-purple-contrast)}
+@media(hover:hover){.finder-scope summary.fgroup-head:hover h3{color:var(--bs-purple-contrast)}}
 .frow .verdict-pill{white-space:nowrap}
 .fg-count{overflow:visible}
 /* return period toggle */
 .ret-head-cell{position:relative;display:flex;justify-content:flex-end}
 .finder-scope .ret-head-btn{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border:0;background:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text-muted)}
-.finder-scope .ret-head-btn:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.finder-scope .ret-head-btn:hover{color:var(--bs-purple-contrast)}}
 .ret-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;flex-direction:column;min-width:130px;padding:6px;border-radius:10px;background:#fff;box-shadow:0 10px 32px rgba(36,46,84,.2),inset 0 0 0 1px var(--border-soft);z-index:12}
 .ret-menu-open{display:flex}
 .finder-scope .ret-opt{border:0;background:none;text-align:left;padding:8px 12px;border-radius:6px;font:500 13px/1.2 var(--font-sans);letter-spacing:0;text-transform:none;color:var(--bs-navy);cursor:pointer;white-space:nowrap}
-.finder-scope .ret-opt:hover{background:var(--surface-subtle)}
+@media(hover:hover){.finder-scope .ret-opt:hover{background:var(--surface-subtle)}}
 .finder-scope .ret-opt-on{background:var(--bs-navy);color:#fff}
 .frow-ret .na{color:var(--text-faint)}
 .ret-mob{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
@@ -592,17 +592,17 @@ details.fgroup:not([open])>summary.fgroup-head{padding-bottom:12px}
 .hold-pct{font:600 15px/1.4 var(--font-sans);color:var(--bs-navy);font-variant-numeric:tabular-nums}
 /* fund-name links on scheme tables: dormant until the January flip */
 a.frow-name{color:var(--bs-navy)}
-a.frow-name:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){a.frow-name:hover{color:var(--bs-purple-contrast)}}
 
 /* ---- advice-screen alignment (9 Dec 2026): switch buttons, dollar box, mix
    copy, How we review + disclosure, switch card. Ported from fund-page.html /
    provider-page.html (9 Dec). ---- */
 .scheme-hero .eyebrow{margin-bottom:10px}
 .btn-switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--bs-purple-contrast);color:#fff!important;font:600 14px/1.2 var(--font-sans);text-decoration:none;white-space:nowrap;transition:background .15s}
-.btn-switch:hover{background:var(--bs-navy);color:#fff!important}
+@media(hover:hover){.btn-switch:hover{background:var(--bs-navy);color:#fff!important}}
 .btn-switch-lg{padding:14px 28px;font-size:16px}
 .btn-switch-sm{padding:7px 14px;font-size:13px;background:#fff;color:var(--bs-purple-contrast)!important;box-shadow:inset 0 0 0 1.5px var(--bs-purple-contrast)}
-.btn-switch-sm:hover{background:var(--bs-purple-contrast);color:#fff!important}
+@media(hover:hover){.btn-switch-sm:hover{background:var(--bs-purple-contrast);color:#fff!important}}
 .frow{row-gap:8px}
 .frow-sw{grid-column:1;grid-row:2;justify-self:start}
 @media(max-width:720px){.frow{grid-template-areas:"name fee" "pill pill" "why why" "ret ret" "sw sw"}.frow-sw{grid-area:sw;justify-self:start}}
@@ -637,7 +637,7 @@ a.frow-name:hover{color:var(--bs-purple-contrast)}
 .switch-ticks li{display:inline-flex;align-items:center;gap:7px;font:500 14px/1.4 var(--font-sans);color:rgba(255,255,255,.92)}
 .switch-ticks svg{color:#00D671;flex:0 0 auto}
 .switch-card .btn-switch{background:var(--bs-purple)}
-.switch-card .btn-switch:hover{background:var(--bs-purple-contrast)}
+@media(hover:hover){.switch-card .btn-switch:hover{background:var(--bs-purple-contrast)}}
 
 /* The designs set *{box-sizing:border-box}; the site stylesheet doesn't, so
    finder pages (width:100% + side padding) ran ~40px past a phone screen.
@@ -650,7 +650,7 @@ a.frow-name:hover{color:var(--bs-purple-contrast)}
 /* hero now sits on the light #ECEEF4 band (leaderboard direction); the intro
    link was still white from the old dark hero */
 .fx-sub .fx-sub-link{color:var(--bs-happy-blue)}
-.fx-sub .fx-sub-link:hover{color:var(--bs-purple-contrast)}
+@media(hover:hover){.fx-sub .fx-sub-link:hover{color:var(--bs-purple-contrast)}}
 
 /* ---- index: Providers | Funds view (dev notes 9 Dec). Providers list is
    Scheme + Funds only; the Funds view is controls + a sortable list (the bar
@@ -665,7 +665,7 @@ a.frow-name:hover{color:var(--bs-purple-contrast)}
 .fxview[hidden],#finder[hidden]{display:none!important}
 .fx-type-on{background:var(--bs-navy);color:#fff;box-shadow:none}
 .fx-sorth{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
-.fx-sorth:hover,.fx-sorth-on{color:var(--bs-navy)}
+.fx-sorth-on{color:var(--bs-navy)}@media(hover:hover){.fx-sorth:hover{color:var(--bs-navy)}}
 .fx-sorth:focus-visible{outline:2px solid var(--bs-purple);outline-offset:3px;border-radius:4px}
 .fx-sortarrow{font-size:11px;line-height:1;opacity:.45}
 .fx-sorth-on .fx-sortarrow{opacity:1;color:var(--bs-purple-contrast)}
@@ -680,7 +680,7 @@ a.frow-name:hover{color:var(--bs-purple-contrast)}
 /* the two- and three-column lists fit a phone: no sideways-scrolling table */
 .fx-table.fx-stable{min-width:0}
 .fxf-grid .fx-fundname{color:var(--bs-navy)}
-.fxf-grid.fx-row:hover .fx-fundname{color:var(--bs-purple-contrast)}
+@media(hover:hover){.fxf-grid.fx-row:hover .fx-fundname{color:var(--bs-purple-contrast)}}
 .fx-sorth{white-space:nowrap}
 @media(max-width:720px){.fxf-grid{grid-template-columns:minmax(0,1fr)56px 82px 12px;column-gap:10px;padding-left:16px;padding-right:12px}.fxf-grid .fx-sorth{font-size:12px}}
 
@@ -754,3 +754,10 @@ a.side-card{min-height:72px}
 }
 @supports (animation-timeline:scroll()){@media(max-width:720px){.sticky-switch{opacity:0;pointer-events:none;animation:ss-in linear forwards;animation-timeline:scroll(root block);animation-range:360px 480px}}}
 @keyframes ss-in{to{opacity:1;pointer-events:auto}}
+
+/* PHONE NICETIES (9 Dec evening handoff): hover only where there is a mouse
+   (wrapped above), no double-tap zoom delay, a soft tap highlight, no font
+   inflation on rotate, and no motion for people who ask for less. */
+.finder-scope{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.finder-scope a,.finder-scope button,.finder-scope summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(120,60,240,.14)}
+@media(prefers-reduced-motion:reduce){.finder-scope *,.finder-scope *::before,.finder-scope *::after,.sticky-switch{transition:none!important;animation:none!important;scroll-behavior:auto!important}.sticky-switch{opacity:1!important;pointer-events:auto!important}}

@@ -71,7 +71,7 @@
 <div class="sw-card">
 <span class="sw-eyebrow sw-good">Strengths</span>
 {{ range $s.sw_good }}
-<div class="sw-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#00D671"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ if in . "our recommended list" }}{{ replace (. | htmlEscape) "our recommended list" (printf `<a href="%s">our recommended list</a>` $g.how_we_rate_url) | safeHTML }}.{{ else }}{{ . }}.{{ end }}</span></div>
+<div class="sw-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#00D671"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ if in . "our list" }}{{ replace (. | htmlEscape) "our list" (printf `<a href="%s">our list</a>` $g.how_we_rate_url) | safeHTML }}.{{ else }}{{ . }}.{{ end }}</span></div>
 {{ end }}
 </div>
 {{ end }}
@@ -79,7 +79,7 @@
 <div class="sw-card">
 <span class="sw-eyebrow sw-warn">Watch-outs</span>
 {{ range $s.sw_warn }}
-<div class="sw-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F6862A"/><path d="M8 12h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>{{ if in . "our recommended list" }}{{ replace (. | htmlEscape) "our recommended list" (printf `<a href="%s">our recommended list</a>` $g.how_we_rate_url) | safeHTML }}.{{ else }}{{ . }}.{{ end }}</span></div>
+<div class="sw-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F6862A"/><path d="M8 12h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>{{ if in . "our list" }}{{ replace (. | htmlEscape) "our list" (printf `<a href="%s">our list</a>` $g.how_we_rate_url) | safeHTML }}.{{ else }}{{ . }}.{{ end }}</span></div>
 {{ end }}
 </div>
 {{ end }}

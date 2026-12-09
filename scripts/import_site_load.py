@@ -477,6 +477,16 @@ for c in cats:
 json.dump(market, open(os.path.join(OUT, 'market.json'), 'w'), indent=1)
 
 os.makedirs(OUT, exist_ok=True)
+
+def list_wording(o):
+    """Public pages say "our list", never "our recommended list" (dev notes, 9 Dec)."""
+    if isinstance(o, str):
+        o = re.sub(r'\b(?:our|the) recommended list\b', 'our list', o)
+        return re.sub(r'\bOur recommended list\b', 'Our list', o)
+    if isinstance(o, list): return [list_wording(x) for x in o]
+    if isinstance(o, dict): return {k: list_wording(v) for k, v in o.items()}
+    return o
+out_schemes, funds, cats = list_wording(out_schemes), list_wording(funds), list_wording(cats)
 json.dump(out_schemes, open(os.path.join(OUT, 'schemes.json'), 'w'), indent=1)
 json.dump(funds, open(os.path.join(OUT, 'funds.json'), 'w'), indent=1)
 json.dump(cats, open(os.path.join(OUT, 'categories.json'), 'w'), indent=1)
