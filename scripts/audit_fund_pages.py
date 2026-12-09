@@ -124,12 +124,14 @@ for r in rows:
 
     # facts
     risk = (r['risk_indicator'] or '').strip()
-    if risk and f"{int(risk)} of 7" not in text: err(rel, 'risk tile missing')
+    if risk and f"{int(risk)} of 7" not in text: err(rel, 'risk indicator missing')
     d0 = (r['inception_date'] or '').strip()
     if d0:
         try:
             yr = datetime.strptime(d0.split()[0], '%d/%m/%Y').year
-            if f"Started {yr}" not in text: err(rel, f'started year {yr} missing')
+            # Started tile dropped from the facts strip (Joe, 10 Dec); if shown, it must be right
+            m = re.search(r"Started (\d{4})", text)
+            if m and m.group(1) != str(yr): err(rel, f'started year wrong (want {yr})')
         except ValueError: pass
     v = num(r['total_fund_value_nzd'])
     if v:
@@ -158,7 +160,7 @@ for r in rows:
     r5 = num(r['return_5yr_pct'])
     if not other and r5 is not None and cat['r5'] is not None:
         dv = round(40000 * ((1 + r5 / 100) ** 5 - (1 + cat['r5'] / 100) ** 5))
-        # shown once, in the How it stacks up card
+        # shown once, in the returns card
         want = "Worth " + f"${abs(dv):,}" + " " + ("more" if dv >= 0 else "less") + " per $40,000 than the average"
         if want not in text: err(rel, f'dollar line wrong (want {want})')
         if text.count('per $40,000') != 1: err(rel, 'dollar figure shown more than once')

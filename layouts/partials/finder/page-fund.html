@@ -53,13 +53,6 @@
 {{ $stackFee := and (not $isOther) (ne $cat.group_avg_fee nil) }}
 <div class="facts-strip" aria-label="Quick facts">
 <div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fact-label">Category</span><span class="fact-value">{{ $cat.label }}</span></div>
-{{ if $f.risk }}
-<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 12l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fact-label">Risk indicator</span><span class="fact-value">{{ $f.risk }} of 7</span><span class="fact-note">1 is lowest, 7 is highest</span></div>
-{{ end }}
-<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fact-label">Annual fee</span><span class="fact-value">{{ printf "%.2f%%" $f.fee_pct }}</span>{{ with $cat.group_avg_fee }}{{ if not $stackFee }}<span class="fact-note">{{ $cat.label }} average: {{ printf "%.2f%%" . }}</span>{{ end }}{{ end }}</div>
-{{ with $d.started_year }}
-<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fact-label">Started</span><span class="fact-value">{{ int . }}</span></div>
-{{ end }}
 {{ with $d.size_label }}
 <div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.3l7-2.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="fact-label">Fund size</span><span class="fact-value">{{ . }}</span></div>
 {{ end }}
@@ -72,30 +65,9 @@
 {{ end }}
 </div>
 
-{{- /* How it stacks up (advice-screen style, 9 Dec): this fund against its
-     category average on 5-year return and fee, after fees. Facts only, always
-     open. Other has no category average, so it gets no table. */ -}}
-{{ if or $stackRet $stackFee }}
-<section class="sec-card sec-card-static stack-card">
-<div class="sec-head sec-head-static"><span class="sec-ico sec-ico-green">{{ partial "finder/sec-icon.html" "trend" }}</span><span class="sec-titles"><h2 class="sec-title">How it stacks up against other {{ $catWord }} funds</h2>{{ with $d.dollar_vs_avg_5yr }}{{ $dv := . }}{{ $up := ge $dv 0 }}{{ $abs := cond $up $dv (mul $dv -1) }}<span class="stack-sub">Worth <strong class="{{ if $up }}val-good{{ else }}val-warn{{ end }}">${{ lang.FormatNumberCustom 0 $abs }} {{ if $up }}more{{ else }}less{{ end }}</strong> per $40,000 than the average {{ $catWord }} fund over the past 5 years, after fees.</span>{{ end }}</span></div>
-<div class="sec-body-wrap">
-<div class="stack-table">
-<div class="stack-h"><span class="cmp-pill">After fees</span></div><div class="stack-h"><i class="dot-this"></i>This fund</div><div class="stack-h"><i class="dot-avg"></i>{{ $cat.label }} avg</div>
-{{ if $stackRet }}{{ $good := gt $f.ret5_pct $cat.group_avg_ret5 }}
-<div class="stack-label">5-year return</div><div class="stack-v {{ if $good }}cell-good{{ else }}cell-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</div><div class="stack-v">{{ printf "%.2f%%" $cat.group_avg_ret5 }}</div>
-{{ end }}
-{{ if $stackFee }}{{ $good := lt $f.fee_pct $cat.group_avg_fee }}
-<div class="stack-label">Annual fees</div><div class="stack-v {{ if $good }}cell-good{{ else }}cell-warn{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</div><div class="stack-v">{{ printf "%.2f%%" $cat.group_avg_fee }}</div>
-{{ end }}
-</div>
-{{ with $d.dollar_vs_avg_5yr }}<details class="how-worked"><summary>How we worked this out</summary><p>We grew $40,000 for five years at this fund's 5-year average return after fees ({{ printf "%.2f%%" $f.ret5_pct }} a year), then again at the {{ $catWord }} category average ({{ printf "%.2f%%" $cat.group_avg_ret5 }} a year), and took the difference. Returns are annualised and after fees, as at {{ $asAt }}. The figure is an illustration of past results, not a forecast.</p></details>{{ end }}
-<p class="fine-line">Green beats the {{ $catWord }} average, orange trails or ties it. Past performance isn't a reliable indicator of future returns.</p>
-</div>
-</section>
-{{ end }}
 
 <details class="sec-card" open data-fold>
-{{ partial "finder/sec-head.html" (dict "icon" "chart" "eyebrow" "Returns" "title" (printf "How has the <strong>%s</strong> performed?" (htmlEscape $label))) }}
+{{ partial "finder/sec-head.html" (dict "icon" "chart" "eyebrow" "Returns, fees and ups and downs" "title" (printf "How the <strong>%s</strong> compares" (htmlEscape $label))) }}
 <div class="sec-body-wrap">
 {{ $hasRet := or (ne $f.ret3_pct nil) (ne $f.ret5_pct nil) (ne $f.ret7_pct nil) (ne $f.ret10_pct nil) }}
 {{ if not $hasRet }}
@@ -110,6 +82,7 @@
      the category average shown in the 5-year tile. The past-performance strip
      is part of the box and is never omitted. */ -}}
 {{ if $hasRet }}
+<p class="tile-kicker">Returns</p>
 <div class="ret-grid">
 {{ range $p := slice (dict "y" "3 years" "v" $f.ret3_pct "a" $cat.group_avg_ret3) (dict "y" "5 years" "v" $f.ret5_pct "a" $cat.group_avg_ret5) (dict "y" "7 years" "v" $f.ret7_pct "a" $cat.group_avg_ret7) (dict "y" "10 years" "v" $f.ret10_pct "a" $cat.group_avg_ret10) }}
 {{ if ne $p.v nil }}
@@ -126,6 +99,15 @@
 {{ end }}
 </div>
 {{ end }}
+{{ with $d.dollar_vs_avg_5yr }}{{ $dv := . }}{{ $up := ge $dv 0 }}{{ $abs := cond $up $dv (mul $dv -1) }}<p class="dollar-line">Worth <strong class="{{ if $up }}val-good{{ else }}val-warn{{ end }}">${{ lang.FormatNumberCustom 0 $abs }} {{ if $up }}more{{ else }}less{{ end }}</strong> per $40,000 than the average {{ $catWord }} fund over the past 5 years, after fees.</p>{{ end }}
+{{ with $d.dollar_vs_avg_5yr }}<details class="how-worked"><summary>How we worked this out</summary><p>We grew $40,000 for five years at this fund's 5-year average return after fees ({{ printf "%.2f%%" $f.ret5_pct }} a year), then again at the {{ $catWord }} category average ({{ printf "%.2f%%" $cat.group_avg_ret5 }} a year), and took the difference. Returns are annualised and after fees, as at {{ $asAt }}. The figure is an illustration of past results, not a forecast.</p></details>{{ end }}
+{{- /* Fees in the same tile format as the returns, labelled as fees. Lower is green. */ -}}
+<p class="tile-kicker">Fees</p>
+<div class="ret-grid fee-grid">
+{{ $hasAvgFee := and (not $isOther) (ne $cat.group_avg_fee nil) }}
+<div class="fact"><span class="fact-label">Annual fee</span><span class="ret-big{{ if $hasAvgFee }} {{ if lt $f.fee_pct $cat.group_avg_fee }}val-good{{ else }}val-warn{{ end }}{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span>{{ if $hasAvgFee }}<span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_fee }}</span>{{ end }}</div>
+<div class="fact"><span class="fact-label">Fees on $10,000</span><span class="ret-big{{ if $hasAvgFee }} {{ if lt $f.fee_pct $cat.group_avg_fee }}val-good{{ else }}val-warn{{ end }}{{ end }}">${{ lang.FormatNumberCustom 0 (mul $f.fee_pct 100) }}</span><span class="vs-avg">a year{{ if $hasAvgFee }}, avg ${{ lang.FormatNumberCustom 0 (mul $cat.group_avg_fee 100) }}{{ end }}</span></div>
+</div>
 {{- /* Worst calendar year comes from the page data (lowest full Jan to Dec year).
      The site file's worst_year_pct is the worst ROLLING 12 months, so it is only
      a fallback and is labelled as such, never as a calendar year. */ -}}
@@ -157,7 +139,7 @@
 <p class="gauge-text">Five-year volatility of {{ printf "%.1f" $d.vol_5yr }}, against {{ printf "%.1f" $cat.group_avg_vol }} for the average {{ $catWord }} fund. That describes the ride, not the result.</p>
 </div>
 {{ end }}
-<p class="fine-line">Returns are annualised, after fees and before tax, as at {{ $asAt }}. Past performance isn't a reliable indicator of future returns.</p>
+<p class="fine-line">{{ if not $isOther }}Green is better than the {{ $catWord }} average (a higher return or a lower fee), orange trails or ties it. {{ end }}Returns are annualised, after fees and before tax, as at {{ $asAt }}. Past performance isn't a reliable indicator of future returns.</p>
 {{ end }}
 </div>
 </details>
@@ -313,6 +295,7 @@
 <div class="prov-stats">
 {{ with $s.provider_started }}<div class="prov-stat"><strong>{{ . }}</strong><span>Offering KiwiSaver since</span></div>{{ end }}
 <div class="prov-stat"><strong>{{ int $s.fund_count }}</strong><span>KiwiSaver {{ if eq (int $s.fund_count) 1 }}fund{{ else }}funds{{ end }}</span></div>
+{{ with $s.nz_owned }}<div class="prov-stat"><strong>{{ if eq (. | lower) "yes" }}<span class="yes-tick">{{ partial "finder/icon.html" (dict "name" "check-circle-filled" "size" 16) }}Yes</span>{{ else }}{{ . | title }}{{ end }}</strong><span>NZ-owned</span></div>{{ end }}
 {{ $blurb := delimit $sents "" }}{{ with $s.total_value }}{{ if not (strings.Contains $blurb .) }}<div class="prov-stat"><strong>{{ . }}</strong><span>KiwiSaver money managed</span></div>{{ end }}{{ end }}
 </div>
 <p class="sec-body">{{ delimit $sents "" | strings.TrimSpace }} {{ if gt (int $s.fund_count) 1 }}All its funds are listed on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ else }}More on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ end }}</p>
