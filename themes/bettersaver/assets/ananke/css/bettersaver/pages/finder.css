@@ -1312,3 +1312,14 @@ details.sec-card[open] .sec-chev{transform:rotate(180deg)}
 @media(min-width:721px){
 .finder-scope #cc-tablewrap .fx-thead.fxf-grid .fx-sorth-num,.finder-scope #cc-tablewrap .fx-thead.fxf-grid .cc-ret-cell{justify-content:flex-end;justify-self:end;text-align:right}
 }
+/* Providers view on desktop (10 Dec): same compact table as the Funds view; the
+   provider name under a scheme that already starts with it is hidden, as on phones */
+@media(min-width:721px){
+.finder-scope #fxs-rows>a.fx-row.fxs-row{min-height:0;padding:13px 22px;grid-template-columns:minmax(0,1fr)90px 24px;column-gap:16px;transition:background .12s}
+.finder-scope #fxs-rows .fx-thead.fxs-grid{grid-template-columns:minmax(0,1fr)90px 24px;column-gap:16px;padding:12px 22px 10px;background:#F7F8FB}
+.finder-scope #fxs-rows .fx-thead.fxs-grid>:nth-child(2){justify-self:end;text-align:right}
+.finder-scope #fxs-rows>a.fx-row.fxs-row:hover{background:#F2EEFF}
+.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-fundname{font-size:15px}
+.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-cell-num{font-size:15px;font-variant-numeric:tabular-nums;justify-self:end}
+.finder-scope #fxs-rows .fx-fundsub-dup{display:none}
+}
