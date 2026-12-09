@@ -170,7 +170,7 @@
   });
   // 'All' shows every categorised fund; Growth stays the default (Joe, 9 Dec)
   var state = { cat: 'Growth', period: '5', sortBy: 'ret', sortDir: 'desc' };
-  var menuOpen = false;
+  var menuOpen = false, mMenuOpen = false;
   function catAvg(c, p) {
     var v = DATA[c].map(function (f) { return f.r[p]; }).filter(function (x) { return x !== undefined && x !== null; });
     return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null;
@@ -266,6 +266,46 @@
     opt('Lowest first', retOn && state.sortDir === 'asc', function () { state.sortBy = 'ret'; state.sortDir = 'asc'; });
     cell.appendChild(menu);
     heads.appendChild(cell);
+    // phones: one full-width sort button; its menu holds every order and the return period
+    var ms = document.createElement('div');
+    ms.className = 'cc-msort';
+    var mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = 'cc-msort-btn';
+    mb.setAttribute('aria-haspopup', 'true');
+    mb.setAttribute('aria-expanded', mMenuOpen ? 'true' : 'false');
+    var short = state.sortBy === 'name' ? (state.sortDir === 'asc' ? 'Fund, A to Z' : 'Fund, Z to A')
+      : state.sortBy === 'fee' ? 'Fee, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first')
+      : state.period + '-yr return, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first');
+    mb.innerHTML = '<span class="cc-msort-k">Sort</span><span class="cc-msort-v">' + short + '</span>' +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    mb.onclick = function (e) { e.stopPropagation(); mMenuOpen = !mMenuOpen; render(); };
+    ms.appendChild(mb);
+    var mm = document.createElement('div');
+    mm.className = 'cc-msort-menu' + (mMenuOpen ? ' cc-msort-open' : '');
+    function mhead(t) { var h = document.createElement('p'); h.className = 'cc-msort-h'; h.textContent = t; mm.appendChild(h); }
+    function mopt(label, on, fn, cls) {
+      var o = document.createElement('button');
+      o.type = 'button';
+      o.className = 'ret-opt' + (on ? ' ret-opt-on' : '') + (cls ? ' ' + cls : '');
+      o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      o.textContent = label;
+      o.onclick = function (e) { e.stopPropagation(); fn(); mMenuOpen = false; render(); };
+      return o;
+    }
+    mhead('Sort by');
+    [['ret', 'desc', 'Return, highest first'], ['ret', 'asc', 'Return, lowest first'], ['fee', 'asc', 'Fee, lowest first'],
+     ['fee', 'desc', 'Fee, highest first'], ['name', 'asc', 'Fund, A to Z'], ['name', 'desc', 'Fund, Z to A']].forEach(function (o) {
+      mm.appendChild(mopt(o[2], state.sortBy === o[0] && state.sortDir === o[1], function () { state.sortBy = o[0]; state.sortDir = o[1]; }));
+    });
+    mhead('Return period');
+    var pg = document.createElement('div'); pg.className = 'cc-msort-periods';
+    PERIODS.forEach(function (p) {
+      pg.appendChild(mopt(p + ' years', state.period === p, function () { state.period = p; }, 'cc-msort-p'));
+    });
+    mm.appendChild(pg);
+    ms.appendChild(mm);
+    heads.appendChild(ms);
     var list = document.getElementById('cc-list');
     list.innerHTML = '';
     funds.forEach(function (f) {
@@ -304,8 +344,9 @@
   if (q) q.addEventListener('input', function () { if (view === 'funds') render(); });
   document.addEventListener('click', function (e) {
     if (menuOpen && !(e.target.closest && e.target.closest('.cc-ret-cell'))) { menuOpen = false; render(); }
+    if (mMenuOpen && !(e.target.closest && e.target.closest('.cc-msort'))) { mMenuOpen = false; render(); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) { menuOpen = false; render(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (menuOpen || mMenuOpen)) { menuOpen = mMenuOpen = false; render(); } });
   render();
 })();
 </script>
