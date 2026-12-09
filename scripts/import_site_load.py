@@ -47,6 +47,11 @@ def band_label(v):
     return m.get(v)
 
 
+ACCOUNTING_LINE = re.compile(
+    r'\b(receivables?|debtors?|creditors?|payables?|unsettled trades?|'
+    r'outstanding settlements?|settlement receipts?|net current assets?|'
+    r'accrued|accruals?|prepayments?)\b', re.I)
+
 def no_emdash(t):
     """Site-wide copy rule: no em dashes. Split into sentences instead."""
     import re as _re
@@ -180,6 +185,8 @@ for r in rows:
         'risk': (int(risk) if risk.isdigit() else None),
         'restricted': sslug in restricted_slugs,
         'status': 'open',
+        # ordering key for the partner-fund cards only; never shown
+        'score': num(r.get('bettersaver_score')),
     }
     if partners_cfg is not None:
         f['pays_fee'] = (scheme.lower() in paying
@@ -237,8 +244,10 @@ for r in rows:
         pc = num(r.get(f'holding{i}_pct'))
         nm = ' '.join(nm.split())
         # zero or negative lines are accounting entries (Admin Fees, Creditors,
-        # Net Current Assets, prepaid applications), not investments
-        if nm and pc is not None and pc > 0:
+        # Net Current Assets, prepaid applications), not investments; and named
+        # accounting lines drop out too (Joe's 8 Dec data rule, dev notes 9 Dec).
+        # Bank and cash accounts, cash funds and futures/derivatives stay in.
+        if nm and pc is not None and pc > 0 and not ACCOUNTING_LINE.search(nm):
             holdings.append({'name': nm.title() if nm.isupper() else nm, 'pct': pc})
     detail['holdings'] = holdings
     eth = {}
@@ -418,11 +427,20 @@ for s in out_schemes:
                     if (v := (first.get(f'provider_positive_{i}') or '').strip())]
     s['sw_warn'] = [norm_bullet(v) for i in (1, 2, 3)
                     if (v := (first.get(f'provider_negative_{i}') or '').strip())]
+    # public pages are information only (9 Dec): no line about a list, rating
+    # or recommendation
+    LISTY = re.compile(r'\b(our list|our recommended list|recommend\w*|rated|rating score|criteria|make[s]? our)\b', re.I)
+    s['sw_good'] = [g for g in s['sw_good'] if not LISTY.search(g) or 'sustainability rating' in g]
+    s['sw_warn'] = [w for w in s['sw_warn'] if not LISTY.search(w) or 'sustainability rating' in w]
     # a metric appears on one side only: drop the weaker complementary perf claim
     if any('five-year record trail' in w for w in s['sw_warn']):
         s['sw_good'] = [g for g in s['sw_good'] if 'five-year record beat' not in g]
 
-# --- fund pages: similar funds (same category, closest size, distinct schemes) ---
+# --- fund pages: other funds from BetterSaver partners (dev notes 9 Dec) ---
+# Same category, partner funds only (pays_fee, from partners.json), not the fund
+# itself, ordered by bettersaver_score high to low (ties: lower fee), top 3.
+# None qualify (e.g. Other): the section is hidden. Other has no category to
+# match, so it never gets picks.
 prov_by_slug = {s['scheme_slug']: s['provider_name'] for s in out_schemes}
 seen_paths = set()
 for f in funds:
@@ -434,25 +452,16 @@ for f in funds:
     f['detail']['similar'] = []
     if f['risk_type'] == 'other':
         continue
-    own_v = f['detail']['value_nzd'] or 0.0
     cands = [g for g in funds
-             if g['risk_type'] == f['risk_type'] and g['scheme_slug'] != f['scheme_slug']
-             and not g['restricted'] and g['detail']['value_nzd']]
-    cands.sort(key=lambda g: abs(g['detail']['value_nzd'] - own_v))
-    picked, used = [], set()
-    for g in cands:
-        if g['scheme_slug'] in used:
-            continue
-        used.add(g['scheme_slug'])
-        picked.append({
-            'scheme_slug': g['scheme_slug'], 'fund_slug': g['fund_slug'],
-            'title': f"{prov_by_slug[g['scheme_slug']]} {g['fund_label']}",
-            'fee_pct': g['fee_pct'], 'ret5_pct': g['ret5_pct'],
-            'listed': g['public_rating'] == 'recommended',
-        })
-        if len(picked) == 3:
-            break
-    f['detail']['similar'] = picked
+             if g['risk_type'] == f['risk_type'] and g is not f and g.get('pays_fee')
+             and not g['restricted'] and g['status'] == 'open']
+    cands.sort(key=lambda g: (-(g.get('score') if g.get('score') is not None else -1e9),
+                              g['fee_pct'] if g['fee_pct'] is not None else 99))
+    f['detail']['similar'] = [{
+        'scheme_slug': g['scheme_slug'], 'fund_slug': g['fund_slug'],
+        'title': f"{prov_by_slug[g['scheme_slug']]} {g['fund_label']}",
+        'fee_pct': g['fee_pct'], 'ret5_pct': g['ret5_pct'],
+    } for g in cands[:3]]
 
 # consider: partner schemes, ranked by recommendation rate then size
 partners = [s for s in out_schemes if s['partnered']]

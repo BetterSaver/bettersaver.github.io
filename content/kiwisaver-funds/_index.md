@@ -1,5 +1,5 @@
 ---
-title: "KiwiSaver funds: every provider rated | BetterSaver"
-description: "Every KiwiSaver provider rated on the same tests. Open any scheme to see its funds, fees and which ones currently make our list. Free to browse, no sign-up."
+title: "KiwiSaver funds: compare every provider | BetterSaver"
+description: "Every KiwiSaver provider compared on the same measures. Open any scheme to see its funds, fees, returns and how each fund compares with its category."
 url: /kiwisaver-funds/
 ---

@@ -103,12 +103,11 @@ for r in rows:
     if 'noindex' not in raw.split('</head>')[0]:
         err(rel, 'no noindex meta')
 
-    # verdict label
-    rec = r['bettersaver_rating'].strip() == 'Recommended'
-    want = 'Makes our list' if rec else ('Not rated' if other else "Doesn't currently make our list")
-    if want not in text: err(rel, f'verdict label missing: {want}')
-    for bad in ('>Recommended<', '>Not recommended<', 'Not currently recommended'):
-        if bad in page: err(rel, f'stale label: {bad}')
+    # information only (9 Dec): no verdict, list, rating or review wording
+    for bad in ('our list', 'Makes our list', 'make our list', 'Not rated', 'Recommended<', 'recommended list',
+                'reviewed by', 'Reviewed ', 'How we rate', 'How we review', 'rated on', 'our criteria',
+                'Last reviewed', 'Next review', 'fund review'):
+        if bad.lower() in text.lower(): err(rel, f'verdict wording on page: {bad}')
 
     # lede
     fee = num(r['fee_pct'])
@@ -213,7 +212,9 @@ for r in rows:
     holds = []
     for i in range(1, 11):
         nm = ' '.join((r[f'holding{i}_name'] or '').split()); pc = num(r[f'holding{i}_pct'])
-        if nm and pc is not None and pc > 0:
+        if nm and pc is not None and pc > 0 and not re.search(
+                r'\b(receivables?|debtors?|creditors?|payables?|unsettled trades?|outstanding settlements?|'
+                r'settlement receipts?|net current assets?|accrued|accruals?|prepayments?)\b', nm, re.I):
             holds.append(((nm.title() if nm.isupper() else nm), pc))
     holds = holds[:5]
     if holds:
@@ -270,9 +271,12 @@ for r in rows:
         if f"Ready to switch to the {prov}" not in text: err(rel, 'switch card heading missing')
     if 'Not sure this is the right fund?' not in text: err(rel, 'quiz CTA not retitled')
     pays = scheme in paying and f"{scheme} / {r['fund_name'].strip()}".lower() not in not_paying
-    if pays and f"{prov} pays us a fee if you switch to this fund." not in text: err(rel, 'disclosure wrong (should say pays)')
-    if not pays and f"{prov} doesn't pay us a fee when you switch to this fund." not in text: err(rel, 'disclosure wrong (should say does not pay)')
-    if f"Your fees with {prov} are the same whether you switch through BetterSaver or go direct." not in text:
+    # disclosure is partner-only (9 Dec): the line for paying funds, nothing at all otherwise
+    shows = sslug not in restricted and pays
+    if shows and f"{prov} pays us a fee if you switch." not in text: err(rel, 'disclosure missing (fund pays)')
+    if not shows and 'pays us a fee if you switch' in text: err(rel, 'disclosure shown on a non-paying fund')
+    if "doesn't pay us a fee" in text: err(rel, 'stale non-partner disclosure line')
+    if shows and f"Your fees with {prov} are the same whether you switch through BetterSaver or go direct." not in text:
         err(rel, 'disclosure fees sentence missing')
 
     # copy rules

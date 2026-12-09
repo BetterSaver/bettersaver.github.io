@@ -7,15 +7,29 @@
   {{ $scheme := . }}
   {{/* SEO: title per the dev notes; "| BetterSaver" only while the total stays under 60 chars.
        Meta description is generated with real figures (135-155 chars). */}}
-  {{ $title := printf "%s: Funds, Fees & Review" .scheme_name }}
+  {{ $title := printf "%s: Funds, Fees & Returns" .scheme_name }}
   {{ if lt (add (len $title) 14) 60 }}{{ $title = printf "%s | BetterSaver" $title }}{{ end }}
   {{ $desc := "" }}
-  {{ $N := int .fund_count }}{{ $R := int .rec_count }}
-  {{ if eq $N 1 }}
-    {{ $state := cond (gt $R 0) "makes" "doesn't currently make" }}
-    {{ $desc = printf "%s's only KiwiSaver fund %s our list. Its fee and five-year return are compared against the category average." .provider_name $state }}
-  {{ else }}
-    {{ $desc = printf "%d of %s's %d KiwiSaver funds make our list. Fees average %.2f%%, with five-year returns compared against category averages." $R .provider_name $N (float .avg_fee_pct) }}
+  {{/* Information only (9 Dec): facts and category comparisons, no list wording */}}
+  {{ $N := int .fund_count }}
+  {{ $sl := .scheme_slug }}{{ $cmp := 0 }}{{ $above := 0 }}
+  {{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $sl) (eq .status "open") }}{{ $fd := . }}
+    {{ range site.Data.finder.categories }}{{ if and (eq .risk_type $fd.risk_type) .group_avg_ret5 $fd.ret5_pct }}
+      {{ $cmp = add $cmp 1 }}{{ if gt $fd.ret5_pct .group_avg_ret5 }}{{ $above = add $above 1 }}{{ end }}
+    {{ end }}{{ end }}
+  {{ end }}{{ end }}
+  {{ $poss := cond (hasSuffix .provider_name "s") (printf "%s’" .provider_name) (printf "%s's" .provider_name) }}
+  {{ $lead := "" }}
+  {{ if eq $N 1 }}{{ $lead = printf "Compare %s only KiwiSaver fund: it charges %.2f%% a year" $poss (float .avg_fee_pct) }}
+  {{ else }}{{ $lead = printf "Compare %s %d KiwiSaver funds: fees average %.2f%% a year" $poss $N (float .avg_fee_pct) }}{{ end }}
+  {{ $perf := "." }}
+  {{ if eq $cmp 1 }}{{ $perf = printf ", and it has %s its category average after fees over five years." (cond (eq $above 1) "beaten" "trailed") }}
+  {{ else if gt $cmp 1 }}{{ $perf = printf ", and %d of %d comparable funds beat their category averages over five years." $above $cmp }}{{ end }}
+  {{ $desc = printf "%s%s" $lead $perf }}
+  {{/* longest closing phrase that keeps it within 155 characters */}}
+  {{ if eq $perf "." }}{{ $perf = ". Free to browse, no sign-up." }}{{ end }}
+  {{ range slice " See returns, holdings and ethical exposures." " See returns, holdings and ethics." " See returns and holdings." " See holdings." }}
+    {{ if and (eq (len $desc) (len (printf "%s%s" $lead $perf))) (le (add (len $desc) (len .)) 155) }}{{ $desc = printf "%s%s" $desc . }}{{ end }}
   {{ end }}
   {{ $page := dict
     "path" .scheme_slug
@@ -37,11 +51,11 @@
     {{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
     {{ $prov := $scheme.provider_name }}
     {{ $full := printf "%s %s" $prov $f.fund_label }}
-    {{/* Title: "[Provider] KiwiSaver [Fund]: Fees, Returns & Review"; don't double up
+    {{/* Title: "[Provider] KiwiSaver [Fund]: Fees, Returns & Holdings"; don't double up
          "KiwiSaver" for funds named after their scheme. */}}
     {{ $base := printf "%s KiwiSaver %s" $prov $f.fund_label }}
     {{ if strings.Contains $f.fund_label "KiwiSaver" }}{{ $base = $full }}{{ end }}
-    {{ $ftitle := printf "%s: Fees, Returns & Review" $base }}
+    {{ $ftitle := printf "%s: Fees, Returns & Holdings" $base }}
     {{ if lt (add (len $ftitle) 14) 60 }}{{ $ftitle = printf "%s | BetterSaver" $ftitle }}{{ end }}
     {{ $isOther := eq $f.risk_type "other" }}
     {{ $catWord := lower $cat.label }}
@@ -49,11 +63,11 @@
     {{ $fdesc := "" }}
     {{ $feeTxt := printf "%.2f%%" $f.fee_pct }}
     {{ if $isOther }}
-      {{ $fdesc = printf "The %s charges %s a year. See its returns, top holdings and ethical exposures, and how to switch, reviewed by our licensed advice team." $full $feeTxt }}
+      {{ $fdesc = printf "The %s charges %s a year. See its returns, top holdings and ethical exposures, and how to switch to it today." $full $feeTxt }}
     {{ else if ne $f.ret5_pct nil }}
-      {{ $fdesc = printf "The %s charges %s a year and returned %.2f%% p.a. over 5 years. See holdings, ethical exposures and how it ranks against %d %s funds." $full $feeTxt $f.ret5_pct $N $catWord }}
+      {{ $fdesc = printf "The %s charges %s a year and returned %.2f%% p.a. over 5 years. See holdings, ethical exposures and how it compares with %d %s funds." $full $feeTxt $f.ret5_pct $N $catWord }}
     {{ else }}
-      {{ $fdesc = printf "The %s charges %s a year. See its holdings and ethical exposures, and how it ranks against %d %s funds." $full $feeTxt $N $catWord }}
+      {{ $fdesc = printf "The %s charges %s a year. See its holdings and ethical exposures, and how it compares with %d %s funds." $full $feeTxt $N $catWord }}
     {{ end }}
     {{ $fpage := dict
       "path" (printf "%s/%s" $scheme.scheme_slug $f.fund_slug)
