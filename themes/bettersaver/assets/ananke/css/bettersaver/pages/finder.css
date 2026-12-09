@@ -1079,3 +1079,23 @@ a.side-card{min-height:72px}
 .scheme-funds summary.fgroup-head .fg-col-ret{grid-column:3;position:relative}
 .finder-scope .scheme-funds summary.fgroup-head .ret-head-btn{min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text-muted);font:inherit;letter-spacing:inherit;text-transform:inherit}
 }
+
+/* ===== 9 Dec: facts strip on phones is one compact card, a row per fact
+   (icon + label left, value right), so it stays short even with large
+   phone text. Tiles from 561px up, as before. ===== */
+.facts-strip{grid-template-columns:minmax(0,1fr);gap:0;padding:2px 16px;background:#fff;border-radius:16px;box-shadow:0 8px 32px -10px rgba(36,46,84,.22),inset 0 0 0 1px var(--border-soft)}
+.facts-strip .fact{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:10px 0;background:none;box-shadow:none;border-radius:0}
+.facts-strip .fact+.fact{box-shadow:inset 0 1px 0 var(--border-soft)}
+.facts-strip .fact-ico{grid-column:1;grid-row:1/span 2;align-self:center}
+.facts-strip .fact-label{grid-column:2;grid-row:1;min-width:0}
+.facts-strip .fact-value{grid-column:3;grid-row:1;text-align:right;font-size:19px;white-space:nowrap}
+.facts-strip .fact-note{grid-column:2/span 2;grid-row:2;text-align:right}
+@media(min-width:561px){
+.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;background:none;border-radius:0;box-shadow:none}
+.facts-strip .fact-ico,.facts-strip .fact-label,.facts-strip .fact-value,.facts-strip .fact-note{grid-column:auto;grid-row:auto}
+.facts-strip .fact-note{text-align:left}
+.facts-strip .fact,.facts-strip .fact+.fact{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px;background:#fff;border-radius:10px;box-shadow:0 8px 32px -10px rgba(36,46,84,.22),inset 0 0 0 1px var(--border-soft)}
+.facts-strip .fact-label{flex:0 1 auto}
+.facts-strip .fact-value{margin-left:0;text-align:left;font-size:23px;white-space:normal}
+}
+@media(min-width:861px){.facts-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
