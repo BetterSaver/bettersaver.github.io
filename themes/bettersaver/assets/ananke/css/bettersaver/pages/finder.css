@@ -1300,3 +1300,15 @@ details.sec-card[open] .sec-chev{transform:rotate(180deg)}
 .finder-scope .dollar-line+.how-worked{margin-top:6px}
 .prov-stat .yes-tick{display:inline-flex;align-items:center;gap:6px}
 .fee-grid .vs-avg{white-space:normal}
+/* Funds view on desktop (10 Dec): compact table rows, numbers easier to scan */
+@media(min-width:721px){
+.finder-scope #cc-list>a.fx-row.fxf-grid{min-height:0;padding:13px 22px;grid-template-columns:minmax(0,1fr)110px 130px 24px;column-gap:16px;transition:background .12s}
+.finder-scope #cc-tablewrap .fx-thead.fxf-grid{grid-template-columns:minmax(0,1fr)110px 130px 24px;column-gap:16px;padding:12px 22px 10px;background:#F7F8FB}
+
+.finder-scope #cc-list>a.fx-row.fxf-grid:hover{background:#F2EEFF}
+.finder-scope #cc-list>a.fx-row.fxf-grid .fx-fundname{font-size:15px}
+.finder-scope #cc-list>a.fx-row.fxf-grid .fx-cell-num{font-size:15px;font-variant-numeric:tabular-nums}
+}
+@media(min-width:721px){
+.finder-scope #cc-tablewrap .fx-thead.fxf-grid .fx-sorth-num,.finder-scope #cc-tablewrap .fx-thead.fxf-grid .cc-ret-cell{justify-content:flex-end;justify-self:end;text-align:right}
+}
