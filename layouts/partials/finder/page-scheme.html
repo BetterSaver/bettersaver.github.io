@@ -96,12 +96,6 @@
 {{ $has3 := false }}{{ $has7 := false }}{{ $has10 := false }}
 {{ range $funds }}{{ if .ret3_pct }}{{ $has3 = true }}{{ end }}{{ if .ret7_pct }}{{ $has7 = true }}{{ end }}{{ if .ret10_pct }}{{ $has10 = true }}{{ end }}{{ end }}
 {{ $periods := slice }}{{ if $has3 }}{{ $periods = $periods | append "3" }}{{ end }}{{ $periods = $periods | append "5" }}{{ if $has7 }}{{ $periods = $periods | append "7" }}{{ end }}{{ if $has10 }}{{ $periods = $periods | append "10" }}{{ end }}
-{{ if gt (len $periods) 1 }}
-<div class="ret-mob" role="group" aria-label="Return period">
-<span class="ret-mob-lab">Returns over</span>
-{{ range $periods }}<button type="button" class="ret-mob-pill{{ if eq . "5" }} ret-mob-on{{ end }}" data-period="{{ . }}">{{ . }} yr</button>{{ end }}
-</div>
-{{ end }}
 <div class="ftable-head">
 <span aria-hidden="true">Fund</span><span aria-hidden="true">Our rating</span><span aria-hidden="true">Why</span><span class="num" aria-hidden="true">Fee</span><span class="num ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn" id="rp-btn" aria-haspopup="true"><span id="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ret-menu" id="rp-menu">{{ range $periods }}<button type="button" class="ret-opt{{ if eq . "5" }} ret-opt-on{{ end }}" data-period="{{ . }}">{{ . }}-yr return</button>{{ end }}</span>{{ else }}5-yr return{{ end }}</span>
 </div>

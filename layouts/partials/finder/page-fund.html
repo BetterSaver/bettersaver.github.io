@@ -322,4 +322,8 @@
 </div>
 
 <p class="page-disclaimer">{{ $g.fsp_line }}</p>
+{{- /* Phones only: sticky Switch bar, CSS-only fade-in after ~360px of scroll (9 Dec mobile pass). */ -}}
+{{ if not $f.restricted }}
+<div class="sticky-switch"><a class="btn-switch btn-switch-lg" href="#switch" data-switch-fund="{{ $f.fund_slug }}">Switch to this fund</a></div>
+{{ end }}
 </article>

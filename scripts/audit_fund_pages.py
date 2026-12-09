@@ -266,7 +266,7 @@ for r in rows:
         if 'data-switch-fund' in raw: err(rel, 'switch button on restricted scheme')
     else:
         if 'Use the Switch to this fund button on this page' not in text: err(rel, 'switch FAQ missing')
-        if len(re.findall(r'data-switch-fund="?' + re.escape(fslug) + r'(?=["\s>])', raw)) != 2: err(rel, 'hero button / switch card missing')
+        if len(re.findall(r'data-switch-fund="?' + re.escape(fslug) + r'(?=["\s>])', raw)) != 3: err(rel, 'hero button / switch card / sticky bar missing')
         if f"Ready to switch to the {prov}" not in text: err(rel, 'switch card heading missing')
     if 'Not sure this is the right fund?' not in text: err(rel, 'quiz CTA not retitled')
     pays = scheme in paying and f"{scheme} / {r['fund_name'].strip()}".lower() not in not_paying
