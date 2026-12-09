@@ -1026,6 +1026,8 @@ a.side-card{min-height:72px}
 .scheme-funds .frow{grid-template-areas:"name name" "fee ret" "sw sw"}
 @media(min-width:721px){
 .scheme-funds .ftable-head,.scheme-funds .frow{grid-template-columns:minmax(0,1fr) 88px 124px 88px;grid-template-areas:none}
+/* line the headings up with the figures: rows sit 32px in (group card padding + row padding) */
+.scheme-funds .ftable-head{padding-left:32px;padding-right:32px}
 .scheme-funds .frow .frow-name{grid-area:auto;grid-column:1;grid-row:1}
 .scheme-funds .frow .frow-fee{grid-area:auto;grid-column:2;grid-row:1}
 .scheme-funds .frow .frow-ret{grid-area:auto;grid-column:3;grid-row:1}
