@@ -651,3 +651,35 @@ a.frow-name:hover{color:var(--bs-purple-contrast)}
    link was still white from the old dark hero */
 .fx-sub .fx-sub-link{color:var(--bs-happy-blue)}
 .fx-sub .fx-sub-link:hover{color:var(--bs-purple-contrast)}
+
+/* ---- index: Providers | Funds view (dev notes 9 Dec). Providers list is
+   Scheme + Funds only; the Funds view is controls + a sortable list (the bar
+   chart was removed). ---- */
+.fxs-grid{grid-template-columns:minmax(0,1fr)70px 28px}
+.fxf-grid{grid-template-columns:minmax(0,1fr)90px 110px 28px}
+.fxf-grid>.fx-sorth-num,.fxf-grid>.fx-cell-num{justify-content:flex-end;text-align:right}
+.fx-viewtoggle{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-muted);align-self:flex-start}
+.fx-vt{border:0;cursor:pointer;height:38px;padding:0 24px;border-radius:999px;background:transparent;font:600 14px/1 var(--font-sans);color:var(--bs-navy)}
+.fx-vt-on{background:var(--bs-navy);color:#fff}
+.fx-vt:focus-visible,.fx-type:focus-visible{outline:2px solid var(--bs-purple);outline-offset:2px}
+.fxview[hidden],#finder[hidden]{display:none!important}
+.fx-type-on{background:var(--bs-navy);color:#fff;box-shadow:none}
+.fx-sorth{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.fx-sorth:hover,.fx-sorth-on{color:var(--bs-navy)}
+.fx-sorth:focus-visible{outline:2px solid var(--bs-purple);outline-offset:3px;border-radius:4px}
+.fx-sortarrow{font-size:11px;line-height:1;opacity:.45}
+.fx-sorth-on .fx-sortarrow{opacity:1;color:var(--bs-purple-contrast)}
+.chart-sec{margin-top:clamp(28px,4vw,44px)}
+.chart-h{margin:0 0 6px;font:clamp(24px,3vw,32px)/1.2 var(--font-display);color:var(--bs-navy);letter-spacing:-.02em}
+.chart-h em{font-style:normal;color:var(--bs-purple-contrast)}
+.chart-sub{margin:0 0 14px;font:15px/1.5 var(--font-sans);color:var(--text-muted);max-width:680px}
+.chart-card{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(36,46,84,.06),inset 0 0 0 1px var(--border-soft);padding:clamp(16px,3vw,24px)}
+.chart-controls{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
+.cc-fine{margin:0;font-size:12px}
+@media(max-width:720px){.fxs-grid{grid-template-columns:minmax(0,1fr)44px 20px}.fxf-grid{grid-template-columns:minmax(0,1fr)62px 70px 16px}.fx-vt{padding:0 18px}}
+/* the two- and three-column lists fit a phone: no sideways-scrolling table */
+.fx-table.fx-stable{min-width:0}
+.fxf-grid .fx-fundname{color:var(--bs-navy)}
+.fxf-grid.fx-row:hover .fx-fundname{color:var(--bs-purple-contrast)}
+.fx-sorth{white-space:nowrap}
+@media(max-width:720px){.fxf-grid{grid-template-columns:minmax(0,1fr)56px 82px 12px;column-gap:10px;padding-left:16px;padding-right:12px}.fxf-grid .fx-sorth{font-size:12px}}

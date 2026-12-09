@@ -73,11 +73,15 @@ paying = {x.strip().lower() for x in (partners_cfg or {}).get('schemes', [])}
 # funds inside a paying scheme that don't pay us, as "Scheme name / fund name"
 not_paying = {x.strip().lower() for x in (partners_cfg or {}).get('funds_that_do_not_pay', [])}
 
-about_by_scheme = {}
+about_by_scheme, started_by_scheme = {}, {}
 if PAGE_SCHEMES_PATH:
     for r in csv.DictReader(open(PAGE_SCHEMES_PATH, newline='', encoding='utf-8-sig')):
+        key = r['scheme_name'].strip().lower()
         if (r.get('about') or '').strip():
-            about_by_scheme[r['scheme_name'].strip().lower()] = r['about'].strip()
+            about_by_scheme[key] = r['about'].strip()
+        # earliest fund start date in the scheme, from Disclose (closed funds included)
+        if (r.get('started_year') or '').strip().isdigit():
+            started_by_scheme[key] = r['started_year'].strip()
 
 # --- categories ---
 cats = []
@@ -347,6 +351,8 @@ for s in out_schemes:
     s['sus_above'] = sum(1 for v in sus_rated if market_sus_mean is not None and v > market_sus_mean)
     # optional provider fact columns, pass through when the CSV gains them
     first = sub[0] if sub else {}
+    if s['scheme_name'].strip().lower() in started_by_scheme:
+        s['provider_started'] = started_by_scheme[s['scheme_name'].strip().lower()]
     for col, key in (('provider_started', 'provider_started'), ('provider_nz_owned', 'nz_owned')):
         v = (first.get(col) or '').strip()
         if v:
@@ -478,6 +484,9 @@ json.dump(cats, open(os.path.join(OUT, 'categories.json'), 'w'), indent=1)
 review_path = os.path.join(OUT, 'review.json')
 review = json.load(open(review_path)) if os.path.exists(review_path) else {}
 review['data_as_at'] = AS_AT
+# dataset version for fine print ("Data: BetterSaver dataset v78.20"), from the file name
+_m = re.search(r'_v(\d+(?:\.\d+)*)_site_load', os.path.basename(CSV_PATH))
+if _m: review['dataset_version'] = 'v' + _m.group(1)
 json.dump(review, open(review_path, 'w'), indent=1)
 
 rec_n = sum(1 for f in funds if f['public_rating'] == 'recommended')

@@ -10,6 +10,10 @@
 
 {{ define "main" }}
 {{ $g := .Site.Params.finder }}
+{{- /* The Funds view ships with the fund pages (January). Same switch as the
+     scheme-page fund links: on for staging/previews, off on the live site
+     until params.finder.fund_links_live = true. */ -}}
+{{ $fundsOn := partial "finder/fund-links-on.html" . }}
 {{ $schemes := slice }}
 {{ range hugo.Data.finder.schemes }}{{ if eq .status "open" }}{{ $schemes = $schemes | append . }}{{ end }}{{ end }}
 <div class="finder-scope">
@@ -40,12 +44,16 @@
 
 <section class="fx-wrap fx-filterwrap js-on">
 <div class="fx-filtercard">
+{{ if $fundsOn }}
+<div class="fx-viewtoggle" role="tablist" aria-label="Browse by">
+<button type="button" class="fx-vt fx-vt-on" role="tab" aria-selected="true" data-view="providers">Providers</button>
+<button type="button" class="fx-vt" role="tab" aria-selected="false" data-view="funds">Funds</button>
+</div>
+{{ end }}
 <label class="fx-search">
 <span class="search-ico">{{ partial "finder/icon.html" (dict "name" "search" "size" 18) }}</span>
-<input type="search" id="fx-q" placeholder="Search by scheme or provider, e.g. Milford" aria-label="Search">
+<input type="search" id="fx-q" placeholder="{{ if $fundsOn }}Search by fund or provider, e.g. Milford{{ else }}Search by scheme or provider, e.g. Milford{{ end }}" aria-label="Search">
 </label>
-<div class="fx-filterrow">
-</div>
 </div>
 </section>
 
@@ -58,39 +66,27 @@
 </div>
 <p class="fx-hint">Tap a column heading to sort &middot; open a scheme for its funds</p>
 </div>
-<p class="fx-legend">A provider runs a scheme, and the scheme holds its funds; each page covers one scheme. On our list counts the funds that currently pass <a href="{{ $g.how_we_rate_url }}">our tests</a>. Avg fee is the straight average across the scheme’s funds. “Restricted” schemes are only open to certain groups, like one employer’s staff.</p>
+<p class="fx-legend">A provider runs a scheme, and the scheme holds its funds; each page covers one scheme. &ldquo;Restricted&rdquo; schemes are only open to certain groups, like one employer&rsquo;s staff.</p>
 <div class="fx-tablewrap">
 <div class="fx-table fx-stable" id="fxs-rows">
 <div class="fx-thead fxs-grid">
 <button type="button" class="fx-th fx-sort" data-ssort="name" data-state="asc">Scheme <i class="fx-arrow"></i></button>
-<button type="button" class="fx-th fx-sort" data-ssort="funds" data-state="">Funds <i class="fx-arrow"></i></button>
-<button type="button" class="fx-th fx-sort" data-ssort="rec" data-state="">On our list <i class="fx-arrow"></i></button>
-<button type="button" class="fx-th fx-sort" data-ssort="avgfee" data-state="">Avg fee <i class="fx-arrow"></i></button>
-<button type="button" class="fx-th fx-sort" data-ssort="members" data-state="">Members <i class="fx-arrow"></i></button>
+<span class="fx-th">Funds</span>
 <span></span>
 </div>
 {{ range sort $schemes "scheme_name" "asc" }}
 {{ $s := . }}
-{{ $n := 0 }}{{ $rec := 0 }}{{ $feeSum := 0.0 }}
+{{ $n := 0 }}
 {{ range hugo.Data.finder.funds }}{{ if and (eq .scheme_slug $s.scheme_slug) (eq .status "open") }}
 {{ $n = add $n 1 }}
-{{ if eq .public_rating "recommended" }}{{ $rec = add $rec 1 }}{{ end }}
-{{ $feeSum = add $feeSum .fee_pct }}
 {{ end }}{{ end }}
-{{ $avgfee := cond (gt $n 0) (div $feeSum (float $n)) 0.0 }}
-<a class="fx-row fxs-grid fxs-row" href="/kiwisaver-funds/{{ $s.scheme_slug }}/" data-name="{{ lower $s.scheme_name }}" data-members="{{ $s.members }}" data-funds="{{ $n }}" data-rec="{{ $rec }}" data-avgfee="{{ printf "%.3f" $avgfee }}">
+{{- /* data-nz / data-default kept on rows in case the filters return (30 Nov). */ -}}
+<a class="fx-row fxs-grid fxs-row" href="/kiwisaver-funds/{{ $s.scheme_slug }}/" data-name="{{ lower $s.scheme_name }} {{ lower $s.provider_name }}" data-funds="{{ $n }}" data-nz="{{ $s.nz_owned | default "" }}" data-default="{{ cond (eq $s.default_provider "yes") "yes" "no" }}">
 <span class="fx-fundid">
-<span class="fx-fundname">{{ $s.scheme_name }}{{ if $s.restricted }} <span class="fx-restpill">Restricted</span>{{ end }}</span>
+<span class="fx-fundname">{{ $s.scheme_name }}{{ if $s.restricted }} <span class="fx-restpill">Restricted</span>{{ end }}{{ if eq $s.default_provider "yes" }} <span class="fx-restpill">Default provider</span>{{ end }}</span>
 <span class="fx-fundsub">{{ $s.provider_name }}</span>
 </span>
 <span class="fx-cell-num">{{ $n }}</span>
-{{ if gt $rec 0 }}
-<span class="fx-cell-num">{{ $rec }} of {{ $n }}</span>
-{{ else }}
-<span class="fx-cell-num fx-na">None</span>
-{{ end }}
-<span class="fx-cell-num">{{ printf "%.2f%%" $avgfee }}</span>
-<span class="fx-cell-num">{{ lang.FormatNumberCustom 0 $s.members }}</span>
 <span class="row-chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 18) }}</span>
 </a>
 {{ end }}
@@ -102,6 +98,159 @@
 </div>
 </div>
 </section>
+
+{{ if $fundsOn }}
+{{- /* FUNDS VIEW (dev notes 9 Dec): controls card + sortable fund list. The bar
+     chart was removed; do not build it. Data generated here from the live
+     dataset, never hand-maintained: categories Aggressive to Defensive only
+     (Other excluded), labels = short provider name + fund name, rows link to
+     the fund pages. Every figure is after fees. */ -}}
+{{ $fdata := dict }}
+{{ range $c := slice "Defensive" "Conservative" "Balanced" "Growth" "Aggressive" }}
+  {{ $rows := slice }}
+  {{ range hugo.Data.finder.funds }}
+    {{ if and (eq .status "open") (eq .risk_type (lower $c)) }}
+      {{ $f := . }}
+      {{ $prov := "" }}{{ range hugo.Data.finder.schemes }}{{ if eq .scheme_slug $f.scheme_slug }}{{ $prov = .provider_name }}{{ end }}{{ end }}
+      {{ $r := dict }}
+      {{ with $f.ret3_pct }}{{ $r = merge $r (dict "3" .) }}{{ end }}
+      {{ with $f.ret5_pct }}{{ $r = merge $r (dict "5" .) }}{{ end }}
+      {{ with $f.ret7_pct }}{{ $r = merge $r (dict "7" .) }}{{ end }}
+      {{ with $f.ret10_pct }}{{ $r = merge $r (dict "10" .) }}{{ end }}
+      {{ $rows = $rows | append (dict "name" (printf "%s %s" $prov (or $f.fund_name $f.fund_label)) "url" (printf "/kiwisaver-funds/%s/%s/" $f.scheme_slug $f.fund_slug) "fee" $f.fee_pct "r" $r) }}
+    {{ end }}
+  {{ end }}
+  {{ $fdata = merge $fdata (dict $c $rows) }}
+{{ end }}
+<div class="fxview" id="fxv-funds" hidden>
+<section class="fx-wrap chart-sec">
+<h2 class="chart-h">Every fund&rsquo;s return. <em>And the fee that comes out of it.</em></h2>
+<p class="chart-sub">Pick a risk level and a return period, then sort the list by fund, fee or return.</p>
+<div class="chart-card">
+<div class="chart-controls">
+<div class="fx-typepills" id="cc-cats" role="group" aria-label="Risk level"></div>
+<div class="fx-typepills" id="cc-periods" role="group" aria-label="Return period"></div>
+</div>
+<p class="fx-count cc-fine">Returns are annualised, after fees and before tax. Past performance isn&rsquo;t a reliable indicator of future returns. Data: BetterSaver dataset {{ hugo.Data.finder.review.dataset_version | default "" }}, as at {{ dateFormat "2 January 2006" hugo.Data.finder.review.data_as_at }}.</p>
+</div>
+</section>
+<section class="fx-wrap fx-list">
+<div class="fx-listhead">
+<div>
+<h2 class="fx-listtitle" id="cc-ltitle">Every growth fund</h2>
+<p class="fx-count" id="cc-lnote"></p>
+</div>
+</div>
+<div class="fx-tablewrap" id="cc-tablewrap">
+<div class="fx-table fx-stable">
+<div class="fx-thead fxf-grid"><span id="cc-heads" style="display:contents"></span><span></span></div>
+<div id="cc-list" style="display:contents"></div>
+</div>
+</div>
+<div class="fx-emptystate" id="cc-empty" hidden>
+<p class="fx-empty-h">No funds match that</p>
+<p class="fx-empty-sub">Try a shorter name, or another risk level.</p>
+</div>
+<p class="fx-count" style="margin-top:12px">Returns are yearly averages after fees. Green is above the average of the funds shown, orange at or below. Use the controls above to change the risk level and period.</p>
+</section>
+</div>
+<script type="application/json" id="cc-data">{{ $fdata | jsonify | safeJS }}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('cc-data').textContent);
+  var CATS = ['Defensive', 'Conservative', 'Balanced', 'Growth', 'Aggressive'];
+  // only periods some fund actually has (7 and 10 years arrived in v78.20)
+  var PERIODS = ['3', '5', '7', '10'].filter(function (p) {
+    return CATS.some(function (c) { return DATA[c].some(function (f) { return f.r[p] !== undefined; }); });
+  });
+  var state = { cat: 'Growth', period: '5', sortBy: 'ret', sortDir: 'desc' };
+  var q = document.getElementById('fx-q');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pills(el, items, key) {
+    el.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fx-type' + (state[key] === it.v ? ' fx-type-on' : '');
+      b.setAttribute('aria-pressed', state[key] === it.v ? 'true' : 'false');
+      b.textContent = it.n;
+      b.onclick = function () { state[key] = it.v; render(); };
+      el.appendChild(b);
+    });
+  }
+  function render() {
+    pills(document.getElementById('cc-cats'), CATS.map(function (c) { return { n: c, v: c }; }), 'cat');
+    pills(document.getElementById('cc-periods'), PERIODS.map(function (p) { return { n: p + ' years', v: p }; }), 'period');
+    var qv = (q && q.value || '').trim().toLowerCase();
+    var funds = DATA[state.cat].map(function (f) {
+      var net = f.r[state.period];
+      if (net === undefined || net === null) return null;
+      return { name: f.name, url: f.url, fee: f.fee, net: net };
+    }).filter(Boolean);
+    // average of the funds shown for this risk level and period, before search narrows the list
+    var avgNet = funds.length ? funds.reduce(function (s, f) { return s + f.net; }, 0) / funds.length : 0;
+    var cohort = funds.length;
+    if (qv) funds = funds.filter(function (f) { return f.name.toLowerCase().indexOf(qv) !== -1; });
+    funds.sort(function (a, b) {
+      var r = state.sortBy === 'name' ? a.name.localeCompare(b.name) : (state.sortBy === 'fee' ? a.fee - b.fee : a.net - b.net);
+      if (state.sortDir === 'desc') r = -r;
+      if (r === 0) r = a.name.localeCompare(b.name); // ties: fund name A to Z
+      return r;
+    });
+    var firstDir = { name: 'asc', fee: 'asc', ret: 'desc' };
+    var heads = document.getElementById('cc-heads');
+    heads.innerHTML = '';
+    [{ k: 'name', n: 'Fund' }, { k: 'fee', n: 'Fee' }, { k: 'ret', n: state.period + '-yr return' }].forEach(function (h) {
+      var on = state.sortBy === h.k;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fx-th fx-sorth' + (on ? ' fx-sorth-on' : '') + (h.k !== 'name' ? ' fx-sorth-num' : '');
+      b.setAttribute('aria-sort', on ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+      b.innerHTML = h.n + '<span class="fx-sortarrow" aria-hidden="true">' + (on ? (state.sortDir === 'asc' ? '\u2191' : '\u2193') : '\u2195') + '</span>';
+      b.onclick = function () {
+        if (on) { state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc'; }
+        else { state.sortBy = h.k; state.sortDir = firstDir[h.k]; }
+        render();
+      };
+      heads.appendChild(b);
+    });
+    var list = document.getElementById('cc-list');
+    list.innerHTML = '';
+    funds.forEach(function (f) {
+      var a = document.createElement('a');
+      a.className = 'fx-row fxf-grid fxs-row';
+      a.href = f.url;
+      a.innerHTML = '<span class="fx-fundid"><span class="fx-fundname">' + esc(f.name) + '</span></span>' +
+        '<span class="fx-cell-num">' + f.fee.toFixed(2) + '%</span>' +
+        '<span class="fx-cell-num ' + (f.net > avgNet ? 'val-good' : 'val-warn') + '" style="font-weight:600">' + f.net.toFixed(2) + '%</span>' +
+        '<span class="row-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>';
+      list.appendChild(a);
+    });
+    document.getElementById('cc-tablewrap').style.display = funds.length ? '' : 'none';
+    document.getElementById('cc-empty').hidden = funds.length > 0;
+    var sortLabel = state.sortBy === 'name' ? (state.sortDir === 'asc' ? 'name, A to Z' : 'name, Z to A')
+      : (state.sortBy === 'fee' ? 'fee, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first')
+      : state.period + '-year return, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first'));
+    document.getElementById('cc-ltitle').textContent = qv ? state.cat + ' funds matching \u201c' + qv + '\u201d' : 'Every ' + state.cat.toLowerCase() + ' fund';
+    document.getElementById('cc-lnote').textContent = (qv ? funds.length + ' of ' + cohort : cohort) + ' funds with ' + state.period + '-year history, sorted by ' + sortLabel + '. Average after fees: ' + avgNet.toFixed(1) + '% a year.';
+  }
+  // view toggle: Providers (default) | Funds; search follows the active view
+  var view = 'providers';
+  var provSec = document.getElementById('finder'), fundsSec = document.getElementById('fxv-funds');
+  var vts = Array.prototype.slice.call(document.querySelectorAll('.fx-vt'));
+  function setView(v) {
+    view = v;
+    vts.forEach(function (b) { var on = b.dataset.view === v; b.classList.toggle('fx-vt-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    provSec.hidden = v !== 'providers';
+    fundsSec.hidden = v !== 'funds';
+    if (v === 'funds') render();
+  }
+  vts.forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+  if (q) q.addEventListener('input', function () { if (view === 'funds') render(); });
+  render();
+})();
+</script>
+{{ end }}
 
 <section class="fx-wrap">
 {{ partial "finder/faq-block.html" . }}
