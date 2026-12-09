@@ -13,7 +13,7 @@
      left out until the ESP exists. JS is cosmetic only. */ -}}
 {{ $page := .page }}
 {{ $catId := .cat }}
-{{ $d := site.Data.leaderboard.leaderboard }}
+{{ $d := hugo.Data.leaderboard.leaderboard }}
 {{ $cat := dict }}{{ range $d.categories }}{{ if eq .id $catId }}{{ $cat = . }}{{ end }}{{ end }}
 {{ $F := $cat.funds }}
 {{ $A := $d.agg }}
