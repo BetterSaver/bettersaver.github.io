@@ -119,10 +119,10 @@
       {{ $f := . }}
       {{ $prov := "" }}{{ range site.Data.finder.schemes }}{{ if eq .scheme_slug $f.scheme_slug }}{{ $prov = .provider_name }}{{ end }}{{ end }}
       {{ $r := dict }}
-      {{ with $f.ret3_pct }}{{ $r = merge $r (dict "3" .) }}{{ end }}
-      {{ with $f.ret5_pct }}{{ $r = merge $r (dict "5" .) }}{{ end }}
-      {{ with $f.ret7_pct }}{{ $r = merge $r (dict "7" .) }}{{ end }}
-      {{ with $f.ret10_pct }}{{ $r = merge $r (dict "10" .) }}{{ end }}
+      {{ if ne $f.ret3_pct nil }}{{ $r = merge $r (dict "3" $f.ret3_pct) }}{{ end }}
+      {{ if ne $f.ret5_pct nil }}{{ $r = merge $r (dict "5" $f.ret5_pct) }}{{ end }}
+      {{ if ne $f.ret7_pct nil }}{{ $r = merge $r (dict "7" $f.ret7_pct) }}{{ end }}
+      {{ if ne $f.ret10_pct nil }}{{ $r = merge $r (dict "10" $f.ret10_pct) }}{{ end }}
       {{ $rows = $rows | append (dict "name" (printf "%s %s" $prov (or $f.fund_name $f.fund_label)) "url" (printf "/kiwisaver-funds/%s/%s/" $f.scheme_slug $f.fund_slug) "fee" $f.fee_pct "r" $r) }}
     {{ end }}
   {{ end }}
@@ -198,17 +198,22 @@
     var funds = [];
     (all ? CATS : [state.cat]).forEach(function (c) {
       DATA[c].forEach(function (f) {
+        // funds without this period's history stay in the list, marked as such (Joe, 10 Dec)
         var net = f.r[state.period];
-        if (net === undefined || net === null) return;
+        if (net === undefined) net = null;
         funds.push({ name: f.name, url: f.url, fee: f.fee, net: net, cat: c });
       });
     });
     // colour against the average of the fund's own category for this period (in one
     // category that is the average of the funds shown); before search narrows the list
-    var avgNet = funds.length ? funds.reduce(function (s, f) { return s + f.net; }, 0) / funds.length : 0;
-    var cohort = funds.length;
+    var withRet = funds.filter(function (f) { return f.net !== null; });
+    var avgNet = withRet.length ? withRet.reduce(function (s, f) { return s + f.net; }, 0) / withRet.length : 0;
+    var cohort = funds.length, cohortRet = withRet.length;
     if (qv) funds = funds.filter(function (f) { return f.name.toLowerCase().indexOf(qv) !== -1; });
     funds.sort(function (a, b) {
+      // by return: funds without this period's history always go last
+      if (state.sortBy === 'ret' && (a.net === null) !== (b.net === null)) return a.net === null ? 1 : -1;
+      if (state.sortBy === 'ret' && a.net === null) return a.name.localeCompare(b.name);
       var r = state.sortBy === 'name' ? a.name.localeCompare(b.name) : (state.sortBy === 'fee' ? a.fee - b.fee : a.net - b.net);
       if (state.sortDir === 'desc') r = -r;
       if (r === 0) r = a.name.localeCompare(b.name); // ties: fund name A to Z
@@ -315,7 +320,8 @@
       var cmp = all ? avgByCat[f.cat] : avgNet;
       a.innerHTML = '<span class="fx-fundid"><span class="fx-fundname">' + esc(f.name) + '</span>' + (all ? '<span class="fx-fundsub">' + f.cat + '</span>' : '') + '</span>' +
         '<span class="fx-cell-num">' + f.fee.toFixed(2) + '%</span>' +
-        '<span class="fx-cell-num ' + (f.net > cmp ? 'val-good' : 'val-warn') + '" style="font-weight:600">' + f.net.toFixed(2) + '%</span>' +
+        (f.net === null ? '<span class="fx-cell-num fx-noret">No ' + state.period + '-yr history yet</span>'
+          : '<span class="fx-cell-num ' + (f.net > cmp ? 'val-good' : 'val-warn') + '" style="font-weight:600">' + f.net.toFixed(2) + '%</span>') +
         '<span class="row-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>';
       list.appendChild(a);
     });
@@ -326,7 +332,7 @@
       : state.period + '-year return, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first'));
     var catWord = all ? '' : state.cat.toLowerCase() + ' ';
     document.getElementById('cc-ltitle').textContent = qv ? (all ? 'Funds' : state.cat + ' funds') + ' matching \u201c' + qv + '\u201d' : 'Every ' + catWord + 'fund';
-    document.getElementById('cc-lnote').textContent = (qv ? funds.length + ' of ' + cohort : cohort) + ' funds with ' + state.period + '-year history, sorted by ' + sortLabel + '. ' +
+    document.getElementById('cc-lnote').textContent = (qv ? funds.length + ' of ' + cohort : cohort) + ' funds' + (cohortRet < cohort ? ' (' + cohortRet + ' with ' + state.period + '-year history)' : '') + ', sorted by ' + sortLabel + '. ' +
       (all ? 'Green beats the average of its own category, orange trails it.' : 'Average after fees: ' + avgNet.toFixed(1) + '% a year.');
   }
   // view toggle: Providers (default) | Funds; search follows the active view
