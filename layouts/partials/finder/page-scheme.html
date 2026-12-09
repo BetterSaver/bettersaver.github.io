@@ -95,7 +95,7 @@
 {{ range $funds }}{{ if .ret3_pct }}{{ $has3 = true }}{{ end }}{{ if .ret7_pct }}{{ $has7 = true }}{{ end }}{{ if .ret10_pct }}{{ $has10 = true }}{{ end }}{{ end }}
 {{ $periods := slice }}{{ if $has3 }}{{ $periods = $periods | append "3" }}{{ end }}{{ $periods = $periods | append "5" }}{{ if $has7 }}{{ $periods = $periods | append "7" }}{{ end }}{{ if $has10 }}{{ $periods = $periods | append "10" }}{{ end }}
 <div class="ftable-head">
-<span aria-hidden="true">Fund</span><span class="num" aria-hidden="true">Fee</span><span class="num ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn" id="rp-btn" aria-haspopup="true"><span id="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ret-menu" id="rp-menu">{{ range $periods }}<button type="button" class="ret-opt{{ if eq . "5" }} ret-opt-on{{ end }}" data-period="{{ . }}">{{ . }}-yr return</button>{{ end }}</span>{{ else }}5-yr return{{ end }}</span><span aria-hidden="true"></span>
+<span aria-hidden="true">Fund</span><span class="num" aria-hidden="true">Fee</span><span class="num ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn rp-btn" aria-haspopup="true"><span class="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ret-menu" id="rp-menu">{{ range $periods }}<button type="button" class="ret-opt{{ if eq . "5" }} ret-opt-on{{ end }}" data-period="{{ . }}">{{ . }}-yr return</button>{{ end }}</span>{{ else }}5-yr return{{ end }}</span><span aria-hidden="true"></span>
 </div>
 {{ range $cats }}
 {{ $cat := . }}
@@ -108,7 +108,10 @@
 <h3>{{ $cat.label }}</h3>
 {{ with $cat.group_avg_ret5 }}<span class="fgroup-avg">{{ $cat.label }} group average: <strong>{{ printf "%.2f%%" . }}</strong> a year over 5 years, after fees</span>{{ else }}<span class="fgroup-note">No group average: funds in the {{ $cat.label }} category aren't compared</span>{{ end }}
 </div>
-<span class="fg-count">{{ len $catFunds }} {{ if eq (len $catFunds) 1 }}fund{{ else }}funds{{ end }}</span>
+{{- /* Column headings sit in each category's grey header from 721px up (Joe, 9 Dec);
+     phones keep the Return period control above the list. */ -}}
+<span class="fg-col fg-col-fee" aria-hidden="true">Fee</span>
+<span class="fg-col fg-col-ret ret-head-cell">{{ if gt (len $periods) 1 }}<button type="button" class="ret-head-btn rp-btn" aria-haspopup="true"><span class="rp-head">5-yr return</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>{{ else }}5-yr return{{ end }}</span>
 </summary>
 {{ $sorted := sort $catFunds "ret5_pct" "desc" }}
 {{ range $sorted }}
@@ -141,7 +144,7 @@
 (function () {
   var rows = document.querySelectorAll('[data-rp]');
   if (!rows.length) return;
-  var btn = document.getElementById('rp-btn');
+  var btns = document.querySelectorAll('.rp-btn');
   var words = { '3': 'three years', '5': 'five years', '7': 'seven years', '10': 'ten years' };
   function apply(period) {
     var beat = 0, comparable = 0;
@@ -154,8 +157,7 @@
       comparable++; if (good) beat++;
       el.innerHTML = '<span class="val-chip ' + (good ? 'val-good' : 'val-warn') + '">' + parseFloat(v).toFixed(2) + '%</span><span class="vs-avg">avg ' + parseFloat(a).toFixed(2) + '%</span>';
     });
-    var head = document.getElementById('rp-head');
-    if (head) head.textContent = period + '-yr return';
+    document.querySelectorAll('.rp-head').forEach(function (h) { h.textContent = period + '-yr return'; });
     var fine = document.getElementById('rp-fine');
     if (fine) fine.textContent = words[period];
     var intro = document.getElementById('rp-intro');
@@ -174,22 +176,27 @@
     });
   }
   document.querySelectorAll('.ret-opt, .ret-mob-pill').forEach(function (b) {
-    b.addEventListener('click', function () {
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
       var menu = document.getElementById('rp-menu');
       if (menu) menu.classList.remove('ret-menu-open');
       apply(b.getAttribute('data-period'));
     });
   });
-  if (btn) {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      document.getElementById('rp-menu').classList.toggle('ret-menu-open');
+  var menu = document.getElementById('rp-menu');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      // a heading inside a category header must not fold the category
+      e.preventDefault(); e.stopPropagation();
+      var cell = b.parentNode;
+      var open = menu.classList.contains('ret-menu-open') && menu.parentNode === cell;
+      cell.appendChild(menu);
+      menu.classList.toggle('ret-menu-open', !open);
     });
-    document.addEventListener('click', function (e) {
-      var menu = document.getElementById('rp-menu');
-      if (menu && !menu.contains(e.target)) menu.classList.remove('ret-menu-open');
-    });
-  }
+  });
+  document.addEventListener('click', function (e) {
+    if (menu && !menu.contains(e.target)) menu.classList.remove('ret-menu-open');
+  });
 })();
 </script>
 </section>
