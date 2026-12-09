@@ -106,7 +106,7 @@
 <summary class="fgroup-head fgroup-grid">
 <div class="fg-name">
 <h3>{{ $cat.label }}</h3>
-{{ with $cat.group_avg_ret5 }}<span class="fgroup-avg">{{ $cat.label }} group average: <strong>{{ printf "%.2f%%" . }}</strong> a year over 5 years, after fees</span>{{ else }}<span class="fgroup-note">No group average: funds in the {{ $cat.label }} category aren't compared</span>{{ end }}
+{{ if $cat.group_avg_ret5 }}<span class="fgroup-avg" data-ga3="{{ with $cat.group_avg_ret3 }}{{ printf "%.2f" . }}{{ end }}" data-ga5="{{ printf "%.2f" $cat.group_avg_ret5 }}" data-ga7="{{ with $cat.group_avg_ret7 }}{{ printf "%.2f" . }}{{ end }}" data-ga10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ $cat.label }} group average: <strong class="ga-val">{{ printf "%.2f%%" $cat.group_avg_ret5 }}</strong> a year over <span class="ga-yrs">5</span> years, after fees</span>{{ else }}<span class="fgroup-note">No group average: funds in the {{ $cat.label }} category aren't compared</span>{{ end }}
 </div>
 {{- /* Column headings sit in each category's grey header from 721px up (Joe, 9 Dec);
      phones keep the Return period control above the list. */ -}}
@@ -158,6 +158,12 @@
       el.innerHTML = '<span class="val-chip ' + (good ? 'val-good' : 'val-warn') + '">' + parseFloat(v).toFixed(2) + '%</span><span class="vs-avg">avg ' + parseFloat(a).toFixed(2) + '%</span>';
     });
     document.querySelectorAll('.rp-head').forEach(function (h) { h.textContent = period + '-yr return'; });
+    // category average lines follow the period too
+    document.querySelectorAll('.fgroup-avg').forEach(function (g) {
+      var v = g.getAttribute('data-ga' + period);
+      g.querySelector('.ga-val').textContent = v ? v + '%' : '\u2013';
+      g.querySelector('.ga-yrs').textContent = period;
+    });
     var fine = document.getElementById('rp-fine');
     if (fine) fine.textContent = words[period];
     var intro = document.getElementById('rp-intro');
@@ -212,7 +218,7 @@
 <div class="cmp-grid">
 <div class="cmp-head"><span class="cmp-pill">Lower is better</span></div>
 <div class="cmp-head">{{ $prov }} funds</div>
-<div class="cmp-head">All KiwiSaver funds</div>
+<div class="cmp-head">All Kiwi&shy;Saver funds</div>
 {{ range slice "Adult entertainment" "Alcohol" "Animal testing" "Civilian weapons" "Gambling" "Nuclear power" "Tobacco" "Weapons of war" }}
 {{ $band := index $s.ethics (lower .) }}
 {{ $mb := index $mkt.ethics . }}
@@ -243,7 +249,7 @@
 <div class="cmp-grid">
 <div class="cmp-head"><span class="cmp-pill">Higher is better</span></div>
 <div class="cmp-head">{{ $prov }} funds</div>
-<div class="cmp-head">All KiwiSaver funds</div>
+<div class="cmp-head">All Kiwi&shy;Saver funds</div>
 <div class="cmp-cell cmp-label">Sustainability rating</div>
 <div class="cmp-cell {{ if eq $s.sus_band "Highest" }}cell-best{{ else if eq $s.sus_band "High" }}cell-good{{ else if eq $s.sus_band "Medium" }}cell-warn{{ else if eq $s.sus_band "Low" }}cell-bad{{ else }}cell-worst{{ end }}">{{ $s.sus_band }}</div>
 {{ $msb := $mkt.sus_band }}

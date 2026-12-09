@@ -1169,3 +1169,23 @@ a.side-card{min-height:72px}
 #cc-heads>.cc-ret-cell{display:flex}
 .cc-msort{display:none}
 }
+
+/* ===== 9 Dec: mobile tidy-ups ===== */
+/* FAQ questions never run under the open/close icon (32px, pinned right) */
+.faq-list summary{padding-right:44px}
+/* hero chips grow when a label wraps (large phone text) instead of spilling out of a 32px pill */
+.fx-chip{height:auto;min-height:32px;padding-top:6px;padding-bottom:6px;line-height:1.25;border-radius:16px}
+/* ethics / sustainability grids on phones: narrower label column, tighter headings that fit their columns */
+.cmp-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+.cmp-label{overflow-wrap:break-word;hyphens:auto}
+.cmp-cell{padding-left:8px;padding-right:8px}
+.cmp-cell.cmp-label{padding-left:0}
+.cmp-head{padding:8px 6px;font-size:11px;letter-spacing:.01em}
+@media(min-width:561px){
+.cmp-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+.cmp-head{padding:10px 16px;font-size:12px;letter-spacing:.08em}
+.cmp-cell{padding-left:16px;padding-right:16px}
+.cmp-cell.cmp-label{padding-left:0}
+}
+/* the search input never outgrows its box (its built-in 20-character minimum grows with large text) */
+.fx-search input{min-width:0}
