@@ -1292,3 +1292,11 @@ details.sec-card[open] .sec-chev{transform:rotate(180deg)}
 /* return tiles stay 2 x 2 inside the narrower card on phones */
 .sec-card .ret-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:721px){.sec-card .ret-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+/* returns card: tile labels, dollar line (10 Dec) */
+.finder-scope .tile-kicker{margin:18px 0 0;font:600 11.5px/1.3 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.finder-scope .tile-kicker+.ret-grid{margin-top:10px}
+.finder-scope .dollar-line{margin:4px 0 0;padding:12px 14px;border-radius:12px;background:#F3F5F9;font:400 15px/1.5 var(--font-sans);color:var(--bs-navy)}
+.finder-scope .dollar-line strong{font-weight:700}
+.finder-scope .dollar-line+.how-worked{margin-top:6px}
+.prov-stat .yes-tick{display:inline-flex;align-items:center;gap:6px}
+.fee-grid .vs-avg{white-space:normal}
