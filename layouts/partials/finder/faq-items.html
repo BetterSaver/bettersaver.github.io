@@ -34,13 +34,13 @@
   {{ if or (ne $f.ret5_pct nil) (ne $f.ret3_pct nil) }}{{ $a1 = printf "%s Past performance isn't a reliable indicator of future returns." $a1 }}{{ end }}
   {{ $a1 = printf "%s Whether it fits you depends on your timeframe and how you handle ups and downs." $a1 }}
   {{ $faqs = $faqs | append (dict "q" (printf "How has the %s performed?" $full) "a" $a1) }}
-  {{/* 2. Fees, with $ per $10k */}}
-  {{ $per10k := int (math.Round (mul $f.fee_pct 100)) }}
+  {{/* 2. Fees, with $ per $40k (matches the fee tile) */}}
+  {{ $per40k := int (math.Round (mul $f.fee_pct 400)) }}
   {{ $a2 := "" }}
   {{ if and (not $isOther) $cat.group_avg_fee }}
-    {{ $a2 = printf "A total annual fee of %.2f%%, against a %s category average of %.2f%%. On a $10,000 balance that is about $%d a year." $f.fee_pct $catWord $cat.group_avg_fee $per10k }}
+    {{ $a2 = printf "A total annual fee of %.2f%%, against a %s category average of %.2f%%. On a $40,000 balance that is about $%d a year." $f.fee_pct $catWord $cat.group_avg_fee $per40k }}
   {{ else }}
-    {{ $a2 = printf "A total annual fee of %.2f%%. On a $10,000 balance that is about $%d a year." $f.fee_pct $per10k }}
+    {{ $a2 = printf "A total annual fee of %.2f%%. On a $40,000 balance that is about $%d a year." $f.fee_pct $per40k }}
   {{ end }}
   {{ $faqs = $faqs | append (dict "q" (printf "What does the %s charge?" $full) "a" $a2) }}
   {{/* 3. Risk */}}
