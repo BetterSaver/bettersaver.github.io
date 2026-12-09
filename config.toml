@@ -202,6 +202,10 @@ enableRobotsTXT = true
     # The "How we're paid" link renders only once this is set to the real page
     # (dev notes, 9 Dec: real URL needed). Empty = link hidden.
     how_were_paid_url = ""
+    # January launch flip: true links scheme-page fund names to the fund pages
+    # on the live site. Staging and previews link regardless (see
+    # layouts/partials/finder/fund-links-on.html).
+    fund_links_live = false
     market_avg_fee = "0.99%"
     transfer_time = "10 to 15 business days"
     fsp_line = "This page is general information, not personalised advice. BetterSaver Limited (FSP 600609) is a licensed Financial Advice Provider."
