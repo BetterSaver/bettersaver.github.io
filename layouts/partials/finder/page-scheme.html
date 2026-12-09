@@ -148,7 +148,7 @@
      buttons sit there. Renders only once data/finder/partners.json sets
      pays_fee on the scheme. */ -}}
 {{ if and (not $s.restricted) (isset $s "pays_fee") }}
-<p class="fine-line sw-fine">{{ if $s.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch.{{ end }} Providers can't pay to change a rating, and your fees are the same whether you switch through BetterSaver or go direct.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
+<p class="fine-line sw-fine">{{ if $s.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch{{ with $s.non_paying_funds }}, except to its {{ delimit . ", " " or " }}{{ end }}.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch.{{ end }} Providers can't pay to change a rating, and your fees are the same whether you switch through BetterSaver or go direct.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
 {{ end }}
 
 <script>

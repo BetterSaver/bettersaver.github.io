@@ -1,5 +1,5 @@
 {
- "_note": "Schemes that pay BetterSaver a fee when someone switches. Drives the 'pays us a fee' disclosure line on scheme and fund pages. Names must match the scheme name exactly. Confirmed by Joe, 9 Dec 2026. Update here and re-run the importer when it changes.",
+ "_note": "Who pays BetterSaver a fee when someone switches. Drives the 'pays us a fee' disclosure on scheme and fund pages. schemes: every fund in these pays, except those in funds_that_do_not_pay ('Scheme name / fund name as in the site file'). Confirmed by Joe, 9 Dec 2026. Update here and re-run the importer when it changes.",
  "updated": "2026-12-09",
  "schemes": [
   "Booster KiwiSaver Scheme",
@@ -9,5 +9,8 @@
   "Pathfinder KiwiSaver Plan",
   "QuayStreet KiwiSaver Scheme",
   "SBS Wealth KiwiSaver Scheme"
+ ],
+ "funds_that_do_not_pay": [
+  "Milford KiwiSaver Plan / Kiwisaver Cash Fund"
  ]
 }

@@ -288,8 +288,10 @@
 <div class="how-step"><span class="how-n">2</span><span><strong>We rank them on the numbers.</strong> Returns after fees, fees and consistency, using Morningstar data. Same test for every fund.</span></div>
 <div class="how-step"><span class="how-n">3</span><span><strong>Funds that pass make our list.</strong> The rest don't, and no provider can change that.</span></div>
 {{ end }}
-{{ if isset $s "pays_fee" }}
-<div class="how-disclose">Providers can't pay to move up that ranking. Some pay us a fee when you switch, some don't. {{ if $s.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch.{{ end }} Your fees with {{ $prov }} are the same whether you switch through BetterSaver or go direct.<p class="how-links"><a href="{{ $g.how_we_rate_url }}">How we analyse</a>{{ with $g.how_were_paid_url }} &middot; <a href="{{ . }}">How we're paid</a>{{ end }}</p></div>
+{{- /* Fund level: inside a paying scheme a fund can still not pay (e.g. Milford's
+     KiwiSaver Cash Fund), so the line follows the fund, not the scheme. */ -}}
+{{ if isset $f "pays_fee" }}
+<div class="how-disclose">Providers can't pay to move up that ranking. Some pay us a fee when you switch, some don't. {{ if $f.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch to this fund.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch to this fund.{{ end }} Your fees with {{ $prov }} are the same whether you switch through BetterSaver or go direct.<p class="how-links"><a href="{{ $g.how_we_rate_url }}">How we analyse</a>{{ with $g.how_were_paid_url }} &middot; <a href="{{ . }}">How we're paid</a>{{ end }}</p></div>
 {{ end }}
 </div>
 </section>
