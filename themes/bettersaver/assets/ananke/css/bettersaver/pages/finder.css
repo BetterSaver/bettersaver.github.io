@@ -683,3 +683,74 @@ a.frow-name:hover{color:var(--bs-purple-contrast)}
 .fxf-grid.fx-row:hover .fx-fundname{color:var(--bs-purple-contrast)}
 .fx-sorth{white-space:nowrap}
 @media(max-width:720px){.fxf-grid{grid-template-columns:minmax(0,1fr)56px 82px 12px;column-gap:10px;padding-left:16px;padding-right:12px}.fxf-grid .fx-sorth{font-size:12px}}
+
+/* MOBILE-FIRST LAYOUT, ported from the 9 Dec handoff (phone 360-720px). */
+/* from cd6a6084-all-providers_1.html */
+/* MOBILE-FIRST LAYOUT (phone is the base design, 360-720px). Desktop styles above are unchanged. */
+@media(max-width:720px){
+.fx-table,.fx-stable{min-width:0}
+.fx-tablewrap{overflow:hidden}
+.fx-type{height:44px;padding:0 16px;font-size:14px}
+.fx-viewtoggle .fx-vt{height:44px;padding:0 22px}
+.fx-thead.fxf-grid,.fx-thead.fxs-grid{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px}
+.fx-thead.fxf-grid::before,.fx-thead.fxs-grid::before{content:"Sort by";font:600 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-right:2px}
+.fx-thead.fxs-grid>span,.fx-thead.fxf-grid>span:not(.fx-th){display:none}
+.fx-thead .fx-sorth,.fx-thead .fx-sort{min-height:44px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--border-mid);letter-spacing:.02em}
+.fx-thead .fx-sorth-on,.fx-thead.fxs-grid .fx-sort{background:var(--bs-navy);color:#fff;box-shadow:none}
+.fx-thead .fx-sorth-on .fx-sortarrow{color:#fff}
+/* provider rows: name and sub-label, funds count, chevron */
+.fxs-row.fx-row{grid-template-columns:minmax(0,1fr) auto 20px;column-gap:12px;padding:14px 16px;min-height:64px}
+.fxs-row .fx-cell-num::before{content:"Funds";margin-right:6px;font:500 12px/1 var(--font-sans);color:var(--text-muted)}
+/* fund rows: name on top, fee and return underneath, chevron to the right */
+.fx-row.fxf-grid{grid-template-columns:auto auto minmax(0,1fr) 20px;grid-template-areas:"name name name chev" "fee ret . chev";column-gap:18px;row-gap:8px;padding:14px 16px}
+.fxf-grid .fx-fundid{grid-area:name}
+.fxf-grid>.fx-cell-num:nth-child(2){grid-area:fee}
+.fxf-grid>.fx-cell-num:nth-child(3){grid-area:ret}
+.fxf-grid>.fx-cell-num::before{margin-right:6px;font:500 12px/1 var(--font-sans);color:var(--text-muted)}
+.fxf-grid>.fx-cell-num:nth-child(2)::before{content:"Fee"}
+.fxf-grid>.fx-cell-num:nth-child(3)::before{content:"Return"}
+.fx-row.fxf-grid .row-chev{grid-area:chev}
+.fx-row .row-chev{display:flex;align-self:center;justify-self:end}
+}
+/* from f047f426-provider-page_2.html */
+/* MOBILE-FIRST LAYOUT (phone is the base design, 360-720px). Desktop styles above are unchanged. */
+@media(max-width:720px){
+.ftable-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+.ftable-head>span:not(.ret-head-cell){display:none}
+.ftable-head .ret-head-cell{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.ftable-head .ret-head-cell::before{content:"Return period";font:600 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.finder-scope .ftable-head .ret-head-btn{min-height:44px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--border-mid);color:var(--bs-navy);font:600 14px/1 var(--font-sans);letter-spacing:0;text-transform:none}
+.ret-menu{min-width:160px}
+.ret-opt{min-height:44px;display:flex;align-items:center;padding:0 14px;font-size:14px}
+.fgroup{padding:10px 10px 12px}
+.hero-jump,.hero-funds-btn{min-height:44px}
+.frow{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"name name" "pill pill" "why why" "fee ret" "sw sw";column-gap:16px;row-gap:12px;padding:16px}
+.frow-name{min-height:44px}
+.frow-name{font-size:16px}
+.frow-fee,.frow-ret{text-align:left!important}
+.frow-fee::before,.frow-ret::before{display:block;margin-bottom:4px;font:600 11px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.frow-fee::before{content:"Fee"}
+.frow-ret::before{content:"Return"}
+.frow-sw{grid-area:sw;justify-self:stretch;min-height:44px;font-size:15px}
+.frow-name{display:block}
+.crumbs a,.howrate{display:inline-flex;align-items:center;min-height:44px}
+.side-card{min-height:64px}
+}
+/* from db16cd83-fund-page_1.html */
+/* MOBILE-FIRST LAYOUT (phone is the base design, 360-720px). Desktop styles above are unchanged. */
+.sticky-switch{display:none}
+@media(max-width:720px){
+.crumbs a,.howrate{display:inline-flex;align-items:center;min-height:44px}
+a.side-card{min-height:72px}
+.how-worked summary{display:flex;align-items:center;min-height:44px}
+.faq summary{min-height:56px}
+.hero-actions{flex-direction:column;align-items:stretch;text-align:center;gap:8px}
+.btn-switch-lg{min-height:52px}
+.switch-card{padding:28px 18px}
+.switch-card .btn-switch{width:100%;max-width:360px}
+.ret-grid{margin-bottom:14px}
+.sticky-switch{display:block;position:sticky;bottom:0;z-index:30;box-sizing:border-box;width:100vw;margin:24px calc(50% - 50vw) 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(36,46,84,.14)}
+.sticky-switch .btn-switch{width:100%}
+}
+@supports (animation-timeline:scroll()){@media(max-width:720px){.sticky-switch{opacity:0;pointer-events:none;animation:ss-in linear forwards;animation-timeline:scroll(root block);animation-range:360px 480px}}}
+@keyframes ss-in{to{opacity:1;pointer-events:auto}}
