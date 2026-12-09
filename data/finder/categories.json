@@ -8,7 +8,18 @@
   "group_avg_ret3": 15.62,
   "group_avg_ret7": 9.34,
   "group_avg_ret10": 9.69,
-  "group_avg_vol": 10.94
+  "group_avg_vol": 10.94,
+  "ethics": {
+   "Adult entertainment": "None",
+   "Alcohol": "Medium",
+   "Animal testing": "Medium",
+   "Civilian weapons": "Medium",
+   "Gambling": "Medium",
+   "Nuclear power": "Medium",
+   "Tobacco": "Medium",
+   "Weapons of war": "Medium"
+  },
+  "sus_band": "High"
  },
  {
   "risk_type": "growth",
@@ -19,7 +30,18 @@
   "group_avg_ret3": 12.51,
   "group_avg_ret7": 7.92,
   "group_avg_ret10": 8.5,
-  "group_avg_vol": 9.08
+  "group_avg_vol": 9.08,
+  "ethics": {
+   "Adult entertainment": "None",
+   "Alcohol": "Medium",
+   "Animal testing": "Medium",
+   "Civilian weapons": "Medium",
+   "Gambling": "Medium",
+   "Nuclear power": "Medium",
+   "Tobacco": "Medium",
+   "Weapons of war": "Medium"
+  },
+  "sus_band": "High"
  },
  {
   "risk_type": "balanced",
@@ -30,7 +52,18 @@
   "group_avg_ret3": 10.32,
   "group_avg_ret7": 5.74,
   "group_avg_ret10": 6.2,
-  "group_avg_vol": 6.71
+  "group_avg_vol": 6.71,
+  "ethics": {
+   "Adult entertainment": "None",
+   "Alcohol": "Medium",
+   "Animal testing": "Medium",
+   "Civilian weapons": "Medium",
+   "Gambling": "Medium",
+   "Nuclear power": "Medium",
+   "Tobacco": "Medium",
+   "Weapons of war": "Medium"
+  },
+  "sus_band": "Medium"
  },
  {
   "risk_type": "conservative",
@@ -41,7 +74,18 @@
   "group_avg_ret3": 6.58,
   "group_avg_ret7": 3.23,
   "group_avg_ret10": 3.82,
-  "group_avg_vol": 4.5
+  "group_avg_vol": 4.5,
+  "ethics": {
+   "Adult entertainment": "None",
+   "Alcohol": "Medium",
+   "Animal testing": "Medium",
+   "Civilian weapons": "Medium",
+   "Gambling": "Medium",
+   "Nuclear power": "Medium",
+   "Tobacco": "Medium",
+   "Weapons of war": "Medium"
+  },
+  "sus_band": "Medium"
  },
  {
   "risk_type": "defensive",
@@ -52,7 +96,18 @@
   "group_avg_ret3": 4.31,
   "group_avg_ret7": 2.01,
   "group_avg_ret10": 2.21,
-  "group_avg_vol": 2.82
+  "group_avg_vol": 2.82,
+  "ethics": {
+   "Adult entertainment": "None",
+   "Alcohol": "Low",
+   "Animal testing": "Medium",
+   "Civilian weapons": "Low",
+   "Gambling": "Low",
+   "Nuclear power": "Low",
+   "Tobacco": "Low",
+   "Weapons of war": "Low"
+  },
+  "sus_band": "Medium"
  },
  {
   "risk_type": "other",
@@ -63,6 +118,8 @@
   "group_avg_ret3": null,
   "group_avg_ret7": null,
   "group_avg_ret10": null,
-  "group_avg_vol": null
+  "group_avg_vol": null,
+  "ethics": null,
+  "sus_band": null
  }
 ]

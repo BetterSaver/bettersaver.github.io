@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Audit every built fund page against the source CSV, recomputing independently.
 
-Usage: python3 -I scripts/audit_fund_pages.py <site_load.csv> <build_dir>
+Usage: python3 -I scripts/audit_fund_pages.py <site_load.csv> <build_dir> [page_data_funds.csv]
+
+With the page-data CSV it also checks the fields that come from it (worst
+calendar year, holdings count, coverage). Partners come from
+data/finder/partners.json, mix copy from data/finder/mix_means.json.
 """
 import csv, html as H, json, os, re, sys
 from datetime import datetime
 
 CSV_PATH, BUILD = sys.argv[1], sys.argv[2]
+PD_PATH = sys.argv[3] if len(sys.argv) > 3 else None
 
 def slugify(s):
     return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
@@ -46,6 +51,29 @@ ETH = [('Adult entertainment','adult_entertainment'),('Alcohol','alcohol'),
        ('Animal testing','animal_testing'),('Civilian weapons','small_arms'),
        ('Gambling','gambling'),('Nuclear power','nuclear'),('Tobacco','tobacco'),
        ('Weapons of war','controversial_weapons')]
+
+pd = {}
+if PD_PATH:
+    pd = {r['fund_id'].strip(): r for r in csv.DictReader(open(PD_PATH, newline='', encoding='utf-8-sig'))}
+paying = {x.strip() for x in json.load(open('data/finder/partners.json'))['schemes']}
+mix = json.load(open('data/finder/mix_means.json'))
+
+def band_of(a):
+    if a is None: return None
+    if a <= 0: return 'None'
+    if a <= 25: return 'Low'
+    if a <= 50: return 'Medium'
+    if a <= 75: return 'High'
+    return 'Highest'
+def mean(v):
+    v = [x for x in v if x is not None]
+    return sum(v) / len(v) if v else None
+cat_eth, cat_sus = {}, {}
+for label in cats:
+    sub = [r for r in rows if grp(r) == label]
+    cat_eth[label] = {lbl: band_of(mean([num(r[p + '_score_normalised']) for r in sub])) for lbl, p in ETH}
+    sm = mean([num(r['sustainability_score']) for r in sub])
+    cat_sus[label] = None if sm is None else ['None','Low','Medium','High','Highest'][int(round(sm / 25))]
 
 errors, checked = [], 0
 def err(path, msg):
@@ -108,14 +136,32 @@ for r in rows:
         elif v >= 1e6: size = f"${v/1e6:.0f}m"
         else: size = f"${v/1e3:.0f}k"
         if f"Fund size {size}" not in text: err(rel, f'fund size {size} missing')
-    if gtv is not None:
-        if f"Growth assets {round(gtv)}%" not in text: err(rel, 'growth tile missing')
+    inv = int(num(r['num_investors']) or 0)
+    if inv > 0:
+        if f"Investors {inv:,}" not in text: err(rel, f'investors tile wrong (want {inv:,})')
+    elif gtv is not None and f"Growth assets {round(gtv)}%" not in text:
+        err(rel, 'growth fallback tile missing')
+    if gshow is not None:
         drift = (r['drift_flag'] or '').strip()
         if ga is not None:
-            wantn = f"Target. Actually {ga:.1f}%"
-            if drift == 'On target': wantn += ', on target'
-            elif drift in ('Mild drift','High drift'): wantn += ', drifting'
-            if wantn not in text: err(rel, f'growth note wrong: want "{wantn}"')
+            wantn = f"Target mix. Actual growth assets were {ga:.1f}% at"
+            if wantn not in text: err(rel, 'mix actual line missing')
+            if drift == 'On target' and ', on target.' not in text: err(rel, 'drift wording missing (on target)')
+            if drift in ('Mild drift','High drift') and ', drifting from target.' not in text: err(rel, 'drift wording missing (drifting)')
+    if not other and gshow is not None:
+        me = mix.get(g)
+        if me and me.get('approved') and f"What that means: {me['text']}" not in text:
+            err(rel, 'What that means box missing')
+
+    # dollar context box, recomputed: 40000 * ((1 + r5)^5 - (1 + a5)^5)
+    r5 = num(r['return_5yr_pct'])
+    if not other and r5 is not None and cat['r5'] is not None:
+        dv = round(40000 * ((1 + r5 / 100) ** 5 - (1 + cat['r5'] / 100) ** 5))
+        want = (f"+${dv:,}" if dv >= 0 else f"${-dv:,}") + " " + ("more" if dv >= 0 else "less") + " per $40,000 invested"
+        if want not in text: err(rel, f'dollar box wrong (want {want})')
+        if "Past performance isn't a reliable indicator of future returns." not in text: err(rel, 'past-performance strip missing')
+    elif 'per $40,000 invested' in text:
+        err(rel, 'dollar box shown without both figures')
 
     # performance tiles
     for ylab, col, ak in (('3 years','return_3yr_pct','r3'), ('5 years','return_5yr_pct','r5'),
@@ -143,9 +189,14 @@ for r in rows:
                     if m2.group(1) != wantc: err(rel, f'{ylab} colour {m2.group(1)} != {wantc}')
 
     # worst year / vol
+    pr = pd.get(r['fund_id'].strip(), {})
+    wc, wcy = num(pr.get('worst_calendar_year_pct')), (pr.get('worst_calendar_year') or '').strip()
     wy = num(r['worst_year_pct'])
-    if wy is not None and f"Worst calendar year since inception: {wy:.1f}%" not in text:
-        err(rel, 'worst year missing/wrong')
+    if wc is not None and wcy:
+        if f"Worst calendar year since inception: {wc:.1f}% ({wcy})" not in text: err(rel, 'worst calendar year missing/wrong')
+    elif wy is not None:
+        if f"Worst 12 months since inception: {wy:.1f}%" not in text: err(rel, 'worst 12 months fallback missing/wrong')
+        if 'Worst calendar year' in text: err(rel, 'rolling 12 months labelled as calendar year')
     vol = num(r['vol_5yr'])
     if vol is not None:
         if f"Five-year volatility sits at {vol:.1f}" not in text:
@@ -160,7 +211,7 @@ for r in rows:
     holds = []
     for i in range(1, 11):
         nm = ' '.join((r[f'holding{i}_name'] or '').split()); pc = num(r[f'holding{i}_pct'])
-        if nm and pc is not None:
+        if nm and pc is not None and pc > 0:
             holds.append(((nm.title() if nm.isupper() else nm), pc))
     holds = holds[:5]
     if holds:
@@ -169,9 +220,13 @@ for r in rows:
             if nm not in text: err(rel, f'holding missing: {nm}')
             if f"{pc:.1f}%" not in text: err(rel, f'holding pct missing: {nm} {pc:.1f}%')
         cov = sum(p for _, p in holds)
-        m = re.search(r'top ' + str(len(holds)) + r' holdings, ([0-9.]+)% of the fund', text)
-        if not m or abs(float(m.group(1)) - cov) > 0.1:
-            err(rel, 'holdings coverage line wrong')
+        hc = num(pr.get('holdings_count'))
+        of = f" of {int(hc):,}" if hc and hc >= len(holds) else ''
+        cov_ok = bool((pr.get('top5_holdings_pct') or '').strip()) and cov <= 100.05
+        m = re.search(r'top ' + str(len(holds)) + re.escape(of) + r' holdings(, ([0-9.]+)% of the fund)?\)', text)
+        if not m: err(rel, 'holdings line wrong')
+        elif cov_ok and (not m.group(2) or abs(float(m.group(2)) - cov) > 0.1): err(rel, 'holdings coverage wrong')
+        elif not cov_ok and m.group(2): err(rel, 'coverage shown where top 5 sum past 100%')
 
     # ethics
     bands = {lbl: band_label(r[p + '_band']) for lbl, p in ETH}
@@ -180,6 +235,11 @@ for r in rows:
             m = re.search(re.escape(lbl) + r'\s+(Highest|High|Medium|Low|None|No data)', text)
             if not m: err(rel, f'ethics row missing: {lbl}')
             elif m.group(1) != (b or 'No data'): err(rel, f'ethics {lbl}: {m.group(1)} != {b or "No data"}')
+        if not other:
+            if f"{g} average" not in text: err(rel, 'ethics column not vs category average')
+            for lbl, _ in ETH:
+                m = re.search(re.escape(lbl) + r'\s+(?:Highest|High|Medium|Low|None|No data)\s+(Highest|High|Medium|Low|None|No data)', text)
+                if m and m.group(1) != (cat_eth[g][lbl] or 'No data'): err(rel, f'ethics avg {lbl}: {m.group(1)} != {cat_eth[g][lbl]}')
     else:
         if "doesn't publish this fund's holdings in enough detail" not in text:
             err(rel, 'ethics no-data sentence missing')
@@ -188,6 +248,9 @@ for r in rows:
     if sus:
         m = re.search(r'Sustainability rating\s+(Highest|High|Medium|Low|None)', text)
         if not m or m.group(1) != sus: err(rel, f'sus band wrong (want {sus})')
+        if not other and cat_sus.get(g):
+            m = re.search(r'Sustainability rating\s+(?:Highest|High|Medium|Low|None)\s+(Highest|High|Medium|Low|None)', text)
+            if not m or m.group(1) != cat_sus[g]: err(rel, f'sus category avg wrong (want {cat_sus[g]})')
     else:
         if "doesn't have a sustainability rating" not in text: err(rel, 'sus no-data sentence missing')
 
@@ -195,13 +258,20 @@ for r in rows:
     per10k = round(fee * 100)
     if f"about ${per10k} a year" not in text: err(rel, 'FAQ $/10k wrong')
 
-    # switch FAQ variant
+    # switch FAQ, buttons, card, disclosure
     if sslug in restricted:
         if 'restricted scheme, generally only open' not in text: err(rel, 'restricted switch FAQ missing')
-    elif (r['is_partner'] or '').strip() == 'yes':
-        if 'through BetterSaver in under 5 minutes' not in text: err(rel, 'partner switch FAQ missing')
+        if 'data-switch-fund' in raw: err(rel, 'switch button on restricted scheme')
     else:
-        if f"You can join {prov} directly" not in text: err(rel, 'non-partner switch FAQ missing')
+        if 'Use the Switch to this fund button on this page' not in text: err(rel, 'switch FAQ missing')
+        if len(re.findall(r'data-switch-fund="?' + re.escape(fslug) + r'(?=["\s>])', raw)) != 2: err(rel, 'hero button / switch card missing')
+        if f"Ready to switch to the {prov}" not in text: err(rel, 'switch card heading missing')
+    if 'Not sure this is the right fund?' not in text: err(rel, 'quiz CTA not retitled')
+    pays = scheme in paying
+    if pays and f"{prov} pays us a fee if you switch." not in text: err(rel, 'disclosure wrong (should say pays)')
+    if not pays and f"{prov} doesn't pay us a fee when you switch." not in text: err(rel, 'disclosure wrong (should say does not pay)')
+    if f"Your fees with {prov} are the same whether you switch through BetterSaver or go direct." not in text:
+        err(rel, 'disclosure fees sentence missing')
 
     # copy rules
     if '—' in text: err(rel, 'em dash on page')

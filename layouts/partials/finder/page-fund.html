@@ -8,12 +8,12 @@
 {{ $s := .Params.scheme }}
 {{ $d := $f.detail }}
 {{ $g := .Site.Params.finder }}
-{{ $r := site.Data.finder.review }}
-{{ $mkt := site.Data.finder.market }}
+{{ $r := hugo.Data.finder.review }}
+{{ $mkt := hugo.Data.finder.market }}
 {{ $prov := $s.provider_name }}
 {{ $label := $f.fund_label }}
 {{ $full := printf "%s %s" $prov $label }}
-{{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+{{ $cat := dict }}{{ range hugo.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
 {{ $isOther := eq $f.risk_type "other" }}
 {{ $catWord := lower $cat.label }}
 {{ $schemeURL := printf "/kiwisaver-funds/%s/" $s.scheme_slug }}
@@ -27,6 +27,7 @@
 <span class="chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 14) }}</span><a href="{{ $schemeURL }}">{{ $s.scheme_name }}</a>
 <span class="chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 14) }}</span><span class="here">{{ $label }}</span>
 </nav>
+<p class="eyebrow">KiwiSaver fund review</p>
 <h1>{{ $prov }} <strong>{{ $label }}</strong></h1>
 {{- /* The answer sentence: plain HTML text directly under the H1 (the line AI
      tools quote). Management style deliberately left out (Joe, 30 Nov). */ -}}
@@ -44,6 +45,12 @@
 <span class="verdict-date">Reviewed {{ dateFormat "2 January 2006" $r.last_reviewed }} by our licensed advice team</span>
 <a class="howrate" href="{{ $g.how_we_rate_url }}">How we rate funds</a>
 </div>
+{{- /* Switch button on every fund regardless of list status (9 Dec), never on
+     restricted schemes. href/data-switch-fund are placeholders: devs wire the
+     real destination and pass the fund identifier. */ -}}
+{{ if not $f.restricted }}
+<div class="hero-actions"><a class="btn-switch btn-switch-lg" href="#switch" data-switch-fund="{{ $f.fund_slug }}">Switch to this fund</a><span>Free, takes about 2 minutes</span></div>
+{{ end }}
 </div>
 </section>
 
@@ -61,8 +68,12 @@
 {{ with $d.size_label }}
 <div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.3l7-2.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="fact-label">Fund size</span><span class="fact-value">{{ . }}</span></div>
 {{ end }}
-{{ if ne $d.growth_target_pct nil }}
-<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3v9l6.5 6.5" stroke="currentColor" stroke-width="2"/></svg></span><span class="fact-label">Growth assets</span><span class="fact-value">{{ int $f.growth_pct }}%</span>{{ if ne $d.growth_actual_pct nil }}{{ $drift := $d.drift_flag }}{{ if eq $drift "On target" }}<span class="fact-note">Target. Actually {{ printf "%.1f%%" $d.growth_actual_pct }}, on target</span>{{ else if or (eq $drift "Mild drift") (eq $drift "High drift") }}<span class="fact-note">Target. Actually {{ printf "%.1f%%" $d.growth_actual_pct }}, drifting</span>{{ else }}<span class="fact-note">Target. Actually {{ printf "%.1f%%" $d.growth_actual_pct }}</span>{{ end }}{{ else }}<span class="fact-note">Target</span>{{ end }}</div>
+{{- /* Sixth tile: Investors. Growth assets (and its drift wording) moved to the
+     line under the mix bar; the tile only comes back if investors is blank. */ -}}
+{{ if gt (int $d.members) 0 }}
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.5 5.6a3 3 0 010 5.8M17.5 14.6c1.6.6 2.7 2.2 3 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fact-label">Investors</span><span class="fact-value">{{ lang.FormatNumberCustom 0 $d.members }}</span><span class="fact-note">Kiwis invested in this fund</span></div>
+{{ else if ne $f.growth_pct nil }}
+<div class="fact"><span class="fact-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3v9l6.5 6.5" stroke="currentColor" stroke-width="2"/></svg></span><span class="fact-label">Growth assets</span><span class="fact-value">{{ int $f.growth_pct }}%</span><span class="fact-note">Target</span></div>
 {{ end }}
 </div>
 
@@ -75,6 +86,15 @@
 <p class="sec-body">Average yearly returns after fees, next to the average of {{ $catWord }} funds with the same history. Green beats the average, orange trails it. {{ $f.reason }}</p>
 {{ else }}
 <p class="sec-body">{{ $f.reason }}</p>
+{{ end }}
+{{- /* Dollar context box (advice-screen alignment, 9 Dec). Same formula and
+     figures as the advice screen: 40000 * ((1 + r5)^5 - (1 + a5)^5) where a5 is
+     the category average shown in the 5-year tile. The past-performance strip
+     is part of the box and is never omitted. */ -}}
+{{ with $d.dollar_vs_avg_5yr }}
+{{ $dv := . }}{{ $up := ge $dv 0 }}{{ $abs := cond $up $dv (mul $dv -1) }}
+<div class="dollar-box"><div class="dollar-main"><p class="dollar-kicker">For context, over the past 5 years</p><strong class="dollar-big{{ if not $up }} dollar-down{{ end }}">{{ if $up }}+{{ end }}${{ lang.FormatNumberCustom 0 $abs }}</strong><p class="dollar-text">{{ if $up }}more{{ else }}less{{ end }} per $40,000 invested than the {{ $catWord }} category average, after fees.</p></div><p class="dollar-fine">Past performance isn't a reliable indicator of future returns.</p></div>
+<details class="how-worked"><summary>How we worked this out</summary><p>We grew $40,000 for five years at this fund's 5-year average return after fees ({{ printf "%.2f%%" $f.ret5_pct }} a year), then again at the {{ $catWord }} category average ({{ printf "%.2f%%" $cat.group_avg_ret5 }} a year), and took the difference. Returns are annualised and after fees, as at {{ $asAt }}. The figure is an illustration of past results, not a forecast.</p></details>
 {{ end }}
 {{ if $hasRet }}
 <div class="ret-grid">
@@ -93,9 +113,13 @@
 {{ end }}
 </div>
 {{ end }}
-{{ $hasWorst := ne $d.worst_year_pct nil }}{{ $hasVol := ne $d.vol_5yr nil }}
+{{- /* Worst calendar year comes from the page data (lowest full Jan to Dec year).
+     The site file's worst_year_pct is the worst ROLLING 12 months, so it is only
+     a fallback and is labelled as such, never as a calendar year. */ -}}
+{{ $hasCal := ne $d.worst_cal_pct nil }}
+{{ $hasWorst := or $hasCal (ne $d.worst_year_pct nil) }}{{ $hasVol := ne $d.vol_5yr nil }}
 {{ if or $hasWorst $hasVol }}
-<p class="sec-body">{{ if $hasWorst }}Worst calendar year since inception: <strong>{{ printf "%.1f%%" $d.worst_year_pct }}</strong>.{{ end }}
+<p class="sec-body">{{ if $hasCal }}Worst calendar year since inception: <strong>{{ printf "%.1f%%" $d.worst_cal_pct }}</strong> ({{ $d.worst_cal_year }}).{{ else if $hasWorst }}Worst 12 months since inception: <strong>{{ printf "%.1f%%" $d.worst_year_pct }}</strong>.{{ end }}
 {{- if $hasVol }} Five-year volatility sits at <strong>{{ printf "%.1f" $d.vol_5yr }}</strong>{{ if and (not $isOther) (ne $cat.group_avg_vol nil) }}{{ $diff := sub $d.vol_5yr $cat.group_avg_vol }}{{ if and (le $diff 0.5) (ge $diff -0.5) }}, close to the {{ $catWord }} category average of {{ printf "%.1f" $cat.group_avg_vol }}, so the ride has been typical for a {{ $catWord }} fund{{ else if gt $diff 0.5 }}, above the {{ $catWord }} category average of {{ printf "%.1f" $cat.group_avg_vol }}, so the ride has been bumpier than typical for a {{ $catWord }} fund{{ else }}, below the {{ $catWord }} category average of {{ printf "%.1f" $cat.group_avg_vol }}, so the ride has been smoother than typical for a {{ $catWord }} fund{{ end }}{{ end }}.{{ end }}</p>
 {{ end }}
 {{ if or $hasRet $hasWorst $hasVol }}
@@ -115,6 +139,11 @@
 <div class="glance-mix">
 <p class="mix-line">{{ $gp }}% growth assets &middot; {{ sub 100 $gp }}% income assets</p>
 <div class="mix-bar"><span class="mix-shares" style="width:{{ $gp }}%"></span></div>
+{{ if ne $d.growth_actual_pct nil }}{{ $drift := $d.drift_flag }}
+<p class="mix-actual">Target mix. Actual growth assets were {{ printf "%.1f%%" $d.growth_actual_pct }} at {{ $asAt }}{{ if eq $drift "On target" }}, on target{{ else if or (eq $drift "Mild drift") (eq $drift "High drift") }}, drifting from target{{ end }}.</p>
+{{ else }}
+<p class="mix-actual">Target mix.</p>
+{{ end }}
 <div class="mix-legend">
 {{ if gt $gp 0 }}
 <div class="mix-item"><span class="mix-dot dot-shares"></span><p><strong>Growth assets, {{ $gp }}%.</strong> {{ if $hasProp }}Mostly NZ and international shares, with some listed property.{{ else }}Mostly NZ and international shares.{{ end }}</p></div>
@@ -123,6 +152,11 @@
 <div class="mix-item"><span class="mix-dot dot-income"></span><p><strong>Income assets, {{ sub 100 $gp }}%.</strong> Bonds and cash that steady the fund when share markets fall.</p></div>
 {{ end }}
 </div>
+{{- /* Per-category copy, written once and signed off (data/finder/mix_means.json).
+     Only approved entries render. */ -}}
+{{ with index hugo.Data.finder.mix_means $cat.label }}{{ if .approved }}
+<p class="mix-means"><strong>What that means:</strong> {{ .text }}</p>
+{{ end }}{{ end }}
 </div>
 </div>
 {{ end }}
@@ -134,7 +168,11 @@
 {{ end }}
 </div>
 {{ $covSum := 0.0 }}{{ range $holds }}{{ $covSum = add $covSum .pct }}{{ end }}
-<p class="fine-line">Holdings as at {{ $asAt }}, from the fund's Disclose Register filing (top {{ len $holds }} holdings, {{ printf "%.1f%%" $covSum }} of the fund). Full list in the <a href="https://disclose-register.companiesoffice.govt.nz/">fund's PDS and register entry</a>.</p>
+{{ $pdsURL := "https://disclose-register.companiesoffice.govt.nz/" }}{{ if hasPrefix $d.pds "http" }}{{ $pdsURL = $d.pds }}{{ end }}
+{{ $nHold := "" }}{{ with $d.holdings_count }}{{ if ge . (len $holds) }}{{ $nHold = printf " of %s" (lang.FormatNumberCustom 0 .) }}{{ end }}{{ end }}
+{{- /* Coverage is left out where the top 5 sum past 100% (hedged and
+     single-holding funds): the percentage would read as nonsense. */ -}}
+<p class="fine-line">Holdings as at {{ $asAt }}, from the fund's Disclose Register filing (top {{ len $holds }}{{ $nHold }} holdings{{ if and $d.top5_cov_ok (le $covSum 100.05) }}, {{ printf "%.1f%%" $covSum }} of the fund{{ end }}). Full list in the <a href="{{ $pdsURL }}">fund's PDS and register entry</a>.</p>
 {{ else }}
 <p class="fine-line">As at {{ $asAt }}, from the fund's own disclosures. Full detail in its <a href="https://disclose-register.companiesoffice.govt.nz/">Disclose Register entry</a>.</p>
 {{ end }}
@@ -147,15 +185,20 @@
 {{ if not $ethHasData }}
 <p class="sec-body">{{ $prov }} doesn't publish this fund's holdings in enough detail for us to measure these exposures.</p>
 {{ else }}
-<p class="sec-body">How much of the fund sits in industries Kiwis most often ask to avoid, levelled against all KiwiSaver funds. Lower is better.</p>
+{{- /* Fund vs the AVERAGE OF ITS OWN CATEGORY (9 Dec), matching the advice
+     screen's group average so a fund never shows two different ratings. Other
+     has no category comparator, so it falls back to all KiwiSaver funds. */ -}}
+{{ $cmpEth := $mkt.ethics }}{{ $cmpLabel := "All KiwiSaver funds" }}{{ $cmpWhat := "all KiwiSaver funds" }}
+{{ if and (not $isOther) $cat.ethics }}{{ $cmpEth = $cat.ethics }}{{ $cmpLabel = printf "%s average" $cat.label }}{{ $cmpWhat = printf "the average of %s funds" $catWord }}{{ end }}
+<p class="sec-body">How much of the fund sits in industries Kiwis most often ask to avoid, levelled against {{ $cmpWhat }}. Lower is better.</p>
 <div class="cmp-box">
 <div class="cmp-grid">
 <div class="cmp-head"><span class="cmp-pill">Lower is better</span></div>
 <div class="cmp-head">{{ $label }}</div>
-<div class="cmp-head">All KiwiSaver funds</div>
+<div class="cmp-head">{{ $cmpLabel }}</div>
 {{ range slice "Adult entertainment" "Alcohol" "Animal testing" "Civilian weapons" "Gambling" "Nuclear power" "Tobacco" "Weapons of war" }}
 {{ $band := index $d.ethics (lower .) }}
-{{ $mb := index $mkt.ethics . }}
+{{ $mb := index $cmpEth . }}
 <div class="cmp-cell cmp-label">{{ . }}</div>
 <div class="cmp-cell {{ if or (eq $band "None") (eq $band "Low") }}cell-good{{ else if eq $band "Medium" }}cell-warn{{ else if eq $band "High" }}cell-bad{{ else if $band }}cell-worst{{ end }}">{{ $band | default "No data" }}</div>
 <div class="cmp-cell {{ if or (eq $mb "None") (eq $mb "Low") }}cell-good{{ else if eq $mb "Medium" }}cell-warn{{ else if eq $mb "High" }}cell-bad{{ else if $mb }}cell-worst{{ end }}">{{ $mb | default "No data" }}</div>
@@ -178,15 +221,17 @@
 {{ if not $d.sus_band }}
 <p class="sec-body">This fund doesn't have a sustainability rating.</p>
 {{ else }}
-<p class="sec-body">How well the fund's holdings manage environmental, social and governance risk, measured against similar funds worldwide. Higher is better.</p>
+{{ $cmpSus := $mkt.sus_band }}{{ $susLabel := "All KiwiSaver funds" }}
+{{ if and (not $isOther) $cat.sus_band }}{{ $cmpSus = $cat.sus_band }}{{ $susLabel = printf "%s average" $cat.label }}{{ end }}
+<p class="sec-body">How much of the fund sits in investments with strong environmental and social practices. Higher is better.</p>
 <div class="cmp-box">
 <div class="cmp-grid">
 <div class="cmp-head"><span class="cmp-pill">Higher is better</span></div>
 <div class="cmp-head">{{ $label }}</div>
-<div class="cmp-head">All KiwiSaver funds</div>
+<div class="cmp-head">{{ $susLabel }}</div>
 <div class="cmp-cell cmp-label">Sustainability rating</div>
 <div class="cmp-cell {{ if eq $d.sus_band "Highest" }}cell-best{{ else if eq $d.sus_band "High" }}cell-good{{ else if eq $d.sus_band "Medium" }}cell-warn{{ else if eq $d.sus_band "Low" }}cell-bad{{ else }}cell-worst{{ end }}">{{ $d.sus_band }}</div>
-{{ $msb := $mkt.sus_band }}
+{{ $msb := $cmpSus }}
 <div class="cmp-cell {{ if eq $msb "Highest" }}cell-best{{ else if eq $msb "High" }}cell-good{{ else if eq $msb "Medium" }}cell-warn{{ else if eq $msb "Low" }}cell-bad{{ else if $msb }}cell-worst{{ end }}">{{ $msb | default "No data" }}</div>
 </div>
 </div>
@@ -197,9 +242,19 @@
 <span><i class="key-good"></i>High</span>
 <span><i class="key-best"></i>Highest</span>
 </div>
-<p class="fine-line">The market comparison is recalculated each quarter across all KiwiSaver funds. Powered by Morningstar, as at {{ $asAt }}.</p>
+<p class="fine-line">{{ if eq $susLabel "All KiwiSaver funds" }}The market comparison is recalculated each quarter across all KiwiSaver funds{{ else }}The {{ $catWord }} average is recalculated each quarter across all {{ $catWord }} funds{{ end }}. Powered by Morningstar, as at {{ $asAt }}.</p>
 {{ end }}
 </section>
+
+{{- /* About [Provider]: the first one or two sentences of the scheme page's
+     About text, plus a link back to the scheme page. */ -}}
+{{ with $s.about }}
+{{ $sents := findRE `.*?[.!?](\s|$)` . 2 }}
+<section>
+<h2 class="rule-head">About <strong>{{ $prov }}</strong></h2>
+<p class="sec-body">{{ delimit $sents "" | strings.TrimSpace }} {{ if gt (int $s.fund_count) 1 }}The {{ $label }} is one of its {{ int $s.fund_count }} funds, all rated on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ else }}More on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ end }}</p>
+</section>
+{{ end }}
 
 {{ if gt (len $d.similar) 0 }}
 <section>
@@ -220,11 +275,38 @@
 </section>
 {{ end }}
 
+{{- /* How we review this fund + commission disclosure (9 Dec). The disclosure
+     line only renders once data/finder/partners.json exists (pays_fee set on
+     every scheme): a wrong "doesn't pay us" would be a disclosure error. */ -}}
+<section>
+<h2 class="rule-head">How we review <strong>this fund</strong></h2>
+<div class="how-box">
+{{ if $isOther }}
+<div class="how-step"><span class="how-n">1</span><span><strong>We rate funds against others like them.</strong> Funds in the Other category invest in a single sector or a specialist mix, so there's no fair group to compare them with, and we don't rate them.</span></div>
+{{ else }}
+<div class="how-step"><span class="how-n">1</span><span><strong>We start with every fund in its category.</strong> The {{ $label }} is compared with all {{ int $cat.fund_count }} {{ $catWord }} funds, so like is compared with like.</span></div>
+<div class="how-step"><span class="how-n">2</span><span><strong>We rank them on the numbers.</strong> Returns after fees, fees and consistency, using Morningstar data. Same test for every fund.</span></div>
+<div class="how-step"><span class="how-n">3</span><span><strong>Funds that pass make our list.</strong> The rest don't, and no provider can change that.</span></div>
+{{ end }}
+{{ if isset $s "pays_fee" }}
+<div class="how-disclose">Providers can't pay to move up that ranking. Some pay us a fee when you switch, some don't. {{ if $s.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch.{{ end }} Your fees with {{ $prov }} are the same whether you switch through BetterSaver or go direct.<p class="how-links"><a href="{{ $g.how_we_rate_url }}">How we analyse</a>{{ with $g.how_were_paid_url }} &middot; <a href="{{ . }}">How we're paid</a>{{ end }}</p></div>
+{{ end }}
+</div>
+</section>
+
 {{ partial "finder/faq-block.html" . }}
+
+{{ if not $f.restricted }}
+<section class="switch-card" id="switch">
+<h2>Ready to switch to the {{ $prov }} <strong>{{ $label }}</strong>?</h2>
+<ul class="switch-ticks">{{ range slice "FMA-licensed advice" "Free" "No look-in" }}<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#242E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ . }}</li>{{ end }}</ul>
+<a class="btn-switch btn-switch-lg" href="#switch" data-switch-fund="{{ $f.fund_slug }}">Switch to this fund</a>
+</section>
+{{ end }}
 
 <section class="cta-plain">
 <div class="cta-illust" aria-hidden="true"></div>
-<h2>Find a better KiwiSaver fund today</h2>
+<h2>Not sure this is the right fund?</h2>
 <p class="cta-sub">Tell us a bit about yourself and we'll recommend a KiwiSaver fund that fits your situation, whether you're joining for the first time or switching.</p>
 <a class="btn-navy" href="{{ $g.quiz_url }}">Get my KiwiSaver recommendation</a>
 <p class="cta-fine">Takes about 2 minutes &amp; it's free</p>

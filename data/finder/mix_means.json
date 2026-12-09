@@ -1,0 +1,23 @@
+{
+ "_note": "'What that means' box under the growth/income mix on fund pages. Per category, written once, never generated. Generic to the fund's risk level, never to the visitor. Only entries with approved: true render. All five signed off by Joe, 9 Dec 2026.",
+ "Aggressive": {
+  "approved": true,
+  "text": "a fund that's mostly or all shares like this one has the biggest ups and downs of any category, and the most room to grow over the long run. It suits money you won't need for roughly ten years or more."
+ },
+ "Growth": {
+  "approved": true,
+  "text": "a share-heavy fund like this one goes up and down more from year to year, and tends to grow more over the long run. It suits money you won't need for roughly seven years or more."
+ },
+ "Balanced": {
+  "approved": true,
+  "text": "a fund with a fairly even mix of shares and bonds like this one moves less from year to year than a growth fund, and tends to grow less over the long run. It suits money you won't need for roughly five years or more."
+ },
+ "Conservative": {
+  "approved": true,
+  "text": "a bond-heavy fund like this one moves much less from year to year than a share-heavy one, and tends to grow more slowly. It suits money you expect to use within the next few years."
+ },
+ "Defensive": {
+  "approved": true,
+  "text": "a fund that's mostly bonds and cash like this one is the steadiest kind, with small ups and downs and modest growth. It suits money you may need soon."
+ }
+}

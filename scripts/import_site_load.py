@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 """Import the BetterSaver site-load CSV into data/finder/*.json.
 
-Usage: python3 -I scripts/import_site_load.py <site_load.csv> <data_as_at YYYY-MM-DD>
+Usage: python3 -I scripts/import_site_load.py <site_load.csv> <data_as_at YYYY-MM-DD> [page_data_funds.csv]
+
+The optional page-data CSV (bettersaver_page_data_funds_v1 and later) adds the
+fields the site file doesn't carry, joined on fund_id: worst calendar year,
+holdings count and top-5 coverage. Every figure the site file does carry
+(fees, returns, averages, ratings, ethics) still comes from the site file
+(Joe, 9 Dec 2026: stay on v78.20 figures).
+
+Who pays BetterSaver a fee comes from data/finder/partners.json, never from
+the CSV: that list changes and a wrong "doesn't pay us" is a disclosure error.
 
 Generates schemes.json, funds.json, categories.json and updates review.json's
 data_as_at. Restricted flags are carried over from the existing schemes.json
@@ -11,6 +20,7 @@ import csv, json, re, sys, os
 from datetime import datetime
 
 CSV_PATH, AS_AT = sys.argv[1], sys.argv[2]
+PAGE_DATA_PATH = sys.argv[3] if len(sys.argv) > 3 else None
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'finder')
 
 CAT_ORDER = ['Aggressive', 'Growth', 'Balanced', 'Conservative', 'Defensive', 'Other']
@@ -48,6 +58,14 @@ def num(v):
         return None
 
 rows = list(csv.DictReader(open(CSV_PATH, newline='', encoding='utf-8-sig')))
+
+page_data = {}
+if PAGE_DATA_PATH:
+    page_data = {r['fund_id'].strip(): r for r in csv.DictReader(open(PAGE_DATA_PATH, newline='', encoding='utf-8-sig'))}
+
+partners_path = os.path.join(OUT, 'partners.json')
+partners_cfg = json.load(open(partners_path)) if os.path.exists(partners_path) else None
+paying = {x.strip().lower() for x in (partners_cfg or {}).get('schemes', [])}
 
 # --- categories ---
 cats = []
@@ -195,13 +213,32 @@ for r in rows:
         nm = (r.get(f'holding{i}_name') or '').strip()
         pc = num(r.get(f'holding{i}_pct'))
         nm = ' '.join(nm.split())
-        if nm and pc is not None:
+        # zero or negative lines are accounting entries (Admin Fees, Creditors,
+        # Net Current Assets, prepaid applications), not investments
+        if nm and pc is not None and pc > 0:
             holdings.append({'name': nm.title() if nm.isupper() else nm, 'pct': pc})
     detail['holdings'] = holdings
     eth = {}
     for lbl, pref in (('Adult entertainment','adult_entertainment'),('Alcohol','alcohol'),('Animal testing','animal_testing'),('Civilian weapons','small_arms'),('Gambling','gambling'),('Nuclear power','nuclear'),('Tobacco','tobacco'),('Weapons of war','controversial_weapons')):
         eth[lbl] = band_label(r.get(pref + '_band'))
     detail['ethics'] = eth
+    # --- page-data enrichment (fields the site file doesn't carry) ---
+    pd = page_data.get(r['fund_id'].strip())
+    if pd:
+        wc = num(pd.get('worst_calendar_year_pct'))
+        wy = (pd.get('worst_calendar_year') or '').strip()
+        if wc is not None and wy:
+            detail['worst_cal_pct'] = wc
+            detail['worst_cal_year'] = wy
+        hc = num(pd.get('holdings_count'))
+        if hc: detail['holdings_count'] = int(hc)
+        # blank in the page data where the top 5 sum past 100% (hedged and
+        # single-holding funds): no coverage line for those
+        detail['top5_cov_ok'] = bool((pd.get('top5_holdings_pct') or '').strip())
+    # dollar context box: 40000 * ((1 + r5)^5 - (1 + a5)^5), whole dollars,
+    # from the same figures the page shows (advice-screen formula)
+    if ret5 is not None and peer is not None:
+        detail['dollar_vs_avg_5yr'] = int(round(40000 * ((1 + ret5 / 100) ** 5 - (1 + peer / 100) ** 5)))
     f['detail'] = detail
     reason = no_emdash((r.get('fund_list_reason') or '').strip())
     if reason: f['reason'] = reason
@@ -220,6 +257,9 @@ out_schemes = []
 for s in sorted(schemes.values(), key=lambda x: x['scheme_name']):
     flags = s.pop('partner_flags')
     s['partner_state'] = 'all' if all(flags) else ('some' if any(flags) else 'none')
+    # disclosure line: only when partners.json exists; otherwise hidden
+    if partners_cfg is not None:
+        s['pays_fee'] = s['scheme_name'].strip().lower() in paying
     s['partnered'] = any(flags)
     v = s.pop('value_nzd')
     s['total_value'] = money(v)
@@ -393,6 +433,18 @@ for s in out_schemes:
 
 
 market['sus_band'] = band_of(market_sus_mean)
+
+# category ethics + sustainability averages for the fund page comparison
+# (fund vs ITS OWN category, matching the advice screen's group average)
+for c in cats:
+    sub = [r for r in rows if slugify('Other' if r['category'].strip() in ('', 'Single-sector') else r['category'].strip()) == c['risk_type']]
+    if c['label'] == 'Other' or not sub:
+        c['ethics'] = None; c['sus_band'] = None; continue
+    c['ethics'] = {label: band_of(mean([norm_score(r, prefix) for r in sub])) for label, prefix in ETHICS}
+    # sustainability scores come in five fixed steps (0/25/50/75/100 = None to
+    # Highest), so the category average takes the nearest step
+    sm = mean([sus_score(r) for r in sub])
+    c['sus_band'] = None if sm is None else ['None', 'Low', 'Medium', 'High', 'Highest'][int(round(sm / 25.0))]
 json.dump(market, open(os.path.join(OUT, 'market.json'), 'w'), indent=1)
 
 os.makedirs(OUT, exist_ok=True)
