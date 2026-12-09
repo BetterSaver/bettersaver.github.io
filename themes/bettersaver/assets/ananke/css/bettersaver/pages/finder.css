@@ -1140,3 +1140,9 @@ a.side-card{min-height:72px}
 .chart-sec .chart-controls{gap:10px 18px}
 }
 @media(min-width:721px){#cc-cats .fx-type,#cc-periods .fx-type{padding:0 14px}}
+
+/* ===== 9 Dec: Funds view return button picks the period (one button) ===== */
+.cc-ret-cell{position:relative}
+.cc-ret-btn .cc-ret-chev{margin-left:4px;flex:none}
+.cc-ret-menu{min-width:170px;text-align:left}
+.cc-ret-sep{display:block;height:1px;margin:4px 6px;background:var(--border-soft)}

@@ -131,11 +131,10 @@
 <div class="fxview" id="fxv-funds" hidden>
 <section class="fx-wrap chart-sec">
 <h2 class="chart-h">Every fund&rsquo;s return. <em>And the fee that comes out of it.</em></h2>
-<p class="chart-sub">Pick a risk level and a return period, then sort the list by fund, fee or return.</p>
+<p class="chart-sub">Pick a risk level, then sort the list by fund, fee or return. The return button also picks the period.</p>
 <div class="chart-card">
 <div class="chart-controls">
 <div class="fx-typepills" id="cc-cats" role="group" aria-label="Risk level"></div>
-<div class="fx-typepills" id="cc-periods" role="group" aria-label="Return period"></div>
 </div>
 <p class="fx-count cc-fine">Returns are annualised, after fees and before tax. Past performance isn&rsquo;t a reliable indicator of future returns. Data: BetterSaver dataset {{ site.Data.finder.review.dataset_version | default "" }}, as at {{ dateFormat "2 January 2006" site.Data.finder.review.data_as_at }}.</p>
 </div>
@@ -169,7 +168,13 @@
   var PERIODS = ['3', '5', '7', '10'].filter(function (p) {
     return CATS.some(function (c) { return DATA[c].some(function (f) { return f.r[p] !== undefined; }); });
   });
+  // 'All' shows every categorised fund; Growth stays the default (Joe, 9 Dec)
   var state = { cat: 'Growth', period: '5', sortBy: 'ret', sortDir: 'desc' };
+  var menuOpen = false;
+  function catAvg(c, p) {
+    var v = DATA[c].map(function (f) { return f.r[p]; }).filter(function (x) { return x !== undefined && x !== null; });
+    return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null;
+  }
   var q = document.getElementById('fx-q');
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pills(el, items, key) {
@@ -185,15 +190,21 @@
     });
   }
   function render() {
-    pills(document.getElementById('cc-cats'), CATS.map(function (c) { return { n: c, v: c }; }), 'cat');
-    pills(document.getElementById('cc-periods'), PERIODS.map(function (p) { return { n: p + ' years', v: p }; }), 'period');
+    pills(document.getElementById('cc-cats'), ['All'].concat(CATS).map(function (c) { return { n: c, v: c }; }), 'cat');
+    var all = state.cat === 'All';
     var qv = (q && q.value || '').trim().toLowerCase();
-    var funds = DATA[state.cat].map(function (f) {
-      var net = f.r[state.period];
-      if (net === undefined || net === null) return null;
-      return { name: f.name, url: f.url, fee: f.fee, net: net };
-    }).filter(Boolean);
-    // average of the funds shown for this risk level and period, before search narrows the list
+    var avgByCat = {};
+    CATS.forEach(function (c) { avgByCat[c] = catAvg(c, state.period); });
+    var funds = [];
+    (all ? CATS : [state.cat]).forEach(function (c) {
+      DATA[c].forEach(function (f) {
+        var net = f.r[state.period];
+        if (net === undefined || net === null) return;
+        funds.push({ name: f.name, url: f.url, fee: f.fee, net: net, cat: c });
+      });
+    });
+    // colour against the average of the fund's own category for this period (in one
+    // category that is the average of the funds shown); before search narrows the list
     var avgNet = funds.length ? funds.reduce(function (s, f) { return s + f.net; }, 0) / funds.length : 0;
     var cohort = funds.length;
     if (qv) funds = funds.filter(function (f) { return f.name.toLowerCase().indexOf(qv) !== -1; });
@@ -206,7 +217,7 @@
     var firstDir = { name: 'asc', fee: 'asc', ret: 'desc' };
     var heads = document.getElementById('cc-heads');
     heads.innerHTML = '';
-    [{ k: 'name', n: 'Fund' }, { k: 'fee', n: 'Fee' }, { k: 'ret', n: state.period + '-yr return' }].forEach(function (h) {
+    [{ k: 'name', n: 'Fund' }, { k: 'fee', n: 'Fee' }].forEach(function (h) {
       var on = state.sortBy === h.k;
       var b = document.createElement('button');
       b.type = 'button';
@@ -216,19 +227,55 @@
       b.onclick = function () {
         if (on) { state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc'; }
         else { state.sortBy = h.k; state.sortDir = firstDir[h.k]; }
-        render();
+        menuOpen = false; render();
       };
       heads.appendChild(b);
     });
+    // one button for the return: it sorts by return and its menu picks the period and direction
+    var retOn = state.sortBy === 'ret';
+    var cell = document.createElement('span');
+    cell.className = 'ret-head-cell cc-ret-cell';
+    var rb = document.createElement('button');
+    rb.type = 'button';
+    rb.className = 'fx-th fx-sorth fx-sorth-num cc-ret-btn' + (retOn ? ' fx-sorth-on' : '');
+    rb.setAttribute('aria-haspopup', 'true');
+    rb.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
+    rb.setAttribute('aria-sort', retOn ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+    rb.innerHTML = state.period + '-yr return' + (retOn ? '<span class="fx-sortarrow" aria-hidden="true">' + (state.sortDir === 'asc' ? '\u2191' : '\u2193') + '</span>' : '') +
+      '<svg class="cc-ret-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    rb.onclick = function (e) { e.stopPropagation(); menuOpen = !menuOpen; render(); };
+    cell.appendChild(rb);
+    var menu = document.createElement('span');
+    menu.className = 'ret-menu cc-ret-menu' + (menuOpen ? ' ret-menu-open' : '');
+    function opt(label, on, fn) {
+      var o = document.createElement('button');
+      o.type = 'button';
+      o.className = 'ret-opt' + (on ? ' ret-opt-on' : '');
+      o.textContent = label;
+      o.onclick = function (e) { e.stopPropagation(); fn(); menuOpen = false; render(); };
+      menu.appendChild(o);
+    }
+    PERIODS.forEach(function (p) {
+      opt(p + '-yr return', state.period === p, function () {
+        state.period = p;
+        if (state.sortBy !== 'ret') { state.sortBy = 'ret'; state.sortDir = 'desc'; }
+      });
+    });
+    var sep = document.createElement('span'); sep.className = 'cc-ret-sep'; menu.appendChild(sep);
+    opt('Highest first', retOn && state.sortDir === 'desc', function () { state.sortBy = 'ret'; state.sortDir = 'desc'; });
+    opt('Lowest first', retOn && state.sortDir === 'asc', function () { state.sortBy = 'ret'; state.sortDir = 'asc'; });
+    cell.appendChild(menu);
+    heads.appendChild(cell);
     var list = document.getElementById('cc-list');
     list.innerHTML = '';
     funds.forEach(function (f) {
       var a = document.createElement('a');
       a.className = 'fx-row fxf-grid fxs-row';
       a.href = f.url;
-      a.innerHTML = '<span class="fx-fundid"><span class="fx-fundname">' + esc(f.name) + '</span></span>' +
+      var cmp = all ? avgByCat[f.cat] : avgNet;
+      a.innerHTML = '<span class="fx-fundid"><span class="fx-fundname">' + esc(f.name) + '</span>' + (all ? '<span class="fx-fundsub">' + f.cat + '</span>' : '') + '</span>' +
         '<span class="fx-cell-num">' + f.fee.toFixed(2) + '%</span>' +
-        '<span class="fx-cell-num ' + (f.net > avgNet ? 'val-good' : 'val-warn') + '" style="font-weight:600">' + f.net.toFixed(2) + '%</span>' +
+        '<span class="fx-cell-num ' + (f.net > cmp ? 'val-good' : 'val-warn') + '" style="font-weight:600">' + f.net.toFixed(2) + '%</span>' +
         '<span class="row-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>';
       list.appendChild(a);
     });
@@ -237,8 +284,10 @@
     var sortLabel = state.sortBy === 'name' ? (state.sortDir === 'asc' ? 'name, A to Z' : 'name, Z to A')
       : (state.sortBy === 'fee' ? 'fee, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first')
       : state.period + '-year return, ' + (state.sortDir === 'asc' ? 'lowest first' : 'highest first'));
-    document.getElementById('cc-ltitle').textContent = qv ? state.cat + ' funds matching \u201c' + qv + '\u201d' : 'Every ' + state.cat.toLowerCase() + ' fund';
-    document.getElementById('cc-lnote').textContent = (qv ? funds.length + ' of ' + cohort : cohort) + ' funds with ' + state.period + '-year history, sorted by ' + sortLabel + '. Average after fees: ' + avgNet.toFixed(1) + '% a year.';
+    var catWord = all ? '' : state.cat.toLowerCase() + ' ';
+    document.getElementById('cc-ltitle').textContent = qv ? (all ? 'Funds' : state.cat + ' funds') + ' matching \u201c' + qv + '\u201d' : 'Every ' + catWord + 'fund';
+    document.getElementById('cc-lnote').textContent = (qv ? funds.length + ' of ' + cohort : cohort) + ' funds with ' + state.period + '-year history, sorted by ' + sortLabel + '. ' +
+      (all ? 'Green beats the average of its own category, orange trails it.' : 'Average after fees: ' + avgNet.toFixed(1) + '% a year.');
   }
   // view toggle: Providers (default) | Funds; search follows the active view
   var view = 'providers';
@@ -253,6 +302,10 @@
   }
   vts.forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
   if (q) q.addEventListener('input', function () { if (view === 'funds') render(); });
+  document.addEventListener('click', function (e) {
+    if (menuOpen && !(e.target.closest && e.target.closest('.cc-ret-cell'))) { menuOpen = false; render(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) { menuOpen = false; render(); } });
   render();
 })();
 </script>
