@@ -263,8 +263,9 @@ for r in rows:
         if "doesn't have a sustainability rating" not in text: err(rel, 'sus no-data sentence missing')
 
     # FAQ fee dollars
-    per10k = round(fee * 100)
-    if f"about ${per10k} a year" not in text: err(rel, 'FAQ $/10k wrong')
+    per40k = int(fee * 400 + 0.5)  # same rounding as Hugo's math.Round
+    if f"On a $40,000 balance that is about ${per40k:,} a year" not in text and f"On a $40,000 balance that is about ${per40k} a year" not in text:
+        err(rel, 'FAQ $/40k wrong')
 
     # switch FAQ, buttons, card, disclosure
     if sslug in restricted:
