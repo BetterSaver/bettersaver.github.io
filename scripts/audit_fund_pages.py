@@ -158,11 +158,13 @@ for r in rows:
     r5 = num(r['return_5yr_pct'])
     if not other and r5 is not None and cat['r5'] is not None:
         dv = round(40000 * ((1 + r5 / 100) ** 5 - (1 + cat['r5'] / 100) ** 5))
-        want = (f"+${dv:,}" if dv >= 0 else f"${-dv:,}") + " " + ("more" if dv >= 0 else "less") + " per $40,000 invested"
-        if want not in text: err(rel, f'dollar box wrong (want {want})')
+        # shown once, in the How it stacks up card
+        want = "Worth " + f"${abs(dv):,}" + " " + ("more" if dv >= 0 else "less") + " per $40,000 than the average"
+        if want not in text: err(rel, f'dollar line wrong (want {want})')
+        if text.count('per $40,000') != 1: err(rel, 'dollar figure shown more than once')
         if "Past performance isn't a reliable indicator of future returns." not in text: err(rel, 'past-performance strip missing')
-    elif 'per $40,000 invested' in text:
-        err(rel, 'dollar box shown without both figures')
+    elif 'per $40,000' in text:
+        err(rel, 'dollar line shown without both figures')
 
     # performance tiles
     for ylab, col, ak in (('3 years','return_3yr_pct','r3'), ('5 years','return_5yr_pct','r5'),
@@ -200,12 +202,13 @@ for r in rows:
         if 'Worst calendar year' in text: err(rel, 'rolling 12 months labelled as calendar year')
     vol = num(r['vol_5yr'])
     if vol is not None:
-        if f"Five-year volatility sits at {vol:.1f}" not in text:
+        if f"Five-year volatility sits at {vol:.1f}" not in text and f"Five-year volatility of {vol:.1f}," not in text:
             err(rel, 'volatility missing/wrong')
         elif not other and cat['vol'] is not None:
             diff = vol - cat['vol']
             word = 'close to' if abs(diff) <= 0.5 else ('above' if diff > 0.5 else 'below')
-            if f"{word} the {g.lower()} category average of {cat['vol']:.1f}" not in text:
+            gauge = f"Five-year volatility of {vol:.1f}, against {cat['vol']:.1f} for the average {g.lower()} fund"
+            if f"{word} the {g.lower()} category average of {cat['vol']:.1f}" not in text and gauge not in text:
                 err(rel, f'vol comparison wrong (want {word} {cat["vol"]:.1f})')
 
     # holdings
