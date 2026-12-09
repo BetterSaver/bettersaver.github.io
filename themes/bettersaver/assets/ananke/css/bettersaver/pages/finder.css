@@ -1300,26 +1300,43 @@ details.sec-card[open] .sec-chev{transform:rotate(180deg)}
 .finder-scope .dollar-line+.how-worked{margin-top:6px}
 .prov-stat .yes-tick{display:inline-flex;align-items:center;gap:6px}
 .fee-grid .vs-avg{white-space:normal}
-/* Funds view on desktop (10 Dec): compact table rows, numbers easier to scan */
+/* Desktop lists as a grid of the phone cards (10 Dec, Joe: "not a spreadsheet").
+   Funds: 2 across with the phone sort button. Providers: 2 across, 3 on wide screens. */
 @media(min-width:721px){
-.finder-scope #cc-list>a.fx-row.fxf-grid{min-height:0;padding:13px 22px;grid-template-columns:minmax(0,1fr)110px 130px 24px;column-gap:16px;transition:background .12s}
-.finder-scope #cc-tablewrap .fx-thead.fxf-grid{grid-template-columns:minmax(0,1fr)110px 130px 24px;column-gap:16px;padding:12px 22px 10px;background:#F7F8FB}
-
-.finder-scope #cc-list>a.fx-row.fxf-grid:hover{background:#F2EEFF}
-.finder-scope #cc-list>a.fx-row.fxf-grid .fx-fundname{font-size:15px}
-.finder-scope #cc-list>a.fx-row.fxf-grid .fx-cell-num{font-size:15px;font-variant-numeric:tabular-nums}
-}
-@media(min-width:721px){
-.finder-scope #cc-tablewrap .fx-thead.fxf-grid .fx-sorth-num,.finder-scope #cc-tablewrap .fx-thead.fxf-grid .cc-ret-cell{justify-content:flex-end;justify-self:end;text-align:right}
-}
-/* Providers view on desktop (10 Dec): same compact table as the Funds view; the
-   provider name under a scheme that already starts with it is hidden, as on phones */
-@media(min-width:721px){
-.finder-scope #fxs-rows>a.fx-row.fxs-row{min-height:0;padding:13px 22px;grid-template-columns:minmax(0,1fr)90px 24px;column-gap:16px;transition:background .12s}
-.finder-scope #fxs-rows .fx-thead.fxs-grid{grid-template-columns:minmax(0,1fr)90px 24px;column-gap:16px;padding:12px 22px 10px;background:#F7F8FB}
-.finder-scope #fxs-rows .fx-thead.fxs-grid>:nth-child(2){justify-self:end;text-align:right}
-.finder-scope #fxs-rows>a.fx-row.fxs-row:hover{background:#F2EEFF}
-.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-fundname{font-size:15px}
-.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-cell-num{font-size:15px;font-variant-numeric:tabular-nums;justify-self:end}
+.finder-scope .fx-tablewrap:has(#fxs-rows),.finder-scope #cc-tablewrap{background:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+.finder-scope #fxs-rows,.finder-scope #cc-tablewrap>.fx-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.finder-scope #fxs-rows>.fx-thead,.finder-scope #cc-tablewrap .fx-thead{grid-column:1/-1;background:none;border:0;box-shadow:none;padding:0 0 4px}
+/* the cards */
+.finder-scope #fxs-rows>a.fx-row.fxs-row,.finder-scope #cc-list>a.fx-row.fxf-grid{background:#fff;border:1px solid rgba(36,46,84,.10);border-radius:16px;box-shadow:0 2px 10px rgba(36,46,84,.05);min-height:0;transition:box-shadow .15s,border-color .15s,transform .15s}
+.finder-scope #fxs-rows>a.fx-row.fxs-row:hover,.finder-scope #cc-list>a.fx-row.fxf-grid:hover{background:#fff;border-color:rgba(124,58,237,.35);box-shadow:0 6px 18px rgba(36,46,84,.10);transform:translateY(-1px)}
+/* fund card: the phone layout (name on top, Fee and Return under it) */
+.finder-scope #cc-list>a.fx-row.fxf-grid{grid-template-columns:auto auto minmax(0,1fr) 20px;grid-template-areas:"name name name chev" "fee ret . chev";column-gap:22px;row-gap:8px;padding:16px 18px;align-items:center}
+.finder-scope #cc-list>a.fx-row.fxf-grid .fx-fundid{grid-area:name}
+.finder-scope #cc-list>a.fx-row.fxf-grid>.fx-cell-num:nth-child(2){grid-area:fee;justify-content:flex-start;text-align:left}
+.finder-scope #cc-list>a.fx-row.fxf-grid>.fx-cell-num:nth-child(3){grid-area:ret;justify-content:flex-start;text-align:left}
+.finder-scope #cc-list>a.fx-row.fxf-grid .row-chev{grid-area:chev}
+.finder-scope #cc-list>a.fx-row.fxf-grid>.fx-cell-num{font-size:16px;font-variant-numeric:tabular-nums}
+.finder-scope #cc-list>a.fx-row.fxf-grid>.fx-cell-num::before{margin-right:6px;font:500 13px/1 var(--font-sans);color:var(--text-muted)}
+.finder-scope #cc-list>a.fx-row.fxf-grid>.fx-cell-num:nth-child(2)::before{content:"Fee"}
+.finder-scope #cc-list>a.fx-row.fxf-grid>.fx-cell-num:nth-child(3)::before{content:"Return"}
+.finder-scope #cc-list>a.fx-row.fxf-grid .fx-fundname{font-size:16px}
+/* fund sort: the phone sort button instead of column headings */
+.finder-scope #cc-tablewrap .fx-thead.fxf-grid{display:block}
+.finder-scope #cc-tablewrap .fx-thead.fxf-grid::before{content:none}
+.finder-scope #cc-tablewrap .fx-thead .fx-th,.finder-scope #cc-tablewrap .fx-thead .ret-head-cell{display:none}
+.finder-scope #cc-tablewrap .fx-thead .cc-msort{display:block;width:max-content;min-width:320px;position:relative}
+/* provider card */
+.finder-scope #fxs-rows>a.fx-row.fxs-row{grid-template-columns:minmax(0,1fr) auto 20px;column-gap:14px;padding:18px}
+.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-fundname{font-size:16px}
+.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-cell-num{font-size:16px;font-variant-numeric:tabular-nums}
+.finder-scope #fxs-rows>a.fx-row.fxs-row .fx-cell-num::before{content:"Funds";margin-right:6px;font:500 13px/1 var(--font-sans);color:var(--text-muted)}
 .finder-scope #fxs-rows .fx-fundsub-dup{display:none}
+/* provider sort headings become a small pill row */
+.finder-scope #fxs-rows>.fx-thead.fxs-grid{display:flex;align-items:center;gap:8px}
+.finder-scope #fxs-rows>.fx-thead.fxs-grid::before{content:"Sort by";font:600 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-right:2px}
+.finder-scope #fxs-rows>.fx-thead.fxs-grid>.fx-th{border:1px solid rgba(36,46,84,.14);border-radius:999px;padding:8px 14px;background:#fff;min-height:36px}
+.finder-scope #fxs-rows>.fx-thead.fxs-grid>span:not(.fx-th){display:none}
 }
+@media(min-width:1024px){.finder-scope #fxs-rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:721px){.finder-scope #fxs-rows>.fx-thead.fxs-grid>span.fx-th{display:none}}
+.finder-scope #fxs-rows>a.fx-row[hidden],.finder-scope #cc-list>a.fx-row[hidden]{display:none!important}
