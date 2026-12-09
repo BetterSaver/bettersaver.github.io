@@ -56,7 +56,8 @@
 {{ end }}
 <label class="fx-search">
 <span class="search-ico">{{ partial "finder/icon.html" (dict "name" "search" "size" 18) }}</span>
-<input type="search" id="fx-q" placeholder="{{ if $fundsOn }}Search by fund or provider, e.g. Milford{{ else }}Search by scheme or provider, e.g. Milford{{ end }}" aria-label="Search">
+<input type="search" id="fx-q" placeholder="{{ if $fundsOn }}Search by fund or provider, e.g. Milford{{ else }}Search by scheme or provider, e.g. Milford{{ end }}" data-short-placeholder="Search, e.g. Milford" aria-label="Search">
+<script>(function(){var q=document.getElementById('fx-q');if(!q||!window.matchMedia)return;var m=window.matchMedia('not all and (min-width: 561px)'),full=q.placeholder;function set(){q.placeholder=m.matches?q.dataset.shortPlaceholder:full}set();m.addEventListener&&m.addEventListener('change',set)})();</script>
 </label>
 </div>
 </section>
@@ -70,7 +71,7 @@
 </div>
 <p class="fx-hint">Tap a column heading to sort &middot; open a scheme for its funds</p>
 </div>
-<p class="fx-legend">A provider runs a scheme, and the scheme holds its funds; each page covers one scheme. &ldquo;Restricted&rdquo; schemes are only open to certain groups, like one employer&rsquo;s staff.</p>
+<p class="fx-legend">Each scheme is one provider&rsquo;s set of KiwiSaver funds. &ldquo;Restricted&rdquo; schemes are only open to certain groups, like one employer&rsquo;s staff.</p>
 <div class="fx-tablewrap">
 <div class="fx-table fx-stable" id="fxs-rows">
 <div class="fx-thead fxs-grid">
@@ -88,7 +89,8 @@
 <a class="fx-row fxs-grid fxs-row" href="/kiwisaver-funds/{{ $s.scheme_slug }}/" data-name="{{ lower $s.scheme_name }} {{ lower $s.provider_name }}" data-funds="{{ $n }}" data-nz="{{ $s.nz_owned | default "" }}" data-default="{{ cond (eq $s.default_provider "yes") "yes" "no" }}">
 <span class="fx-fundid">
 <span class="fx-fundname">{{ $s.scheme_name }}{{ if $s.restricted }} <span class="fx-restpill">Restricted</span>{{ end }}{{ if eq $s.default_provider "yes" }} <span class="fx-restpill">Default provider</span>{{ end }}</span>
-<span class="fx-fundsub">{{ $s.provider_name }}</span>
+{{- /* the provider name repeats the start of most scheme names: phones drop it then */ -}}
+<span class="fx-fundsub{{ if hasPrefix (lower $s.scheme_name) (lower $s.provider_name) }} fx-fundsub-dup{{ end }}">{{ $s.provider_name }}</span>
 </span>
 <span class="fx-cell-num">{{ $n }}</span>
 <span class="row-chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 18) }}</span>
