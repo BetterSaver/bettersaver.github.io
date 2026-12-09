@@ -2,8 +2,8 @@
      launches January: noindexed, out of the sitemap, nothing public links here
      until the one-release flip. Static, no scripts. Every figure comes from the
      dataset; anything the data can't back is omitted per fund (sections degrade
-     and auto-heal as columns land). List-membership labels only, never
-     "Recommended" as a public label. No "Who might it suit" section (30 Nov). */ -}}
+     and auto-heal as columns land). Information only (9 Dec): no verdict, list,
+     rating or review wording anywhere. No "Who might it suit" section (30 Nov). */ -}}
 {{ $f := .Params.fund }}
 {{ $s := .Params.scheme }}
 {{ $d := $f.detail }}
@@ -17,7 +17,6 @@
 {{ $isOther := eq $f.risk_type "other" }}
 {{ $catWord := lower $cat.label }}
 {{ $schemeURL := printf "/kiwisaver-funds/%s/" $s.scheme_slug }}
-{{ $v := partial "finder/verdict-meta.html" (dict "fund" $f "cat" $cat) }}
 {{ $asAt := dateFormat "2 January 2006" $r.data_as_at }}
 
 <section class="scheme-hero">
@@ -27,7 +26,7 @@
 <span class="chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 14) }}</span><a href="{{ $schemeURL }}">{{ $s.scheme_name }}</a>
 <span class="chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 14) }}</span><span class="here">{{ $label }}</span>
 </nav>
-<p class="eyebrow">KiwiSaver fund review</p>
+<p class="eyebrow">KiwiSaver fund</p>
 <h1>{{ $prov }} <strong>{{ $label }}</strong></h1>
 {{- /* The answer sentence: plain HTML text directly under the H1 (the line AI
      tools quote). Management style deliberately left out (Joe, 30 Nov). */ -}}
@@ -39,13 +38,7 @@
 {{ else }}
 <p class="lede">The {{ $full }} is a {{ $catWord }} fund{{ $growthClause }}, charging {{ printf "%.2f%%" $f.fee_pct }} a year.</p>
 {{ end }}
-<div class="verdict-row">
-<span class="verdict-pill {{ if $v.rec }}pill-rec{{ else }}pill-muted{{ end }}">{{ partial "finder/icon.html" (dict "name" $v.icon "size" 14) }}
-{{ $v.label }}</span>
-<span class="verdict-date">Reviewed {{ dateFormat "2 January 2006" $r.last_reviewed }} by our licensed advice team</span>
-<a class="howrate" href="{{ $g.how_we_rate_url }}">How we rate funds</a>
-</div>
-{{- /* Switch button on every fund regardless of list status (9 Dec), never on
+{{- /* Switch button on every fund (there is no list status on public pages), never on
      restricted schemes. href/data-switch-fund are placeholders: devs wire the
      real destination and pass the fund identifier. */ -}}
 {{ if not $f.restricted }}
@@ -80,12 +73,12 @@
 <section>
 <h2 class="rule-head">How has the <strong>{{ $label }}</strong> performed?</h2>
 {{ $hasRet := or (ne $f.ret3_pct nil) (ne $f.ret5_pct nil) (ne $f.ret7_pct nil) (ne $f.ret10_pct nil) }}
-{{ if $isOther }}
-<p class="sec-body">{{ if $hasRet }}Average yearly returns after fees. {{ end }}{{ $f.reason }}</p>
-{{ else if $hasRet }}
-<p class="sec-body">Average yearly returns after fees, next to the average of {{ $catWord }} funds with the same history. Green beats the average, orange trails it. {{ $f.reason }}</p>
+{{ if not $hasRet }}
+<p class="sec-body">This fund doesn't have a long enough record to show average yearly returns yet.</p>
+{{ else if $isOther }}
+<p class="sec-body">Average yearly returns after fees. Funds in the Other category invest in a single sector or a specialist mix, so there's no category average to compare them with.</p>
 {{ else }}
-<p class="sec-body">{{ $f.reason }}</p>
+<p class="sec-body">Average yearly returns after fees, next to the average of {{ $catWord }} funds with the same history. Green beats the average, orange trails it.</p>
 {{ end }}
 {{- /* Dollar context box (advice-screen alignment, 9 Dec). Same formula and
      figures as the advice screen: 40000 * ((1 + r5)^5 - (1 + a5)^5) where a5 is
@@ -252,57 +245,50 @@
 {{ $sents := findRE `.*?[.!?](\s|$)` . 2 }}
 <section>
 <h2 class="rule-head">About <strong>{{ $prov }}</strong></h2>
-<p class="sec-body">{{ delimit $sents "" | strings.TrimSpace }} {{ if gt (int $s.fund_count) 1 }}The {{ $label }} is one of its {{ int $s.fund_count }} funds, all rated on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ else }}More on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ end }}</p>
+<p class="sec-body">{{ delimit $sents "" | strings.TrimSpace }} {{ if gt (int $s.fund_count) 1 }}The {{ $label }} is one of its {{ int $s.fund_count }} funds, all listed on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ else }}More on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ end }}</p>
 </section>
 {{ end }}
 
+{{- /* Other funds from BetterSaver partners (9 Dec): same category, partner
+     funds only, ordered by score (picked in the importer). Hidden when none
+     qualify. Heading and disclosure line need Joe's sign-off. */ -}}
 {{ if gt (len $d.similar) 0 }}
 <section>
-<h2 class="rule-head">{{ $cat.label }} funds people compare with <strong>this fund</strong></h2>
+<h2 class="rule-head">Other {{ $catWord }} funds from <strong>BetterSaver partners</strong></h2>
 <div class="prov-grid">
 {{ range $d.similar }}
 <a class="side-card" href="/kiwisaver-funds/{{ .scheme_slug }}/{{ .fund_slug }}/">
 <span class="side-copy">
 <span class="side-title">{{ .title }}</span>
-<span class="side-sub">{{ printf "%.2f%%" .fee_pct }} fee{{ if ne .ret5_pct nil }} &middot; {{ printf "%.2f%%" .ret5_pct }} a year over 5 years{{ end }}{{ if .listed }} &middot; Makes our list{{ end }}</span>
+<span class="side-sub">{{ printf "%.2f%%" .fee_pct }} fee{{ if ne .ret5_pct nil }} &middot; {{ printf "%.2f%%" .ret5_pct }} a year over 5 years{{ end }}</span>
 <span class="side-view">View fund &rarr;</span>
 </span>
 <span class="side-chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 18) }}</span>
 </a>
 {{ end }}
 </div>
-<p class="fine-line">{{ $cat.label }} funds of a similar size.{{ if gt (int $s.fund_count) 1 }} All {{ int $s.fund_count }} {{ $prov }} funds are rated on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ else }} More detail on the <a href="{{ $schemeURL }}">{{ $s.scheme_name }} page</a>.{{ end }}</p>
+<p class="fine-line">{{ $cat.label }} funds from providers that pay BetterSaver a fee when you switch.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
 </section>
 {{ end }}
-
-{{- /* How we review this fund + commission disclosure (9 Dec). The disclosure
-     line only renders once data/finder/partners.json exists (pays_fee set on
-     every scheme): a wrong "doesn't pay us" would be a disclosure error. */ -}}
-<section>
-<h2 class="rule-head">How we review <strong>this fund</strong></h2>
-<div class="how-box">
-{{ if $isOther }}
-<div class="how-step"><span class="how-n">1</span><span><strong>We rate funds against others like them.</strong> Funds in the Other category invest in a single sector or a specialist mix, so there's no fair group to compare them with, and we don't rate them.</span></div>
-{{ else }}
-<div class="how-step"><span class="how-n">1</span><span><strong>We start with every fund in its category.</strong> The {{ $label }} is compared with all {{ int $cat.fund_count }} {{ $catWord }} funds, so like is compared with like.</span></div>
-<div class="how-step"><span class="how-n">2</span><span><strong>We rank them on the numbers.</strong> Returns after fees, fees and consistency, using Morningstar data. Same test for every fund.</span></div>
-<div class="how-step"><span class="how-n">3</span><span><strong>Funds that pass make our list.</strong> The rest don't, and no provider can change that.</span></div>
-{{ end }}
-{{- /* Fund level: inside a paying scheme a fund can still not pay (e.g. Milford's
-     KiwiSaver Cash Fund), so the line follows the fund, not the scheme. */ -}}
-{{ if isset $f "pays_fee" }}
-<div class="how-disclose">Providers can't pay to move up that ranking. Some pay us a fee when you switch, some don't. {{ if $f.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch to this fund.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch to this fund.{{ end }} Your fees with {{ $prov }} are the same whether you switch through BetterSaver or go direct.<p class="how-links"><a href="{{ $g.how_we_rate_url }}">How we analyse</a>{{ with $g.how_were_paid_url }} &middot; <a href="{{ . }}">How we're paid</a>{{ end }}</p></div>
-{{ end }}
-</div>
-</section>
 
 {{ partial "finder/faq-block.html" . }}
 
 {{ if not $f.restricted }}
 <section class="switch-card" id="switch">
-<h2>Ready to switch to the {{ $prov }} <strong>{{ $label }}</strong>?</h2>
-<ul class="switch-ticks">{{ range slice "FMA-licensed advice" "Free" "No look-in" }}<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#242E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ . }}</li>{{ end }}</ul>
+<h2>Ready to switch to the <strong>{{ $full }}</strong>?</h2>
 <a class="btn-switch btn-switch-lg" href="#switch" data-switch-fund="{{ $f.fund_slug }}">Switch to this fund</a>
+<p class="switch-sub">2 minutes. Nothing moves until you confirm.</p>
+<ul class="switch-ticks">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5v-14z"/><path d="M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5"/><path d="M9 7.5h6"/></svg>FMA licensed</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.2V5a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0l-7-7a2 2 0 0 1-.6-1.4z"/><circle cx="8" cy="8" r="1.3"/></svg>Free</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>No lock-in</li>
+</ul>
+{{- /* Commission disclosure: partner-only (9 Dec), at fund level because a
+     fund inside a paying scheme can still not pay (Milford's Cash Fund). For
+     non-paying funds nothing renders: no "doesn't pay us" line. */ -}}
+{{ if $f.pays_fee }}
+<p class="switch-fine"><strong>{{ $prov }} pays us a fee if you switch.</strong> Your fees with {{ $prov }} are the same whether you switch through BetterSaver or go direct.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
+{{ end }}
 </section>
 {{ end }}
 
@@ -314,11 +300,11 @@
 <p class="cta-fine">Takes about 2 minutes &amp; it's free</p>
 </section>
 
-<div class="review-band">
+<div class="data-band">
   <div><span class="rb-label">Data as at</span><span class="rb-value">{{ $asAt }}</span></div>
-  <div><span class="rb-label">Last reviewed</span><span class="rb-value">{{ dateFormat "2 January 2006" $r.last_reviewed }}, by our licensed advice team</span></div>
+  <div><span class="rb-label">Last updated</span><span class="rb-value">{{ dateFormat "2 January 2006" $r.last_reviewed }}</span></div>
   <div><span class="rb-label">Source</span><span class="rb-value">{{ $r.source_label }}</span></div>
-  <div><span class="rb-label">Next review</span><span class="rb-value">{{ dateFormat "January 2006" $r.next_review }}</span></div>
+  <div><span class="rb-label">Next update</span><span class="rb-value">{{ dateFormat "January 2006" $r.next_review }}</span></div>
 </div>
 
 <p class="page-disclaimer">{{ $g.fsp_line }}</p>

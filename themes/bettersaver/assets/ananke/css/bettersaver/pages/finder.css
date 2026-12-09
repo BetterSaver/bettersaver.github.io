@@ -563,10 +563,10 @@ body.fx-traypad{padding-bottom:96px}
 .sus-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:18px 20px;border-radius:12px;background:rgba(0,214,113,.08);box-shadow:inset 0 0 0 1px rgba(0,214,113,.25)}
 .sus-row .sus-txt{font:400 15px/1.5 var(--font-sans);color:var(--text-default)}
 .sus-row .sus-txt strong{font-weight:600;color:var(--bs-navy)}
-.review-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px;padding:20px 24px;border-radius:12px;background:var(--surface-subtle)}
-.review-band div{display:flex;flex-direction:column;gap:4px}
-.review-band .rb-label{font:600 10px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.review-band .rb-value{font:600 14px/1.4 var(--font-sans);color:var(--bs-navy)}
+.data-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px;padding:20px 24px;border-radius:12px;background:var(--surface-subtle)}
+.data-band div{display:flex;flex-direction:column;gap:4px}
+.data-band .rb-label{font:600 10px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.data-band .rb-value{font:600 14px/1.4 var(--font-sans);color:var(--bs-navy)}
 .page-disclaimer{margin:0;text-align:center;font:400 13px/1.6 var(--font-sans);color:var(--text-muted)}
 .cta-plain{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:16px 0 8px}
 .cta-plain h2{margin:0;font:400 clamp(30px,4.5vw,44px)/1.15 var(--font-display);letter-spacing:-.015em;color:var(--bs-navy);text-wrap:pretty}
@@ -1020,3 +1020,28 @@ a.side-card{min-height:72px}
 .finder-scope a,.finder-scope button,.finder-scope summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(120,60,240,.14)}
 @media(prefers-reduced-motion:reduce){.finder-scope *,.finder-scope *::before,.finder-scope *::after,.sticky-switch{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){.sticky-switch{opacity:1!important;pointer-events:auto!important}}
+
+/* ===== 9 Dec: information-only pages (phone first) ===== */
+/* scheme fund list: Fund, Fee, Return, Switch; no rating or why columns */
+.scheme-funds .frow{grid-template-areas:"name name" "fee ret" "sw sw"}
+@media(min-width:721px){
+.scheme-funds .ftable-head,.scheme-funds .frow{grid-template-columns:minmax(0,1fr) 88px 124px 88px;grid-template-areas:none}
+.scheme-funds .frow .frow-name{grid-area:auto;grid-column:1;grid-row:1}
+.scheme-funds .frow .frow-fee{grid-area:auto;grid-column:2;grid-row:1}
+.scheme-funds .frow .frow-ret{grid-area:auto;grid-column:3;grid-row:1}
+.scheme-funds .frow .frow-sw{grid-area:auto;grid-column:4;grid-row:1;justify-self:end}
+}
+/* fund page switch card, styled like the advice screen's "Start my switch" card */
+.scheme-page .switch-card{padding:28px 16px 24px;border-radius:24px}
+.scheme-page .switch-card h2{max-width:480px;font:400 clamp(24px,5.6vw,32px)/1.25 var(--font-display)}
+.scheme-page .switch-card h2 strong{font-weight:500}
+.scheme-page .switch-card .btn-switch{width:100%;max-width:480px;min-height:56px;font-size:17px}
+.switch-sub{margin:0;font:400 15px/1.4 var(--font-sans);color:rgba(255,255,255,.85)}
+.scheme-page .switch-ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:4px 0 0;padding:0;list-style:none}
+.scheme-page .switch-ticks li{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.3 var(--font-sans);color:#fff}
+.scheme-page .switch-ticks svg{color:#B79CFF;flex:0 0 auto}
+.switch-fine{margin:4px 0 0;max-width:560px;font:400 13px/1.5 var(--font-sans);color:rgba(255,255,255,.78)}
+.switch-fine strong{color:#fff;font-weight:600}
+.finder-scope .switch-fine a{color:#fff;text-decoration:underline}
+@media(min-width:481px){.scheme-page .switch-ticks{gap:10px 24px}.scheme-page .switch-ticks li{gap:8px;font-size:14px}}
+@media(min-width:721px){.scheme-page .switch-card{padding:36px 24px 28px}.scheme-page .switch-card .btn-switch{width:100%;max-width:480px}}
