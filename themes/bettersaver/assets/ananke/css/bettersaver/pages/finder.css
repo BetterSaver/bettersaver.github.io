@@ -1093,6 +1093,7 @@ a.side-card{min-height:72px}
 @media(min-width:561px){
 .facts-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;background:none;border-radius:0;box-shadow:none}
 .facts-strip .fact-ico,.facts-strip .fact-label,.facts-strip .fact-value,.facts-strip .fact-note{grid-column:auto;grid-row:auto}
+.facts-strip .fact-ico{align-self:flex-start}
 .facts-strip .fact-note{text-align:left}
 .facts-strip .fact,.facts-strip .fact+.fact{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px;background:#fff;border-radius:10px;box-shadow:0 8px 32px -10px rgba(36,46,84,.22),inset 0 0 0 1px var(--border-soft)}
 .facts-strip .fact-label{flex:0 1 auto}
@@ -1189,3 +1190,105 @@ a.side-card{min-height:72px}
 }
 /* the search input never outgrows its box (its built-in 20-character minimum grows with large text) */
 .fx-search input{min-width:0}
+
+/* ===================================================================
+   9 Dec: scheme and fund pages restyled like the advice screen
+   (navy hero, folding section cards, stacks-up table, ups-and-downs
+   gauge, allocation bar). Phone first; desktop additions at 721px.
+   =================================================================== */
+/* light grey page so the white cards read as cards */
+.finder-scope:has(.scheme-page){background:#F3F5F9}
+/* the site nav floats over heroes: on these pages it's white from the start so the navy band can't swallow it */
+body:has(.scheme-hero) nav.fixed{background:#fff;box-shadow:0 1px 0 rgba(36,46,84,.08)}
+
+/* navy hero */
+.finder-scope .scheme-hero{background:var(--bs-navy);color:#fff}
+.finder-scope .scheme-hero h1{color:#fff}
+.finder-scope .scheme-hero h1 strong{color:#7DE8B5}
+.finder-scope .scheme-hero .eyebrow{color:#C3A8FF}
+.finder-scope .scheme-hero .crumbs a,.finder-scope .scheme-hero .crumbs .chev{color:rgba(255,255,255,.85)}
+.finder-scope .scheme-hero .crumbs .here{color:rgba(255,255,255,.6)}
+.finder-scope .scheme-hero .lede{color:rgba(255,255,255,.84)}
+.finder-scope .scheme-hero .hero-actions span{color:rgba(255,255,255,.7)}
+.finder-scope .scheme-hero .hero-funds-btn{background:#fff;color:var(--bs-navy)}
+
+/* section cards */
+.sec-card{display:block;margin:0;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(36,46,84,.05),inset 0 0 0 1px var(--border-soft)}
+.finder-scope summary.sec-head{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none}
+.finder-scope summary.sec-head::-webkit-details-marker{display:none}
+.sec-head-static{display:flex;align-items:flex-start;gap:12px;padding:16px}
+.sec-ico{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(153,102,255,.12);color:var(--bs-purple-contrast)}
+.sec-ico-green{background:rgba(31,160,100,.13);color:#1B7A4B}
+.sec-titles{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sec-eyebrow{font:600 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.finder-scope .sec-title{margin:0;padding:0;border:0;font:400 20px/1.25 var(--font-display);color:var(--bs-navy)}
+.sec-title strong{font-weight:500}
+.sec-chev{flex:none;display:flex;color:var(--bs-purple-contrast);transition:transform .2s}
+details.sec-card[open] .sec-chev{transform:rotate(180deg)}
+.sec-body-wrap{padding:0 16px 18px}
+/* the article spaces sections 44px apart; consecutive cards sit closer, as a stack */
+.scheme-page>.sec-card+.sec-card{margin-top:-32px}
+/* the site's +/- toggle icon gives way to the card chevron */
+.finder-scope details.sec-card>summary.sec-head::after{content:none;display:none}
+.sec-body-wrap>:first-child{margin-top:0}
+.sec-card .sec-body{margin-top:0}
+@media(hover:hover){.finder-scope summary.sec-head:hover .sec-title{color:var(--bs-purple-contrast)}}
+
+/* how it stacks up */
+.stack-sub{display:block;margin-top:4px;font:400 14px/1.45 var(--font-sans);color:var(--text-muted)}
+.stack-sub strong{font-weight:700}
+.stack-table{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding:4px 12px 6px;border-radius:12px;background:#F6F7FB}
+.stack-h{display:flex;align-items:center;gap:6px;padding:10px 6px;font:600 11px/1.2 var(--font-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.stack-h:first-child{padding-left:0}
+.stack-h i{flex:none;width:8px;height:8px;border-radius:50%}
+.dot-this{background:var(--bs-navy)}
+.dot-avg{background:var(--bs-purple)}
+.stack-label,.stack-v{display:flex;align-items:center;padding:12px 8px;border-top:1px solid var(--border-soft);font:400 15px/1.3 var(--font-sans);color:var(--bs-navy)}
+.stack-label{padding-left:0}
+.stack-v{font-weight:600;font-variant-numeric:tabular-nums}
+.stack-card .fine-line{margin-top:10px}
+
+/* ups and downs gauge */
+.gauge-box{margin:16px 0;padding:16px;border-radius:12px;background:#F6F7FB}
+.gauge-kicker{margin:0;font:600 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.gauge-title{margin:4px 0 12px;font:400 21px/1.25 var(--font-display);color:var(--bs-navy)}
+.gauge{position:relative;height:62px;margin:0 30px}
+.gauge-track{position:absolute;left:0;right:0;top:28px;height:6px;border-radius:3px;background:#DCE0EB}
+.gauge-this{position:absolute;top:20px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bs-purple);box-shadow:0 0 0 4px rgba(153,102,255,.25)}
+.gauge-this span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:700 12px/1 var(--font-sans);color:var(--bs-purple-contrast)}
+.gauge-typical{position:absolute;top:22px;width:2px;height:18px;margin-left:-1px;border-radius:1px;background:var(--bs-navy)}
+.gauge-typical span{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12px/1 var(--font-sans);color:var(--bs-navy)}
+.gauge-ends{display:flex;justify-content:space-between;margin-top:2px;font:500 12px/1.2 var(--font-sans);color:var(--text-muted)}
+.gauge-text{margin:12px 0 0;font:400 14px/1.5 var(--font-sans);color:var(--text-default)}
+
+/* allocation bar: shares / property / bonds and cash / other */
+.mix-bar-alloc{gap:2px;background:none}
+.mix-seg{display:block;height:100%}
+.mix-seg.shares,.dot-shares{background:var(--bs-purple)}
+.mix-seg.property,.dot-property{background:#8A90A6}
+.mix-seg.bonds-and-cash,.dot-bonds-and-cash{background:var(--bs-navy)}
+.mix-seg.other,.dot-other{background:#CDBBFF}
+.mix-split{margin:12px 0 4px;font:400 15px/1.5 var(--font-sans);color:var(--text-default)}
+
+/* provider stats */
+.prov-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.prov-stat{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:#F6F7FB}
+.prov-stat strong{font:400 20px/1.15 var(--font-display);color:var(--bs-navy);overflow-wrap:anywhere}
+.prov-stat span{font:500 12px/1.3 var(--font-sans);color:var(--text-muted)}
+
+/* sticky switch bar sits on a white bar, advice-screen style */
+.sticky-switch{background:#fff;box-shadow:0 -6px 20px rgba(36,46,84,.12)}
+
+@media(min-width:721px){
+.scheme-page>.sec-card+.sec-card{margin-top:-24px}
+.finder-scope summary.sec-head,.sec-head-static{padding:20px 24px}
+.sec-body-wrap{padding:0 24px 24px}
+.finder-scope .sec-title{font-size:24px}
+.sec-ico{width:40px;height:40px}
+.stack-table{padding:4px 18px 8px}
+.stack-h{font-size:12px}
+.gauge-box{padding:20px}
+}
+/* return tiles stay 2 x 2 inside the narrower card on phones */
+.sec-card .ret-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:721px){.sec-card .ret-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}

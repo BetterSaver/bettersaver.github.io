@@ -104,7 +104,11 @@ for label in CAT_ORDER:
                  'group_avg_ret3': _pavg('return_3yr_pct'),
                  'group_avg_ret7': _pavg('return_7yr_pct'),
                  'group_avg_ret10': _pavg('return_10yr_pct'),
-                 'group_avg_vol': _pavg('vol_5yr')})
+                 'group_avg_vol': _pavg('vol_5yr'),
+                 # range of 5-year volatility in the category, for the fund page's
+                 # "ups and downs" gauge (fewest to most)
+                 'vol_min': (min(v for v in (num(r.get('vol_5yr')) for r in sub) if v is not None) if label != 'Other' and any(num(r.get('vol_5yr')) is not None for r in sub) else None),
+                 'vol_max': (max(v for v in (num(r.get('vol_5yr')) for r in sub) if v is not None) if label != 'Other' and any(num(r.get('vol_5yr')) is not None for r in sub) else None)})
 
 # --- restricted carry-over ---
 restricted_slugs = set()

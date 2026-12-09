@@ -56,14 +56,17 @@
 {{ end }}
 </div>
 
-<section>
-<h2 class="rule-head">About <strong>{{ $prov }}</strong></h2>
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "building" "eyebrow" "The provider" "title" (printf "About <strong>%s</strong>" (htmlEscape $prov))) }}
+<div class="sec-body-wrap">
 <p class="sec-body">{{ $s.about }} Facts on this page are sourced from the Disclose Register and {{ $prov }}’s own disclosures.</p>
-</section>
+</div>
+</details>
 
 {{ if or $s.sw_good $s.sw_warn }}
-<section>
-<h2 class="rule-head">{{ if and $s.sw_good $s.sw_warn }}Where <strong>{{ $prov }}</strong> stands out, and where it doesn't{{ else if $s.sw_good }}Where <strong>{{ $prov }}</strong> stands out{{ else }}Worth weighing with <strong>{{ $prov }}</strong>{{ end }}</h2>
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "thumb" "eyebrow" "Strengths and watch-outs" "title" (cond (and $s.sw_good $s.sw_warn) (printf "Where <strong>%s</strong> stands out, and where it doesn&rsquo;t" (htmlEscape $prov)) (cond (gt (len $s.sw_good) 0) (printf "Where <strong>%s</strong> stands out" (htmlEscape $prov)) (printf "Worth weighing with <strong>%s</strong>" (htmlEscape $prov))))) }}
+<div class="sec-body-wrap">
 <div class="sw-grid">
 {{ if $s.sw_good }}
 <div class="sw-card">
@@ -83,7 +86,8 @@
 {{ end }}
 </div>
 <p class="fine-line">Every point above comes from the data on this page.</p>
-</section>
+</div>
+</details>
 {{ end }}
 
 <section class="scheme-funds" id="funds">
@@ -207,8 +211,9 @@
 </script>
 </section>
 
-<section>
-<h2 class="rule-head">How ethical are <strong>{{ $prov }}</strong> funds?</h2>
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "heart" "eyebrow" "Ethics" "title" (printf "How ethical are <strong>%s</strong> funds?" (htmlEscape $prov))) }}
+<div class="sec-body-wrap">
 {{ $ethHasData := false }}{{ range $b := $s.ethics }}{{ if $b }}{{ $ethHasData = true }}{{ end }}{{ end }}
 {{ if not $ethHasData }}
 <p class="sec-body">{{ $prov }} doesn’t publish its holdings in enough detail for us to measure these exposures.</p>
@@ -237,10 +242,12 @@
 </div>
 <p class="fine-line">A simple average across the scheme’s funds, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Funds in the Other category included.</p>
 {{ end }}
-</section>
+</div>
+</details>
 
-<section>
-<h2 class="rule-head">How sustainable are <strong>{{ $prov }}</strong> funds?</h2>
+<details class="sec-card" open data-fold>
+{{ partial "finder/sec-head.html" (dict "icon" "leaf" "eyebrow" "Sustainability" "title" (printf "How sustainable are <strong>%s</strong> funds?" (htmlEscape $prov))) }}
+<div class="sec-body-wrap">
 {{ if not $s.sus_band }}
 <p class="sec-body">{{ $prov }} doesn’t publish its holdings in enough detail for us to measure this.</p>
 {{ else }}
@@ -268,7 +275,10 @@
 {{ end }}
 <p class="fine-line">Recalculated each quarter from the same data. Powered by Morningstar, as at {{ dateFormat "2 January 2006" $r.data_as_at }}.</p>
 {{ end }}
-</section>
+</div>
+</details>
+
+{{ partial "finder/fold-script.html" . }}
 
 {{ partial "finder/faq-block.html" . }}
 
