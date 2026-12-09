@@ -3,8 +3,8 @@
      on scheme pages only. Per the dev notes: never Review or AggregateRating. */ -}}
 {{- $isFund := eq .Params.record_type "fund" -}}
 {{- $s := .Params.scheme -}}
-{{- $r := site.Data.finder.review -}}
-{{- $funds := where site.Data.finder.funds "scheme_slug" $s.scheme_slug -}}
+{{- $r := hugo.Data.finder.review -}}
+{{- $funds := where hugo.Data.finder.funds "scheme_slug" $s.scheme_slug -}}
 {{- $faqs := partial "finder/faq-items.html" . -}}
 {{- $org := dict
   "@type" "Organization"

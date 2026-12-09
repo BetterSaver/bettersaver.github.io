@@ -97,6 +97,11 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -15.66,
+   "worst_cal_year": "2022",
+   "holdings_count": 77,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 6182,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -232,6 +237,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.85,
+   "worst_cal_year": "2022",
+   "holdings_count": 1411,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3783,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -355,6 +365,11 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -20.82,
+   "worst_cal_year": "2008",
+   "holdings_count": 1201,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4376,
    "similar": [
     {
      "scheme_slug": "nz-funds-kiwisaver-scheme",
@@ -478,6 +493,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 1893,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4461,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -609,6 +629,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -16.31,
+   "worst_cal_year": "2022",
+   "holdings_count": 4148,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2280,
    "similar": [
     {
      "scheme_slug": "kernel-kiwisaver-plan",
@@ -736,6 +761,11 @@
     "Tobacco": "Medium",
     "Weapons of war": "Medium"
    },
+   "worst_cal_pct": -13.02,
+   "worst_cal_year": "2022",
+   "holdings_count": 398,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -638,
    "similar": [
     {
      "scheme_slug": "simplicity-kiwisaver-scheme",
@@ -863,6 +893,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -15.66,
+   "worst_cal_year": "2022",
+   "holdings_count": 78,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 6647,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -994,6 +1029,11 @@
     "Tobacco": "High",
     "Weapons of war": "Medium"
    },
+   "worst_cal_pct": -27.46,
+   "worst_cal_year": "2008",
+   "holdings_count": 7550,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4065,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -1125,6 +1165,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -20.0,
+   "worst_cal_year": "2022",
+   "holdings_count": 2437,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1621,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -1256,6 +1301,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -15.42,
+   "worst_cal_year": "2022",
+   "holdings_count": 645,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3811,
    "similar": [
     {
      "scheme_slug": "milford-kiwisaver-plan",
@@ -1391,6 +1441,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -29.93,
+   "worst_cal_year": "2008",
+   "holdings_count": 4222,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -27,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -1522,6 +1577,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -21.99,
+   "worst_cal_year": "2008",
+   "holdings_count": 2434,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 187,
    "similar": [
     {
      "scheme_slug": "nz-funds-kiwisaver-scheme",
@@ -1645,6 +1705,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -16.74,
+   "worst_cal_year": "2022",
+   "holdings_count": 1311,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 860,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -1772,6 +1837,11 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -17.92,
+   "worst_cal_year": "2008",
+   "holdings_count": 1284,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1977,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -1907,6 +1977,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.75,
+   "worst_cal_year": "2022",
+   "holdings_count": 4507,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2087,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -2034,6 +2109,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -12.93,
+   "worst_cal_year": "2022",
+   "holdings_count": 9,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3279,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -2165,6 +2245,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -13.81,
+   "worst_cal_year": "2022",
+   "holdings_count": 2457,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1820,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -2296,6 +2381,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.63,
+   "worst_cal_year": "2022",
+   "holdings_count": 176,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -14509,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -2427,6 +2517,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -7.07,
+   "worst_cal_year": "2018",
+   "holdings_count": 194,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -21277,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -2520,6 +2615,10 @@
     "Tobacco": "Medium",
     "Weapons of war": "Medium"
    },
+   "worst_cal_pct": 10.41,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -2649,6 +2748,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": 11.58,
+   "worst_cal_year": "2024",
+   "holdings_count": 2247,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -2778,6 +2881,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 11.59,
+   "worst_cal_year": "2024",
+   "holdings_count": 2247,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "kernel-kiwisaver-plan",
@@ -2907,6 +3014,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 14.35,
+   "worst_cal_year": "2025",
+   "holdings_count": 4242,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -3032,6 +3143,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 13.36,
+   "worst_cal_year": "2025",
+   "holdings_count": 2352,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -3165,6 +3280,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 12.1,
+   "worst_cal_year": "2025",
+   "holdings_count": 757,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -3294,6 +3413,8 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 3353,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -3427,6 +3548,8 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 627,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -3560,6 +3683,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 351,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -3649,18 +3774,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 0.7872
-    },
-    {
-     "name": "Cogent Nom Int Csh A",
-     "pct": 0.0
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0156
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.1338
     }
    ],
    "ethics": {
@@ -3673,6 +3786,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 8.98,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -3758,18 +3875,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 1.0688
-    },
-    {
-     "name": "Cogent Nom Int Csh A",
-     "pct": 0.0
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0165
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -1.1769
     }
    ],
    "ethics": {
@@ -3782,6 +3887,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 5,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -3877,6 +3984,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -3994,10 +4102,6 @@
     {
      "name": "Debtors",
      "pct": 0.9408
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.1161
     }
    ],
    "ethics": {
@@ -4010,6 +4114,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 10,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -4115,10 +4221,6 @@
     {
      "name": "Debtors",
      "pct": 2.6419
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.1006
     }
    ],
    "ethics": {
@@ -4131,6 +4233,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 6,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -4236,6 +4340,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 4,
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -4333,6 +4439,10 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 12.42,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -4426,6 +4536,10 @@
     "Tobacco": "Medium",
     "Weapons of war": "Medium"
    },
+   "worst_cal_pct": 10.85,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -4559,6 +4673,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 14.04,
+   "worst_cal_year": "2025",
+   "holdings_count": 2029,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -4672,6 +4790,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 14.36,
+   "worst_cal_year": "2025",
+   "holdings_count": 6,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -4801,6 +4923,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": 11.59,
+   "worst_cal_year": "2024",
+   "holdings_count": 2247,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "pathfinder-kiwisaver-plan",
@@ -4938,6 +5064,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 458,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -5067,6 +5195,8 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "holdings_count": 11,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -5196,6 +5326,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 14.42,
+   "worst_cal_year": "2025",
+   "holdings_count": 289,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "evidential-kiwisaver-scheme",
@@ -5289,6 +5423,8 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -5382,6 +5518,10 @@
     "Tobacco": "Medium",
     "Weapons of war": "Medium"
    },
+   "worst_cal_pct": 10.24,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -5515,6 +5655,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 13.97,
+   "worst_cal_year": "2025",
+   "holdings_count": 983,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -5644,6 +5788,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 14.96,
+   "worst_cal_year": "2025",
+   "holdings_count": 1432,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -5759,6 +5907,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.04,
+   "worst_cal_year": "2022",
+   "holdings_count": 7,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3519,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -5858,6 +6011,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.52,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1464,
    "similar": [
     {
      "scheme_slug": "evidential-kiwisaver-scheme",
@@ -5985,6 +6143,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -22.67,
+   "worst_cal_year": "2008",
+   "holdings_count": 4927,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4759,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -6116,6 +6279,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -14.71,
+   "worst_cal_year": "2022",
+   "holdings_count": 6824,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 5634,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -6243,6 +6411,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.91,
+   "worst_cal_year": "2022",
+   "holdings_count": 789,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2326,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -6370,6 +6543,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.91,
+   "worst_cal_year": "2022",
+   "holdings_count": 358,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 11879,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -6497,6 +6675,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.88,
+   "worst_cal_year": "2022",
+   "holdings_count": 4078,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3119,
    "similar": [
     {
      "scheme_slug": "generate-kiwisaver-scheme",
@@ -6632,6 +6815,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.06,
+   "worst_cal_year": "2022",
+   "holdings_count": 4222,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 408,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -6723,6 +6911,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.83,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3119,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -6854,6 +7047,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.52,
+   "worst_cal_year": "2022",
+   "holdings_count": 5820,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -178,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -6985,6 +7183,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.31,
+   "worst_cal_year": "2022",
+   "holdings_count": 812,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3093,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -7116,6 +7319,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -22.35,
+   "worst_cal_year": "2008",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4056,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -7247,6 +7455,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -15.85,
+   "worst_cal_year": "2008",
+   "holdings_count": 3075,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1724,
    "similar": [
     {
      "scheme_slug": "simplicity-kiwisaver-scheme",
@@ -7378,6 +7591,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.24,
+   "worst_cal_year": "2022",
+   "holdings_count": 824,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1907,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -7505,6 +7723,11 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -16.45,
+   "worst_cal_year": "2008",
+   "holdings_count": 1308,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2695,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -7640,6 +7863,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.71,
+   "worst_cal_year": "2022",
+   "holdings_count": 6009,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3039,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -7767,6 +7995,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -13.78,
+   "worst_cal_year": "2022",
+   "holdings_count": 96,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4895,
    "similar": [
     {
      "scheme_slug": "christian-kiwisaver-scheme",
@@ -7902,6 +8135,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.66,
+   "worst_cal_year": "2022",
+   "holdings_count": 466,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 561,
    "similar": [
     {
      "scheme_slug": "pie-kiwisaver-scheme",
@@ -8033,6 +8271,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.83,
+   "worst_cal_year": "2022",
+   "holdings_count": 599,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -909,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -8168,6 +8411,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.91,
+   "worst_cal_year": "2022",
+   "holdings_count": 4507,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1594,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -8295,6 +8543,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -22.19,
+   "worst_cal_year": "2008",
+   "holdings_count": 5657,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -733,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -8422,6 +8675,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -22.08,
+   "worst_cal_year": "2008",
+   "holdings_count": 5657,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -733,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -8521,6 +8779,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -14.15,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2458,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -8648,6 +8911,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -16.31,
+   "worst_cal_year": "2008",
+   "holdings_count": 5657,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -3296,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -8775,6 +9043,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -16.11,
+   "worst_cal_year": "2008",
+   "holdings_count": 5657,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -3320,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -8906,6 +9179,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -15.3,
+   "worst_cal_year": "2022",
+   "holdings_count": 988,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1582,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -9033,6 +9311,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -21.86,
+   "worst_cal_year": "2008",
+   "holdings_count": 5657,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -733,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -9132,6 +9415,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -14.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -405,
    "similar": [
     {
      "scheme_slug": "evidential-kiwisaver-scheme",
@@ -9259,6 +9547,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -16.41,
+   "worst_cal_year": "2008",
+   "holdings_count": 5657,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -3320,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -9386,6 +9679,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -5.26,
+   "worst_cal_year": "2018",
+   "holdings_count": 43,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "Runs a specialist ethical mandate with an asset mix unlike any mainstream category, so it isn't rated against a peer group."
@@ -9488,6 +9785,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -24.4,
+   "worst_cal_year": "2022",
+   "holdings_count": 22,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -6452,
    "similar": [
     {
      "scheme_slug": "pathfinder-kiwisaver-plan",
@@ -9583,6 +9885,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -15.84,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -4160,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -9714,6 +10021,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -17.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -5713,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -9804,6 +10116,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -17.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -8659,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -9895,6 +10212,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -17.22,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -11564,
    "similar": [
     {
      "scheme_slug": "evidential-kiwisaver-scheme",
@@ -10026,6 +10348,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -17.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 1419,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -6199,
    "similar": [
     {
      "scheme_slug": "shaw-and-partners-kiwisaver-scheme",
@@ -10119,6 +10446,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 11.96,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -10252,6 +10583,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 9.0,
+   "worst_cal_year": "2025",
+   "holdings_count": 4148,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -10342,6 +10677,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": 2907,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -10471,6 +10808,8 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 3510,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -10600,6 +10939,8 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 3508,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -10685,18 +11026,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 0.7124
-    },
-    {
-     "name": "Cogent Nom Int Csh A",
-     "pct": 0.0
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.016
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0233
     }
    ],
    "ethics": {
@@ -10709,6 +11038,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 12.09,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "evidential-kiwisaver-scheme",
@@ -10806,14 +11139,6 @@
     {
      "name": "Cogent Nom Int Csh A",
      "pct": 0.0157
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0161
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0181
     }
    ],
    "ethics": {
@@ -10826,6 +11151,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 6.81,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -10915,18 +11244,6 @@
     {
      "name": "Outstanding Settlement Receipts - NZD",
      "pct": 0.031
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0062
-    },
-    {
-     "name": "NZD BNP Paribas A/C",
-     "pct": -0.0092
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0166
     }
    ],
    "ethics": {
@@ -10939,6 +11256,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 4.15,
+   "worst_cal_year": "2025",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -11028,10 +11349,6 @@
     {
      "name": "Cash at Bank (NZD)",
      "pct": 0.0256
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.093
     }
    ],
    "ethics": {
@@ -11044,6 +11361,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -11153,10 +11472,6 @@
     {
      "name": "Cash at Bank (NZD)",
      "pct": 1.9429
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.0922
     }
    ],
    "ethics": {
@@ -11169,6 +11484,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 7,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -11266,6 +11583,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 0.3,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "evidential-kiwisaver-scheme",
@@ -11395,6 +11716,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 12.86,
+   "worst_cal_year": "2025",
+   "holdings_count": 91,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -11485,6 +11810,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -1557,
    "similar": [
     {
      "scheme_slug": "christian-kiwisaver-scheme",
@@ -11586,6 +11913,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 10.33,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -11683,6 +12014,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -11784,6 +12117,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 7.01,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -11911,6 +12248,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -15.21,
+   "worst_cal_year": "2008",
+   "holdings_count": 4927,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3611,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -12026,6 +12368,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.61,
+   "worst_cal_year": "2022",
+   "holdings_count": 7,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1818,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -12153,6 +12500,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -6.26,
+   "worst_cal_year": "2022",
+   "holdings_count": 358,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 9563,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -12284,6 +12636,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -6.09,
+   "worst_cal_year": "2022",
+   "holdings_count": 955,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 927,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -12415,6 +12772,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.54,
+   "worst_cal_year": "2022",
+   "holdings_count": 6817,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2696,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -12550,6 +12912,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -20.62,
+   "worst_cal_year": "2008",
+   "holdings_count": 4222,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 146,
    "similar": [
     {
      "scheme_slug": "simplicity-kiwisaver-scheme",
@@ -12681,6 +13048,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.17,
+   "worst_cal_year": "2022",
+   "holdings_count": 5820,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -507,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -12808,6 +13180,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.89,
+   "worst_cal_year": "2022",
+   "holdings_count": 4078,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2068,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -12939,6 +13316,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -12.18,
+   "worst_cal_year": "2022",
+   "holdings_count": 3075,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1644,
    "similar": [
     {
      "scheme_slug": "milford-kiwisaver-plan",
@@ -13070,6 +13452,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -13.03,
+   "worst_cal_year": "2008",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2444,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -13201,6 +13588,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -11.93,
+   "worst_cal_year": "2022",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 194,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -13328,6 +13720,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.12,
+   "worst_cal_year": "2022",
+   "holdings_count": 164,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 8651,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -13455,6 +13852,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.89,
+   "worst_cal_year": "2022",
+   "holdings_count": 95,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3279,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -13586,6 +13988,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 3075,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1342,
    "similar": [
     {
      "scheme_slug": "simplicity-kiwisaver-scheme",
@@ -13721,6 +14128,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -10.38,
+   "worst_cal_year": "2022",
+   "holdings_count": 6009,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1968,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -13856,6 +14268,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -10.51,
+   "worst_cal_year": "2022",
+   "holdings_count": 886,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1001,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -13983,6 +14400,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.35,
+   "worst_cal_year": "2022",
+   "holdings_count": 33,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1744,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -14114,6 +14536,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.27,
+   "worst_cal_year": "2022",
+   "holdings_count": 599,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1200,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -14241,6 +14668,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.66,
+   "worst_cal_year": "2022",
+   "holdings_count": 6186,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -675,
    "similar": [
     {
      "scheme_slug": "anz-kiwisaver-scheme",
@@ -14372,6 +14804,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -5.3,
+   "worst_cal_year": "2022",
+   "holdings_count": 976,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2050,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -14507,6 +14944,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.64,
+   "worst_cal_year": "2022",
+   "holdings_count": 4507,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 829,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -14642,6 +15084,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.02,
+   "worst_cal_year": "2022",
+   "holdings_count": 465,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1396,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -14773,6 +15220,11 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.71,
+   "worst_cal_year": "2022",
+   "holdings_count": 259,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2193,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -14908,6 +15360,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.06,
+   "worst_cal_year": "2022",
+   "holdings_count": 4222,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2795,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -15035,6 +15492,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.06,
+   "worst_cal_year": "2022",
+   "holdings_count": 4077,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1532,
    "similar": [
     {
      "scheme_slug": "generate-kiwisaver-scheme",
@@ -15162,6 +15624,11 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -13.47,
+   "worst_cal_year": "2022",
+   "holdings_count": 1308,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1594,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -15293,6 +15760,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "dollar_vs_avg_5yr": 2419,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -15420,6 +15888,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -12.49,
+   "worst_cal_year": "2022",
+   "holdings_count": 5649,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2586,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -15547,6 +16020,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -12.49,
+   "worst_cal_year": "2022",
+   "holdings_count": 5649,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2586,
    "similar": [
     {
      "scheme_slug": "generate-kiwisaver-scheme",
@@ -15678,6 +16156,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -6.26,
+   "worst_cal_year": "2022",
+   "holdings_count": 356,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 267,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -15809,6 +16292,11 @@
     "Tobacco": "High",
     "Weapons of war": "Medium"
    },
+   "worst_cal_pct": -10.39,
+   "worst_cal_year": "2022",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1932,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -15940,6 +16428,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.67,
+   "worst_cal_year": "2022",
+   "holdings_count": 4148,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -266,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -16035,6 +16528,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -6.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 389,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -16162,6 +16660,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -12.5,
+   "worst_cal_year": "2022",
+   "holdings_count": 5649,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2586,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -16289,6 +16792,11 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -12.05,
+   "worst_cal_year": "2022",
+   "holdings_count": 1308,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2424,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -16420,6 +16928,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.78,
+   "worst_cal_year": "2022",
+   "holdings_count": 1099,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1815,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -16547,6 +17060,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.99,
+   "worst_cal_year": "2022",
+   "holdings_count": 96,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -890,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -16682,6 +17200,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.31,
+   "worst_cal_year": "2022",
+   "holdings_count": 4507,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2633,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -16777,6 +17300,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -3.52,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -48,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -16876,6 +17404,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.9,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1791,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -17007,6 +17540,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -8.89,
+   "worst_cal_year": "2022",
+   "holdings_count": 5838,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -4597,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -17134,6 +17672,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -17.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 12,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -3211,
    "similar": [
     {
      "scheme_slug": "christian-kiwisaver-scheme",
@@ -17261,6 +17804,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -13.1,
+   "worst_cal_year": "2022",
+   "holdings_count": 9,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 927,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -17392,6 +17940,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 4148,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -4910,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -17523,6 +18076,11 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -14.65,
+   "worst_cal_year": "2022",
+   "holdings_count": 1419,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -4123,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -17620,6 +18178,10 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": 8.51,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -17749,6 +18311,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 4053,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -17882,6 +18448,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.09,
+   "worst_cal_year": "2022",
+   "holdings_count": 4068,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -17972,6 +18542,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": 878,
    "similar": [
     {
      "scheme_slug": "pie-kiwisaver-scheme",
@@ -18105,6 +18677,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -13.86,
+   "worst_cal_year": "2022",
+   "holdings_count": 826,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -18238,6 +18814,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 7.44,
+   "worst_cal_year": "2025",
+   "holdings_count": 811,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -18327,18 +18907,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 1.5819
-    },
-    {
-     "name": "Cogent Nom Int Csh A",
-     "pct": 0.0
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0147
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0243
     }
    ],
    "ethics": {
@@ -18351,6 +18919,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 6.25,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "shaw-and-partners-kiwisaver-scheme",
@@ -18440,18 +19012,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 1.3323
-    },
-    {
-     "name": "Cogent Nom Int Csh A",
-     "pct": 0.0
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0096
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0165
     }
    ],
    "ethics": {
@@ -18464,6 +19024,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 8.46,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -18559,6 +19123,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -18692,6 +19257,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 6.84,
+   "worst_cal_year": "2025",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -18781,10 +19350,6 @@
     {
      "name": "Cash at Bank (NZD)",
      "pct": 0.0256
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.093
     }
    ],
    "ethics": {
@@ -18797,6 +19362,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -18930,6 +19497,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 10.48,
+   "worst_cal_year": "2025",
+   "holdings_count": 2114,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -19059,6 +19630,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 10.66,
+   "worst_cal_year": "2025",
+   "holdings_count": 98,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -19145,6 +19720,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": 706,
    "similar": [
     {
      "scheme_slug": "nz-funds-kiwisaver-scheme",
@@ -19233,6 +19810,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -19323,6 +19901,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -938,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -19420,6 +20000,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "shaw-and-partners-kiwisaver-scheme",
@@ -19521,6 +20103,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 8.86,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "christian-kiwisaver-scheme",
@@ -19650,6 +20236,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 6814,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -19783,6 +20373,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.58,
+   "worst_cal_year": "2022",
+   "holdings_count": 1551,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -19916,6 +20510,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -10.82,
+   "worst_cal_year": "2022",
+   "holdings_count": 3075,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -20047,6 +20645,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -6.7,
+   "worst_cal_year": "2022",
+   "holdings_count": 3075,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 721,
    "similar": [
     {
      "scheme_slug": "simplicity-kiwisaver-scheme",
@@ -20178,6 +20781,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -7.79,
+   "worst_cal_year": "2022",
+   "holdings_count": 3075,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1062,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -20305,6 +20913,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -5.46,
+   "worst_cal_year": "2022",
+   "holdings_count": 917,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1819,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -20432,6 +21045,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -4.25,
+   "worst_cal_year": "2022",
+   "holdings_count": 354,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3553,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -20563,6 +21181,11 @@
     "Tobacco": "Medium",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -8.58,
+   "worst_cal_year": "2022",
+   "holdings_count": 7402,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -313,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -20694,6 +21317,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.47,
+   "worst_cal_year": "2022",
+   "holdings_count": 4861,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -379,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -20789,6 +21417,11 @@
     "Tobacco": "Medium",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -4.7,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1635,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -20920,6 +21553,11 @@
     "Tobacco": "Medium",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -4.36,
+   "worst_cal_year": "2022",
+   "holdings_count": 912,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 179,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -21047,6 +21685,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.72,
+   "worst_cal_year": "2022",
+   "holdings_count": 2571,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -579,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -21174,6 +21817,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.05,
+   "worst_cal_year": "2022",
+   "holdings_count": 6186,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1290,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -21301,6 +21949,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -3.81,
+   "worst_cal_year": "2022",
+   "holdings_count": 4077,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1819,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -21428,6 +22081,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -9.68,
+   "worst_cal_year": "2022",
+   "holdings_count": 4025,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -867,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -21555,6 +22213,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.49,
+   "worst_cal_year": "2022",
+   "holdings_count": 4453,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -424,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -21686,6 +22349,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.12,
+   "worst_cal_year": "2022",
+   "holdings_count": 599,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 314,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -21813,6 +22481,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.03,
+   "worst_cal_year": "2022",
+   "holdings_count": 4078,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -335,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -21944,6 +22617,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -9.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 67,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -22079,6 +22757,11 @@
     "Tobacco": "High",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -8.01,
+   "worst_cal_year": "2022",
+   "holdings_count": 885,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 292,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -22214,6 +22897,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -8.18,
+   "worst_cal_year": "2022",
+   "holdings_count": 6011,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1405,
    "similar": [
     {
      "scheme_slug": "sharesies-kiwisaver-scheme",
@@ -22345,6 +23033,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -1.01,
+   "worst_cal_year": "2022",
+   "holdings_count": 97,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2844,
    "similar": [
     {
      "scheme_slug": "shaw-and-partners-kiwisaver-scheme",
@@ -22472,6 +23165,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -8.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 96,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1935,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -22599,6 +23297,11 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -10.39,
+   "worst_cal_year": "2022",
+   "holdings_count": 1308,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1087,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -22730,6 +23433,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -4.31,
+   "worst_cal_year": "2022",
+   "holdings_count": 464,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -112,
    "similar": [
     {
      "scheme_slug": "pie-kiwisaver-scheme",
@@ -22861,6 +23569,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -9.69,
+   "worst_cal_year": "2022",
+   "holdings_count": 1094,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -179,
    "similar": [
     {
      "scheme_slug": "anz-kiwisaver-scheme",
@@ -22988,6 +23701,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 5391,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1937,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -23119,6 +23837,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.76,
+   "worst_cal_year": "2022",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2560,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -23246,6 +23969,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -1.38,
+   "worst_cal_year": "2020",
+   "holdings_count": 5492,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2120,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -23373,6 +24101,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.21,
+   "worst_cal_year": "2022",
+   "holdings_count": 5391,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -179,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -23504,6 +24237,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.5,
+   "worst_cal_year": "2022",
+   "holdings_count": 6817,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1262,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -23603,6 +24341,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -955,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -23730,6 +24473,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.2,
+   "worst_cal_year": "2022",
+   "holdings_count": 5391,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -201,
    "similar": [
     {
      "scheme_slug": "generate-kiwisaver-scheme",
@@ -23861,6 +24609,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -8.94,
+   "worst_cal_year": "2022",
+   "holdings_count": 1419,
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -1393,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -23956,14 +24709,6 @@
     {
      "name": "Cash at Bank",
      "pct": 0.03
-    },
-    {
-     "name": "Cash at Bank",
-     "pct": 0.0
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.65
     }
    ],
    "ethics": {
@@ -23976,6 +24721,11 @@
     "Tobacco": "High",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -9.54,
+   "worst_cal_year": "2022",
+   "holdings_count": 6,
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -778,
    "similar": [
     {
      "scheme_slug": "pathfinder-kiwisaver-plan",
@@ -24103,6 +24853,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.22,
+   "worst_cal_year": "2022",
+   "holdings_count": 5391,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -201,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -24194,6 +24949,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -8.58,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2646,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -24321,6 +25081,11 @@
     "Tobacco": "High",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 5391,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1937,
    "similar": [
     {
      "scheme_slug": "milford-kiwisaver-plan",
@@ -24448,6 +25213,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -12.44,
+   "worst_cal_year": "2022",
+   "holdings_count": 9,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -822,
    "similar": [
     {
      "scheme_slug": "pie-kiwisaver-scheme",
@@ -24545,6 +25315,10 @@
     "Tobacco": "Medium",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": 5.06,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -24678,6 +25452,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 5.53,
+   "worst_cal_year": "2025",
+   "holdings_count": 358,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -24767,18 +25545,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 0.3181
-    },
-    {
-     "name": "Cogent Nom Int Csh A",
-     "pct": 0.0
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0081
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0159
     }
    ],
    "ethics": {
@@ -24791,6 +25557,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 5.0,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -24924,6 +25694,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 4.63,
+   "worst_cal_year": "2025",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -25021,6 +25795,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 7.53,
+   "worst_cal_year": "2024",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -25154,6 +25932,8 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 2055,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -25283,6 +26063,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 6.92,
+   "worst_cal_year": "2025",
+   "holdings_count": 98,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "shaw-and-partners-kiwisaver-scheme",
@@ -25369,6 +26153,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -889,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -25459,6 +26245,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -112,
    "similar": [
     {
      "scheme_slug": "kernel-kiwisaver-plan",
@@ -25560,6 +26348,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 6.25,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -25683,6 +26475,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 0.73,
+   "worst_cal_year": "2021",
+   "holdings_count": 26,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4077,
    "similar": [
     {
      "scheme_slug": "kernel-kiwisaver-plan",
@@ -25806,6 +26603,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.55,
+   "worst_cal_year": "2021",
+   "holdings_count": 79,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3984,
    "similar": [
     {
      "scheme_slug": "simplicity-kiwisaver-scheme",
@@ -25929,6 +26731,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.54,
+   "worst_cal_year": "2021",
+   "holdings_count": 79,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4007,
    "similar": [
     {
      "scheme_slug": "asb-kiwisaver-scheme",
@@ -26052,6 +26859,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 0.51,
+   "worst_cal_year": "2021",
+   "holdings_count": 184,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4217,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -26175,6 +26987,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.52,
+   "worst_cal_year": "2021",
+   "holdings_count": 56,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3891,
    "similar": [
     {
      "scheme_slug": "bnz-kiwisaver-scheme",
@@ -26298,6 +27115,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.49,
+   "worst_cal_year": "2021",
+   "holdings_count": 66,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3752,
    "similar": [
     {
      "scheme_slug": "nz-funds-kiwisaver-scheme",
@@ -26421,6 +27243,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.31,
+   "worst_cal_year": "2021",
+   "holdings_count": 57,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3752,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -26544,6 +27371,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.53,
+   "worst_cal_year": "2021",
+   "holdings_count": 79,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3984,
    "similar": [
     {
      "scheme_slug": "hive-kiwisaver-scheme",
@@ -26667,6 +27499,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.69,
+   "worst_cal_year": "2021",
+   "holdings_count": 87,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3266,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -26790,6 +27627,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 0.3,
+   "worst_cal_year": "2021",
+   "holdings_count": 19,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3474,
    "similar": [
     {
      "scheme_slug": "westpac-kiwisaver-scheme",
@@ -26913,6 +27755,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 0.46,
+   "worst_cal_year": "2021",
+   "holdings_count": 102,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 4147,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -27036,6 +27883,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.17,
+   "worst_cal_year": "2021",
+   "holdings_count": 68,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3382,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -27159,6 +28011,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -2.34,
+   "worst_cal_year": "2021",
+   "holdings_count": 424,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 943,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -27246,6 +28103,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.37,
+   "worst_cal_year": "2021",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3405,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -27369,6 +28231,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -0.04,
+   "worst_cal_year": "2021",
+   "holdings_count": 68,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3083,
    "similar": [
     {
      "scheme_slug": "amp-kiwisaver-scheme",
@@ -27492,6 +28359,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -4.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 130,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1320,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -27615,6 +28487,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -3.39,
+   "worst_cal_year": "2022",
+   "holdings_count": 93,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 722,
    "similar": [
     {
      "scheme_slug": "mercer-kiwisaver-scheme",
@@ -27738,6 +28615,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.01,
+   "worst_cal_year": "2021",
+   "holdings_count": 57,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 3428,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -27861,6 +28743,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -0.07,
+   "worst_cal_year": "2021",
+   "holdings_count": 54,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2580,
    "similar": [
     {
      "scheme_slug": "booster-kiwisaver-scheme",
@@ -27984,6 +28871,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 0.16,
+   "worst_cal_year": "2021",
+   "holdings_count": 19,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2330,
    "similar": [
     {
      "scheme_slug": "fisher-funds-kiwisaver-plan",
@@ -28107,6 +28999,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -6.17,
+   "worst_cal_year": "2022",
+   "holdings_count": 19,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2424,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -28222,6 +29119,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 0.2,
+   "worst_cal_year": "2020",
+   "holdings_count": 8,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 2580,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -28345,6 +29247,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -4.93,
+   "worst_cal_year": "2022",
+   "holdings_count": 86,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 766,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -28468,6 +29375,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.02,
+   "worst_cal_year": "2022",
+   "holdings_count": 91,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -991,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -28591,6 +29503,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -5.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 4668,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -2776,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -28714,6 +29631,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.31,
+   "worst_cal_year": "2022",
+   "holdings_count": 167,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1628,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -28837,6 +29759,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -5.62,
+   "worst_cal_year": "2022",
+   "holdings_count": 91,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -347,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -28924,6 +29851,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.13,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -1247,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -29047,6 +29979,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.09,
+   "worst_cal_year": "2022",
+   "holdings_count": 656,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -5333,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -29170,6 +30107,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -4.6,
+   "worst_cal_year": "2021",
+   "holdings_count": 110,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1187,
    "similar": [
     {
      "scheme_slug": "kernel-kiwisaver-plan",
@@ -29249,10 +30191,6 @@
     {
      "name": "Nzd Cash Account (Anz Bank)",
      "pct": 1.26
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.1
     }
    ],
    "ethics": {
@@ -29265,6 +30203,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -19.18,
+   "worst_cal_year": "2016",
+   "holdings_count": 3,
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": 7605,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -29347,6 +30290,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.0,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 1187,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -29438,6 +30386,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.72,
+   "worst_cal_year": "2022",
+   "holdings_count": 2,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -3697,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -29561,6 +30514,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.47,
+   "worst_cal_year": "2022",
+   "holdings_count": 17,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -3616,
    "similar": [
     {
      "scheme_slug": "kernel-kiwisaver-plan",
@@ -29648,6 +30606,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.79,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -7143,
    "similar": [
     {
      "scheme_slug": "summer-kiwisaver-scheme",
@@ -29735,6 +30698,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.53,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -4522,
    "similar": [
     {
      "scheme_slug": "sbs-wealth-kiwisaver-scheme",
@@ -29814,18 +30782,6 @@
     {
      "name": "Nzd Cash Account (Anz Bank)",
      "pct": 0.05
-    },
-    {
-     "name": "Eur Cash Account (Bnp Paribas)",
-     "pct": 0.0
-    },
-    {
-     "name": "Outstanding Settlements",
-     "pct": 0.0
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.03
     }
    ],
    "ethics": {
@@ -29838,6 +30794,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.21,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -6573,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -29961,6 +30922,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -14.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 3364,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -7426,
    "similar": [
     {
      "scheme_slug": "quaystreet-kiwisaver-scheme",
@@ -30084,6 +31050,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -14.19,
+   "worst_cal_year": "2022",
+   "holdings_count": 3374,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -6305,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -30207,6 +31178,11 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.47,
+   "worst_cal_year": "2022",
+   "holdings_count": 816,
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -6840,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -30330,6 +31306,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.27,
+   "worst_cal_year": "2022",
+   "holdings_count": 18,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -4282,
    "similar": [
     {
      "scheme_slug": "investnow-kiwisaver-scheme",
@@ -30453,6 +31434,11 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -5.2,
+   "worst_cal_year": "2021",
+   "holdings_count": 72,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": 371,
    "similar": [
     {
      "scheme_slug": "generate-kiwisaver-scheme",
@@ -30576,6 +31562,11 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.44,
+   "worst_cal_year": "2022",
+   "holdings_count": 3152,
+   "top5_cov_ok": true,
+   "dollar_vs_avg_5yr": -7106,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -30661,10 +31652,6 @@
     {
      "name": "Cash at Bank (NZD)",
      "pct": 0.0377
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.1282
     }
    ],
    "ethics": {
@@ -30677,6 +31664,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 3.33,
+   "worst_cal_year": "2025",
+   "holdings_count": 2,
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "anz-default-kiwisaver-scheme",
@@ -30754,6 +31745,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": 2808,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -30836,6 +31829,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
+   "dollar_vs_avg_5yr": -1353,
    "similar": [
     {
      "scheme_slug": "k-ura-kiwisaver-scheme",
@@ -30961,6 +31956,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 3.88,
+   "worst_cal_year": "2025",
+   "holdings_count": 28,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "nz-funds-kiwisaver-scheme",
@@ -31086,6 +32085,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 7.19,
+   "worst_cal_year": "2025",
+   "holdings_count": 92,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "smart-kiwisaver-scheme",
@@ -31211,6 +32214,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 5.8,
+   "worst_cal_year": "2025",
+   "holdings_count": 28,
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "goalsgetter-kiwisaver-scheme",
@@ -31336,6 +32343,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 4.23,
+   "worst_cal_year": "2025",
+   "holdings_count": 84,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "mas-kiwisaver-scheme",
@@ -31433,6 +32444,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 2,
+   "top5_cov_ok": false,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -31562,6 +32575,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 3.77,
+   "worst_cal_year": "2025",
+   "holdings_count": 596,
+   "top5_cov_ok": true,
    "similar": [
     {
      "scheme_slug": "oneanswer-kiwisaver-scheme",
@@ -31693,6 +32710,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -27.46,
+   "worst_cal_year": "2008",
+   "holdings_count": 7550,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -31799,6 +32820,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -13.03,
+   "worst_cal_year": "2008",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -31905,6 +32930,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -31979,6 +33008,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -14.98,
+   "worst_cal_year": "2008",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32085,6 +33118,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -22.35,
+   "worst_cal_year": "2008",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32191,6 +33228,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.93,
+   "worst_cal_year": "2022",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32297,6 +33338,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -10.39,
+   "worst_cal_year": "2022",
+   "holdings_count": 7669,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32403,6 +33448,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 627,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32509,6 +33556,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 988,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32615,6 +33664,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 1101,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32721,6 +33772,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 1099,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32827,6 +33880,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 1094,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -32933,6 +33988,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -14.07,
+   "worst_cal_year": "2022",
+   "holdings_count": 645,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33039,6 +34098,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.49,
+   "worst_cal_year": "2022",
+   "holdings_count": 812,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33145,6 +34208,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.11,
+   "worst_cal_year": "2022",
+   "holdings_count": 811,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33251,6 +34318,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -7.4,
+   "worst_cal_year": "2022",
+   "holdings_count": 809,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33357,6 +34428,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -6.87,
+   "worst_cal_year": "2022",
+   "holdings_count": 356,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33463,6 +34538,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 6.03,
+   "worst_cal_year": "2025",
+   "holdings_count": 358,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33569,6 +34648,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 5.53,
+   "worst_cal_year": "2025",
+   "holdings_count": 358,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33675,6 +34758,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -12.69,
+   "worst_cal_year": "2022",
+   "holdings_count": 645,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33781,6 +34868,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.49,
+   "worst_cal_year": "2022",
+   "holdings_count": 812,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33887,6 +34978,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.11,
+   "worst_cal_year": "2022",
+   "holdings_count": 811,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -33993,6 +35088,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 6.51,
+   "worst_cal_year": "2025",
+   "holdings_count": 356,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34099,6 +35198,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 5.53,
+   "worst_cal_year": "2025",
+   "holdings_count": 358,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34205,6 +35308,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -16.81,
+   "worst_cal_year": "2022",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34311,6 +35418,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -14.58,
+   "worst_cal_year": "2022",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34417,6 +35528,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.63,
+   "worst_cal_year": "2022",
+   "holdings_count": 13,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34523,6 +35638,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.6,
+   "worst_cal_year": "2022",
+   "holdings_count": 382,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34629,6 +35748,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -6.22,
+   "worst_cal_year": "2018",
+   "holdings_count": 384,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34735,6 +35858,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -5.34,
+   "worst_cal_year": "2018",
+   "holdings_count": 381,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -34800,6 +35927,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
@@ -34865,6 +35993,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
@@ -34930,6 +36059,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
@@ -34995,6 +36125,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
@@ -35060,6 +36191,7 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "Part of a restricted scheme that most KiwiSavers can't join, so it sits outside our recommended list."
@@ -35170,6 +36302,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -12.56,
+   "worst_cal_year": "2022",
+   "holdings_count": 6055,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35280,6 +36416,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.42,
+   "worst_cal_year": "2022",
+   "holdings_count": 6055,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35390,6 +36530,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.42,
+   "worst_cal_year": "2022",
+   "holdings_count": 6055,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35500,6 +36644,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.05,
+   "worst_cal_year": "2022",
+   "holdings_count": 6055,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35610,6 +36758,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.84,
+   "worst_cal_year": "2022",
+   "holdings_count": 6056,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35720,6 +36872,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -8.6,
+   "worst_cal_year": "2022",
+   "holdings_count": 6056,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35830,6 +36986,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -6.53,
+   "worst_cal_year": "2022",
+   "holdings_count": 6057,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A lifecycle-style option that changes its mix with age, so it isn't rated against a single category."
@@ -35928,6 +37088,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.89,
+   "worst_cal_year": "2022",
+   "holdings_count": 326,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36026,6 +37190,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -17.43,
+   "worst_cal_year": "2022",
+   "holdings_count": 930,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36132,6 +37300,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 58,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36234,6 +37404,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 56,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36336,6 +37508,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 90,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36434,6 +37608,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -63.28,
+   "worst_cal_year": "2022",
+   "holdings_count": 59,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36532,6 +37710,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.77,
+   "worst_cal_year": "2022",
+   "holdings_count": 60,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36630,6 +37812,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.64,
+   "worst_cal_year": "2022",
+   "holdings_count": 34,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36688,14 +37874,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 1.2506
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0135
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0282
     }
    ],
    "ethics": {
@@ -36708,6 +37886,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": 13.45,
+   "worst_cal_year": "2025",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36770,10 +37952,6 @@
     {
      "name": "Cash at Bank (NZD)",
      "pct": 0.0102
-    },
-    {
-     "name": "Creditors",
-     "pct": -0.1026
     }
    ],
    "ethics": {
@@ -36786,6 +37964,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36884,6 +38064,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -5.22,
+   "worst_cal_year": "2022",
+   "holdings_count": 69,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -36950,6 +38134,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -15.02,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37016,6 +38204,10 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -10.13,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37082,6 +38274,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37148,6 +38342,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 19.16,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37214,6 +38412,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 16.79,
+   "worst_cal_year": "2025",
+   "holdings_count": 2,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37276,6 +38478,8 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37338,6 +38542,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 14.9,
+   "worst_cal_year": "2025",
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37404,6 +38612,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 15.34,
+   "worst_cal_year": "2025",
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37470,6 +38682,8 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37536,6 +38750,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -22.93,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37602,6 +38820,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -23.65,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37664,6 +38886,10 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -15.88,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37726,6 +38952,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -26.51,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37788,6 +39018,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -11.47,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37854,6 +39088,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.7,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -37952,6 +39190,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -9.83,
+   "worst_cal_year": "2022",
+   "holdings_count": 713,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38050,6 +39292,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -15.03,
+   "worst_cal_year": "2022",
+   "holdings_count": 713,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38116,6 +39362,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -19.67,
+   "worst_cal_year": "2022",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38218,6 +39468,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 2.74,
+   "worst_cal_year": "2022",
+   "holdings_count": 232,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38316,6 +39570,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -3.94,
+   "worst_cal_year": "2023",
+   "holdings_count": 32,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38414,6 +39672,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 12.23,
+   "worst_cal_year": "2025",
+   "holdings_count": 510,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38512,6 +39774,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 12.64,
+   "worst_cal_year": "2025",
+   "holdings_count": 534,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38610,6 +39876,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 103,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38664,38 +39932,6 @@
     {
      "name": "New Zealand Dollar",
      "pct": 2.0676
-    },
-    {
-     "name": "Canadian Dollar",
-     "pct": 0.0
-    },
-    {
-     "name": "Euro",
-     "pct": 0.0
-    },
-    {
-     "name": "Swiss Franc",
-     "pct": 0.0
-    },
-    {
-     "name": "Interest Receivable",
-     "pct": 0.0
-    },
-    {
-     "name": "Redemptions Payable",
-     "pct": -0.0084
-    },
-    {
-     "name": "Accounts Payable",
-     "pct": -0.0298
-    },
-    {
-     "name": "Unsettled Trades",
-     "pct": -0.8105
-    },
-    {
-     "name": "US Dollar",
-     "pct": -1.147
     }
    ],
    "ethics": {
@@ -38708,6 +39944,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": 20.61,
+   "worst_cal_year": "2025",
+   "holdings_count": 6,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38806,6 +40046,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 17.09,
+   "worst_cal_year": "2025",
+   "holdings_count": 458,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -38904,6 +40148,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 16.25,
+   "worst_cal_year": "2025",
+   "holdings_count": 649,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39002,6 +40250,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 5.24,
+   "worst_cal_year": "2023",
+   "holdings_count": 119,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39100,6 +40352,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 3.81,
+   "worst_cal_year": "2023",
+   "holdings_count": 307,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39198,6 +40454,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 3.59,
+   "worst_cal_year": "2024",
+   "holdings_count": 465,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39296,6 +40556,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 1.26,
+   "worst_cal_year": "2025",
+   "holdings_count": 21,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39394,6 +40658,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 5.13,
+   "worst_cal_year": "2023",
+   "holdings_count": 46,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39476,10 +40744,6 @@
     {
      "name": "New Zealand Dollar",
      "pct": 0.3368
-    },
-    {
-     "name": "Dividends Receivable",
-     "pct": 0.0
     }
    ],
    "ethics": {
@@ -39492,6 +40756,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 1.2,
+   "worst_cal_year": "2024",
+   "holdings_count": 9,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39590,6 +40858,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 22.04,
+   "worst_cal_year": "2025",
+   "holdings_count": 112,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39688,6 +40960,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 21.43,
+   "worst_cal_year": "2025",
+   "holdings_count": 256,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39786,6 +41062,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -16.76,
+   "worst_cal_year": "2024",
+   "holdings_count": 68,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39884,6 +41164,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 9.2,
+   "worst_cal_year": "2023",
+   "holdings_count": 90,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -39982,6 +41266,8 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "holdings_count": 893,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40080,6 +41366,8 @@
     "Tobacco": "None",
     "Weapons of war": "High"
    },
+   "holdings_count": 1107,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40146,10 +41434,6 @@
     {
      "name": "BNZ USD Account",
      "pct": 0.0628
-    },
-    {
-     "name": "BNZ CAD Account",
-     "pct": 0.0
     }
    ],
    "ethics": {
@@ -40162,6 +41446,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -9.72,
+   "worst_cal_year": "2025",
+   "holdings_count": 5,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40236,6 +41524,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.79,
+   "worst_cal_year": "2023",
+   "holdings_count": 3,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40310,6 +41602,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.79,
+   "worst_cal_year": "2022",
+   "holdings_count": 3,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40412,6 +41708,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.15,
+   "worst_cal_year": "2022",
+   "holdings_count": 41,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40514,6 +41814,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 1.07,
+   "worst_cal_year": "2024",
+   "holdings_count": 12,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40588,6 +41892,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.14,
+   "worst_cal_year": "2022",
+   "holdings_count": 3,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40662,6 +41970,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -19.92,
+   "worst_cal_year": "2022",
+   "holdings_count": 3,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40760,6 +42072,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -26.25,
+   "worst_cal_year": "2008",
+   "holdings_count": 111,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40858,6 +42174,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -28.82,
+   "worst_cal_year": "2008",
+   "holdings_count": 113,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -40956,6 +42276,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -44.08,
+   "worst_cal_year": "2008",
+   "holdings_count": 174,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41054,6 +42378,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -21.06,
+   "worst_cal_year": "2008",
+   "holdings_count": 2050,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41152,6 +42480,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -13.44,
+   "worst_cal_year": "2022",
+   "holdings_count": 325,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41250,6 +42582,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.73,
+   "worst_cal_year": "2022",
+   "holdings_count": 38,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41348,6 +42684,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.07,
+   "worst_cal_year": "2018",
+   "holdings_count": 65,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41446,6 +42786,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -10.83,
+   "worst_cal_year": "2022",
+   "holdings_count": 112,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41544,6 +42888,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 15.86,
+   "worst_cal_year": "2025",
+   "holdings_count": 121,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41642,6 +42990,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -7.94,
+   "worst_cal_year": "2022",
+   "holdings_count": 33,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41744,6 +43096,8 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "holdings_count": 21,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41806,6 +43160,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": 13.53,
+   "worst_cal_year": "2025",
+   "holdings_count": 1,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41872,6 +43230,8 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -41938,6 +43298,8 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "holdings_count": 2,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42044,6 +43406,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.2,
+   "worst_cal_year": "2018",
+   "holdings_count": 106,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42146,6 +43512,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -19.5,
+   "worst_cal_year": "2022",
+   "holdings_count": 304,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42252,6 +43622,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -20.35,
+   "worst_cal_year": "2022",
+   "holdings_count": 35,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42358,6 +43732,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -8.53,
+   "worst_cal_year": "2022",
+   "holdings_count": 46,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42416,14 +43794,6 @@
     {
      "name": "Usd Cash Account (Bnp Paribas)",
      "pct": 0.12
-    },
-    {
-     "name": "Outstanding Settlements",
-     "pct": -0.08
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.47
     }
    ],
    "ethics": {
@@ -42436,6 +43806,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "High"
    },
+   "worst_cal_pct": -10.41,
+   "worst_cal_year": "2018",
+   "holdings_count": 4,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42534,6 +43908,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -16.09,
+   "worst_cal_year": "2018",
+   "holdings_count": 54,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42632,6 +44010,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -14.33,
+   "worst_cal_year": "2018",
+   "holdings_count": 33,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42730,6 +44112,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -12.33,
+   "worst_cal_year": "2018",
+   "holdings_count": 53,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42828,6 +44214,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -18.08,
+   "worst_cal_year": "2022",
+   "holdings_count": 21,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -42926,6 +44316,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -13.9,
+   "worst_cal_year": "2024",
+   "holdings_count": 64,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43024,6 +44418,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -37.04,
+   "worst_cal_year": "2008",
+   "holdings_count": 206,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43122,6 +44520,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -5.98,
+   "worst_cal_year": "2018",
+   "holdings_count": 23,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43192,6 +44594,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -3.89,
+   "worst_cal_year": "2022",
+   "holdings_count": 3,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43250,14 +44656,6 @@
     {
      "name": "Usd Cash Account (Bnp Paribas)",
      "pct": 0.12
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.47
-    },
-    {
-     "name": "Outstanding Settlements",
-     "pct": -0.52
     }
    ],
    "ethics": {
@@ -43270,6 +44668,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.18,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43328,14 +44730,6 @@
     {
      "name": "Usd Cash Account (Bnp Paribas)",
      "pct": 0.12
-    },
-    {
-     "name": "Nzd Cash Account (Anz Bank)",
-     "pct": -0.16
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.22
     }
    ],
    "ethics": {
@@ -43348,6 +44742,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.49,
+   "worst_cal_year": "2018",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43406,10 +44804,6 @@
     {
      "name": "Aud Cash Account (Bnp Paribas)",
      "pct": 0.12
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -2.56
     }
    ],
    "ethics": {
@@ -43422,6 +44816,10 @@
     "Tobacco": null,
     "Weapons of war": null
    },
+   "worst_cal_pct": -38.6,
+   "worst_cal_year": "2008",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43520,6 +44918,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -4.88,
+   "worst_cal_year": "2022",
+   "holdings_count": 27,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43618,6 +45020,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -14.85,
+   "worst_cal_year": "2022",
+   "holdings_count": 42,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43716,6 +45122,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -20.71,
+   "worst_cal_year": "2022",
+   "holdings_count": 10,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43814,6 +45224,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -30.52,
+   "worst_cal_year": "2008",
+   "holdings_count": 55,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -43912,6 +45326,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -9.14,
+   "worst_cal_year": "2022",
+   "holdings_count": 15,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44010,6 +45428,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -11.38,
+   "worst_cal_year": "2022",
+   "holdings_count": 55,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44108,6 +45530,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -23.12,
+   "worst_cal_year": "2008",
+   "holdings_count": 1136,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44206,6 +45632,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -40.03,
+   "worst_cal_year": "2008",
+   "holdings_count": 1136,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44304,6 +45734,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -2.09,
+   "worst_cal_year": "2022",
+   "holdings_count": 206,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44402,6 +45836,10 @@
     "Tobacco": "None",
     "Weapons of war": "None"
    },
+   "worst_cal_pct": -12.15,
+   "worst_cal_year": "2022",
+   "holdings_count": 55,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44460,34 +45898,6 @@
     {
      "name": "Gbp Cash Account (Bnp Paribas)",
      "pct": 0.01
-    },
-    {
-     "name": "Jpy Cash Account (Hsbc Bank)",
-     "pct": 0.0
-    },
-    {
-     "name": "Chf Cash Account (Bnp Paribas)",
-     "pct": 0.0
-    },
-    {
-     "name": "Hkd Cash Account (Bnp Paribas)",
-     "pct": 0.0
-    },
-    {
-     "name": "Aud Cash Account (Bnp Paribas)",
-     "pct": 0.0
-    },
-    {
-     "name": "Cad Cash Account (Royal Bank Of Canada)",
-     "pct": 0.0
-    },
-    {
-     "name": "Eur Cash Account (Bnp Paribas)",
-     "pct": 0.0
-    },
-    {
-     "name": "Nzd Cash Account (Anz Bank)",
-     "pct": -0.03
     }
    ],
    "ethics": {
@@ -44500,6 +45910,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -16.35,
+   "worst_cal_year": "2022",
+   "holdings_count": 11,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44554,14 +45968,6 @@
     {
      "name": "Usd Cash Account (Bnp Paribas)",
      "pct": 0.35
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.04
-    },
-    {
-     "name": "Nzd Cash Account (Anz Bank)",
-     "pct": -0.08
     }
    ],
    "ethics": {
@@ -44574,6 +45980,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.81,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44628,18 +46038,6 @@
     {
      "name": "Nzd Cash Account (Anz Bank)",
      "pct": 0.35
-    },
-    {
-     "name": "Outstanding Settlements",
-     "pct": -0.04
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.04
-    },
-    {
-     "name": "Usd Cash Account (Bnp Paribas)",
-     "pct": -0.1
     }
    ],
    "ethics": {
@@ -44652,6 +46050,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.99,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44710,14 +46112,6 @@
     {
      "name": "Usd Cash Account (Bnp Paribas)",
      "pct": 0.03
-    },
-    {
-     "name": "Outstanding Settlements",
-     "pct": -0.01
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.19
     }
    ],
    "ethics": {
@@ -44730,6 +46124,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -28.92,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": false,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44792,10 +46190,6 @@
     {
      "name": "Outstanding Settlements",
      "pct": 0.05
-    },
-    {
-     "name": "Usd Cash Account (Bnp Paribas)",
-     "pct": -0.27
     }
    ],
    "ethics": {
@@ -44808,6 +46202,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -5.82,
+   "worst_cal_year": "2020",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44870,10 +46268,6 @@
     {
      "name": "Net Current Assets",
      "pct": 0.1
-    },
-    {
-     "name": "Usd Cash Account (Bnp Paribas)",
-     "pct": -0.19
     }
    ],
    "ethics": {
@@ -44886,6 +46280,10 @@
     "Tobacco": "None",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -12.72,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -44940,18 +46338,6 @@
     {
      "name": "Outstanding Settlements",
      "pct": 0.39
-    },
-    {
-     "name": "Nzd Cash Account (Anz Bank)",
-     "pct": -0.01
-    },
-    {
-     "name": "Net Current Assets",
-     "pct": -0.02
-    },
-    {
-     "name": "Usd Cash Account (Bnp Paribas)",
-     "pct": -0.13
     }
    ],
    "ethics": {
@@ -44964,6 +46350,10 @@
     "Tobacco": "Highest",
     "Weapons of war": "Highest"
    },
+   "worst_cal_pct": -11.72,
+   "worst_cal_year": "2022",
+   "holdings_count": 4,
+   "top5_cov_ok": true,
    "similar": []
   },
   "reason": "A single-sector fund without a fair peer group under our category-based rating."
@@ -45016,14 +46406,6 @@
     {
      "name": "Cogent Nom Int Csh A",
      "pct": 0.0806
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.0185
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0929
     }
    ],
    "ethics": {
@@ -45084,18 +46466,6 @@
     {
      "name": "NZD BNP Paribas A/C",
      "pct": 2.8164
-    },
-    {
-     "name": "Outstanding Settlement Receipts - NZD",
-     "pct": 0.0
-    },
-    {
-     "name": "Admin Fees",
-     "pct": -0.02
-    },
-    {
-     "name": "Prepaidapplicationnz",
-     "pct": -0.0639
     }
    ],
    "ethics": {

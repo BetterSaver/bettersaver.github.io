@@ -1,17 +1,17 @@
 {{- /* Scheme (provider) page, stage 1, per the v2 design. Fund names are plain text; per-fund
-     pages arrive with stage 2. Data: site.Data.finder (schemes, funds, categories, market,
+     pages arrive with stage 2. Data: hugo.Data.finder (schemes, funds, categories, market,
      review). Everything on this page is generated from the dataset: the Started / NZ-owned /
      Default provider facts render only once those columns exist in the site-load CSV. */ -}}
 {{ $s := .Params.scheme }}
 {{ $g := .Site.Params.finder }}
-{{ $r := site.Data.finder.review }}
-{{ $mkt := site.Data.finder.market }}
+{{ $r := hugo.Data.finder.review }}
+{{ $mkt := hugo.Data.finder.market }}
 {{ $slug := $s.scheme_slug }}
 {{ $prov := $s.provider_name }}
 {{ $funds := slice }}
-{{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}{{ $funds = $funds | append . }}{{ end }}{{ end }}
+{{ range hugo.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}{{ $funds = $funds | append . }}{{ end }}{{ end }}
 {{ $rec := where $funds "public_rating" "recommended" }}
-{{ $cats := site.Data.finder.categories }}
+{{ $cats := hugo.Data.finder.categories }}
 
 {{- /* Performance stats: funds with a 5-yr return and a comparable group average */ -}}
 {{ $rated := slice }}{{ $above := slice }}
@@ -30,6 +30,7 @@
 <a href="/kiwisaver-funds/">KiwiSaver funds</a>
 <span class="chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 14) }}</span><span class="here">{{ $s.scheme_name }}</span>
 </nav>
+<p class="eyebrow">KiwiSaver scheme review</p>
 <h1>{{ $prov }} <strong>{{ strings.TrimPrefix (printf "%s " $prov) $s.scheme_name }}</strong></h1>
 <div class="hero-row">
 <a class="hero-funds-btn" href="#funds">{{ if eq (len $funds) 1 }}Its only fund, rated{{ else }}All {{ len $funds }} funds, rated{{ end }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -133,12 +134,22 @@
  data-r5="{{ with $f.ret5_pct }}{{ printf "%.2f" . }}{{ end }}" data-a5="{{ with $cat.group_avg_ret5 }}{{ printf "%.2f" . }}{{ end }}"
  data-r7="{{ with $f.ret7_pct }}{{ printf "%.2f" . }}{{ end }}" data-a7="{{ with $cat.group_avg_ret7 }}{{ printf "%.2f" . }}{{ end }}"
  data-r10="{{ with $f.ret10_pct }}{{ printf "%.2f" . }}{{ end }}" data-a10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
+{{- /* Switch pill on every fund row regardless of list status (9 Dec), never on
+     restricted schemes. Interim href is the quiz (the scheme page has no #switch
+     target); devs wire the real destination from data-switch-fund. */ -}}
+{{ if not $s.restricted }}<a class="btn-switch btn-switch-sm frow-sw" href="{{ $g.quiz_url }}" data-switch-fund="{{ $f.fund_slug }}" aria-label="Switch to the {{ $prov }} {{ or $f.fund_name $f.fund_label }}">Switch</a>{{ end }}
 </div>
 {{ end }}
 </details>
 {{ end }}
 {{ end }}
 <p class="table-fine">Fees are total annual fees. Returns are average yearly returns after fees over <span id="rp-fine">five years</span>, as at {{ dateFormat "2 January 2006" $r.data_as_at }}. Green means better than the category average for that period; orange means behind it. Past performance isn't a reliable indicator of future returns.</p>
+{{- /* Scheme-level commission disclosure under the fund list, because the Switch
+     buttons sit there. Renders only once data/finder/partners.json sets
+     pays_fee on the scheme. */ -}}
+{{ if and (not $s.restricted) (isset $s "pays_fee") }}
+<p class="fine-line sw-fine">{{ if $s.pays_fee }}<strong>{{ $prov }} pays us a fee if you switch.</strong>{{ else }}{{ $prov }} doesn't pay us a fee when you switch.{{ end }} Providers can't pay to change a rating, and your fees are the same whether you switch through BetterSaver or go direct.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
+{{ end }}
 
 <script>
 (function () {
@@ -265,7 +276,7 @@
 <h2 class="rule-head">Providers people compare with <strong>{{ $prov }}</strong></h2>
 <div class="prov-grid">
 {{ range $s.consider }}
-{{ $c := index (where site.Data.finder.schemes "scheme_slug" .) 0 }}
+{{ $c := index (where hugo.Data.finder.schemes "scheme_slug" .) 0 }}
 {{ with $c }}
 <a class="side-card" href="/kiwisaver-funds/{{ .scheme_slug }}/">
 <span class="side-copy">

@@ -10,7 +10,7 @@
   {{ $prov := $s.provider_name }}
   {{ $label := $f.fund_label }}
   {{ $full := printf "%s %s" $prov $label }}
-  {{ $cat := dict }}{{ range site.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
+  {{ $cat := dict }}{{ range hugo.Data.finder.categories }}{{ if eq .risk_type $f.risk_type }}{{ $cat = . }}{{ end }}{{ end }}
   {{ $isOther := eq $f.risk_type "other" }}
   {{ $catWord := lower $cat.label }}
   {{ $v := partial "finder/verdict-meta.html" (dict "fund" $f "cat" $cat) }}
@@ -35,7 +35,7 @@
   {{ $faqs = $faqs | append (dict "q" (printf "What does the %s charge?" $full) "a" $a2) }}
   {{/* 3. Risk */}}
   {{ $a3 := printf "Its risk indicator is %d of 7, where 1 is lowest and 7 highest." (int $f.risk) }}
-  {{ if ne $d.worst_year_pct nil }}{{ $a3 = printf "%s Its worst calendar year since inception was %.1f%%." $a3 $d.worst_year_pct }}{{ end }}
+  {{ if ne $d.worst_cal_pct nil }}{{ $a3 = printf "%s Its worst calendar year since inception was %.1f%% (%s)." $a3 $d.worst_cal_pct $d.worst_cal_year }}{{ else if ne $d.worst_year_pct nil }}{{ $a3 = printf "%s Its worst 12 months since inception was %.1f%%." $a3 $d.worst_year_pct }}{{ end }}
   {{ $hz := dict "Aggressive" "Aggressive funds suit money that can stay invested for roughly ten years or more." "Growth" "Growth funds suit money that can stay invested for roughly seven years or more." "Balanced" "Balanced funds suit money that can stay invested for roughly five years or more." "Conservative" "Conservative funds suit money you expect to use within the next few years." "Defensive" "Defensive funds suit money you may need soon." }}
   {{ with index $hz $cat.label }}{{ $a3 = printf "%s %s" $a3 . }}{{ end }}
   {{ $faqs = $faqs | append (dict "q" (printf "How risky is the %s?" $label) "a" $a3) }}
@@ -61,11 +61,10 @@
   {{ $a5 := "" }}
   {{ if $f.restricted }}
     {{ $a5 = printf "%s is a restricted scheme, generally only open to specific employees or members. If you're eligible, %s can tell you how to join." $s.scheme_name $prov }}
-  {{ else if $f.partnered }}
-    {{ $a5 = printf "You can switch to the %s through BetterSaver in under 5 minutes. %s then arranges the transfer with your current provider. Switching is free." $label $prov }}
   {{ else }}
+    {{/* Switch button is on every fund now (9 Dec), partner or not */}}
     {{ $fit := cond $isOther "the fund" (printf "a %s fund" $catWord) }}
-    {{ $a5 = printf "You can join %s directly, or take our free quiz first to check %s fits your situation. Switching takes under 5 minutes, your provider handles the transfer, and it's free." $prov $fit }}
+    {{ $a5 = printf "Use the Switch to this fund button on this page, or take our free quiz first to check %s fits your situation. Switching takes under 5 minutes and your provider handles the transfer." $fit }}
   {{ end }}
   {{ $faqs = $faqs | append (dict "q" (printf "How do I switch to the %s?" $label) "a" $a5) }}
 {{ else if eq $type "scheme" }}
@@ -73,7 +72,7 @@
   {{ $slug := $s.scheme_slug }}
   {{ $prov := $s.provider_name }}
   {{ $total := 0 }}{{ $rec := 0 }}{{ $minFee := 99.0 }}{{ $maxFee := 0.0 }}{{ $recNames := slice }}
-  {{ range site.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}
+  {{ range hugo.Data.finder.funds }}{{ if and (eq .scheme_slug $slug) (eq .status "open") }}
     {{ $total = add $total 1 }}
     {{ if eq .public_rating "recommended" }}{{ $rec = add $rec 1 }}{{ $recNames = $recNames | append (.fund_label | default .fund_name) }}{{ end }}
     {{ if lt .fee_pct $minFee }}{{ $minFee = .fee_pct }}{{ end }}
@@ -92,7 +91,7 @@
   {{ else }}
   {{ $faqs = $faqs | append (dict "q" (printf "Is %s a good KiwiSaver provider?" $prov) "a" (printf "None of %s's %d KiwiSaver funds currently meet our criteria. Funds can move on or off our list at each review." $prov $total)) }}
   {{ end }}
-  {{ $mktFee := printf "%.2f%%" site.Data.finder.market.avg_fee_pct }}
+  {{ $mktFee := printf "%.2f%%" hugo.Data.finder.market.avg_fee_pct }}
   {{ if eq $minFee $maxFee }}
   {{ $faqs = $faqs | append (dict "q" (printf "What are %s's KiwiSaver fees?" $prov) "a" (printf "Every %s KiwiSaver fund charges an annual fee of %.2f%% of your balance. The average across all KiwiSaver funds is around %s." $prov $minFee $mktFee)) }}
   {{ else }}
@@ -112,10 +111,9 @@
   {{ end }}
   {{ if $s.restricted }}
   {{ $faqs = $faqs | append (dict "q" (printf "How do I switch to %s?" $prov) "a" (printf "%s is a restricted scheme, generally only open to specific employees or members. If you're eligible, %s can tell you how to join." $s.scheme_name $prov)) }}
-  {{ else if $s.partnered }}
-  {{ $faqs = $faqs | append (dict "q" (printf "How do I switch to %s?" $prov) "a" (printf "You can switch to any %s fund through BetterSaver in under 5 minutes. %s then arranges the transfer with your current provider. Switching is free." $prov $prov)) }}
   {{ else }}
-  {{ $faqs = $faqs | append (dict "q" (printf "How do I switch to %s?" $prov) "a" (printf "Switching to %s is done on their website, and we'll show you how. %s then arranges the transfer with your current provider. Switching is free." $prov $prov)) }}
+  {{/* Switch button on every fund row now (9 Dec), partner or not */}}
+  {{ $faqs = $faqs | append (dict "q" (printf "How do I switch to %s?" $prov) "a" (printf "Use the Switch button next to any %s fund in the list above, or take our free quiz first to check which fund fits your situation. Switching takes under 5 minutes, %s then arranges the transfer with your current provider, and it's free." $prov $prov)) }}
   {{ end }}
   {{ $faqs = $faqs | append (dict "q" (printf "How do I switch from %s to another provider?" $prov) "a" (printf "Join the provider you'd like to move to and they arrange the transfer. You don't need to contact %s yourself, and there's no fee to switch." $prov)) }}
 {{ else }}
