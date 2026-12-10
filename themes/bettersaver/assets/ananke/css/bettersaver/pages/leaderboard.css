@@ -451,3 +451,24 @@ body:has(.lb-hero) nav.fixed { background: #FFFFFF; box-shadow: 0 1px 0 var(--bo
   .lb-scope .ribbon-card:not(.show-all) .axis .a-all { display: inline; }
   .lb-scope .ribbon-card:not(.show-all) .axis .a-rec { display: none; }
 }
+
+/* Category chips on phones (10 Dec): all five visible, wrapping to a second
+   row, so the selected one is never off-screen. No sideways scroll. */
+.lb-scope .cat-pills { flex-wrap: wrap; overflow: visible; margin: 4px 0 0; padding: 0; gap: 8px; }
+.lb-scope .cat-pill { min-height: 40px; padding: 10px 14px; gap: 7px; letter-spacing: .05em; }
+/* phones: a tidy 3 + 2 grid of equal chips, always two rows */
+.lb-scope .cat-pills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.lb-scope .cat-pill { grid-column: span 2; justify-content: center; text-align: center; padding: 8px 6px; font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; text-transform: none; }
+.lb-scope .cat-pill:nth-child(n+4) { grid-column: span 3; }
+.lb-scope .cat-pill .dot { width: 7px; height: 7px; }
+@media (min-width: 768px) {
+  .lb-scope .cat-pills { display: flex; flex-wrap: wrap; }
+  .lb-scope .cat-pill, .lb-scope .cat-pill:nth-child(n+4) { grid-column: auto; padding: 9px 16px; font: 600 11px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
+}
+.lb-scope .cat-pill { min-width: 0; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .lb-scope .cat-pill { hyphens: manual; overflow-wrap: normal; } }
+/* phones, final: chips size to their words and stretch to fill each row (3 + 2 at
+   normal text); large text simply adds a row, never breaks a word */
+.lb-scope .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.lb-scope .cat-pill, .lb-scope .cat-pill:nth-child(n+4) { flex: 1 1 auto; grid-column: auto; padding: 8px 12px; gap: 6px; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; white-space: nowrap; }
+@media (min-width: 768px) { .lb-scope .cat-pill, .lb-scope .cat-pill:nth-child(n+4) { flex: none; padding: 9px 16px; gap: 8px; } }
