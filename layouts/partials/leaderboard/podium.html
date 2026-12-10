@@ -1,0 +1,38 @@
+{{- /* One category's podium: four period cards (desktop 2 x 2). On phones the
+     period tabs show one card at a time (default 5 years, like the fund
+     finder). Rows are v8 table rows: rank, colour bar, fund, return, fee. */ -}}
+{{ $cat := .cat }}{{ $F := $cat.funds }}{{ $periods := .periods }}
+<div class="per-tabs" role="tablist" aria-label="Timeframe">
+{{ range $p := $periods }}<button type="button" class="per-tab{{ if eq $p.k "p5" }} on{{ end }}" data-per="{{ $p.k }}" role="tab" aria-selected="{{ if eq $p.k "p5" }}true{{ else }}false{{ end }}" aria-label="{{ $p.long }}">{{ $p.short }}</button>{{ end }}
+</div>
+<div class="podium">
+{{ range $p := $periods }}
+<div class="podium-col{{ if eq $p.k "p5" }} on{{ end }}" data-per="{{ $p.k }}">
+<div class="col-head"><span class="period serif">{{ $p.long }}</span><span class="note">annualised, after fees</span></div>
+<div class="fund-row fr-head" aria-hidden="true"><span></span><span></span><span></span><span class="ret">Return</span><span class="fee">Fee</span></div>
+{{ range $i, $row := index $cat.pods $p.k }}
+{{ $f := index $F (index $row 0) }}
+<div class="fund-row{{ if eq $i 0 }} first{{ end }}">
+<span class="rank">{{ add $i 1 }}</span>
+<span class="bar" style="background:{{ $f.colour }}"></span>
+<span class="name">{{ with index $row 3 }}<a href="{{ . }}">{{ $f.name }}</a>{{ else }}{{ $f.name }}{{ end }}</span>
+<span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }}<span class="fee-word"> fee</span></span>
+</div>
+{{ end }}
+{{- /* Ranks 4-10. Native details keeps them in the served HTML when collapsed. */}}
+{{ with index $cat.ext $p.k }}
+<details>
+<summary><span class="more">Show the top 10</span><span class="less">Show the top 3</span></summary>
+{{ range $i, $row := . }}
+<div class="fund-row ext">
+<span class="rank">{{ add $i 4 }}</span>
+<span class="bar"></span>
+<span class="name">{{ with index $row 3 }}<a href="{{ . }}">{{ index $row 0 }}</a>{{ else }}{{ index $row 0 }}{{ end }}</span>
+<span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }}<span class="fee-word"> fee</span></span>
+</div>
+{{ end }}
+</details>
+{{ end }}
+</div>
+{{ end }}
+</div>
