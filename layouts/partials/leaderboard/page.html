@@ -319,6 +319,27 @@
     document.querySelectorAll(".ribbon-scroll").forEach(function (sc) { sc.scrollLeft = sc.scrollWidth; sc.dispatchEvent(new Event("scroll")); });
   });
 
+  /* Phones: every category chip the same width (the widest chip's), three per
+     row with the last two centred; two per row if three won't fit (large text). */
+  function eqChips() {
+    var phone = window.matchMedia("(max-width: 767px)").matches;
+    document.querySelectorAll(".cat-pills").forEach(function (nav) {
+      nav.classList.remove("eq", "nodot"); nav.style.removeProperty("--chip-w");
+      if (!phone || !nav.offsetWidth) return;
+      var ps = nav.querySelectorAll(".cat-pill");
+      var gap = parseFloat(getComputedStyle(nav).columnGap) || 8, room = nav.clientWidth;
+      function widest() { var w = 0; ps.forEach(function (p) { p.style.flex = "none"; w = Math.max(w, Math.ceil(p.getBoundingClientRect().width)); p.style.flex = ""; }); return w; }
+      var w = widest();
+      if (3 * w + 2 * gap > room) { nav.classList.add("nodot"); w = widest(); if (3 * w + 2 * gap > room) { nav.classList.remove("nodot"); w = widest(); } }
+      var per = (3 * w + 2 * gap <= room) ? 3 : 2;
+      nav.style.setProperty("--chip-w", ((room - (per - 1) * gap) / per) + "px");
+      nav.classList.add("eq");
+    });
+  }
+  eqChips();
+  window.addEventListener("resize", eqChips);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(eqChips);
+
   /* Explainers start folded on phones, open on wider screens. */
   if (window.matchMedia("(max-width: 767px)").matches) {
     document.querySelectorAll("details[data-fold]").forEach(function (d) { d.open = false; });
