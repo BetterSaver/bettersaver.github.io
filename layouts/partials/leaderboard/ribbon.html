@@ -1,0 +1,50 @@
+{{- /* One category's record ribbon. On phones only the latest 8 quarters show
+     (ticks marked .recent), with a button for the full history; desktop shows
+     every quarter. */ -}}
+{{ $cat := .cat }}{{ $F := $cat.funds }}{{ $periods := .periods }}{{ $d := .d }}
+{{ $nq := len $d.quarterLabels }}{{ $from := sub $nq 8 }}
+<div class="ribbon-card">
+<div class="ribbon-scrollwrap">
+<div class="ribbon-scroll">
+<div class="ribbon-grid">
+{{ range $p := $periods }}
+{{ $ribStr := index $cat.rib $p.k }}
+<div class="ribbon-row">
+<span class="lab">{{ $p.short }}</span>
+{{ if $ribStr }}
+{{ $seq := split $ribStr " " }}
+{{ $last := sub (len $seq) 1 }}
+{{ $off := sub $nq (len $seq) }}
+<div class="ticks">
+{{ range $i, $fid := $seq }}
+{{ $f := index $F $fid }}
+{{ $qi := add $i $off }}
+{{ $tip := printf "%s · %s" (index $d.quarterLabelsFull $qi) $f.name }}
+<div class="tick{{ if and (gt $i 0) (ne (index $seq (sub $i 1)) $fid) }} change{{ end }}{{ if eq $i $last }} latest{{ end }}{{ if ge $qi $from }} recent{{ end }}" style="background:{{ $f.colour }}" data-tip="{{ $tip }}" tabindex="0" role="img" aria-label="{{ index $d.quarterLabelsFull $qi }}: {{ $f.name }}"></div>
+{{ end }}
+</div>
+{{ else }}
+<div class="pending-row">7 year history backfilling. It joins the record at the next publish, append only like the rest.</div>
+{{ end }}
+</div>
+{{ end }}
+<div class="ribbon-row">
+<span class="lab"></span>
+<div class="axis">
+{{ range $i, $q := $d.quarterLabels }}<span class="{{ if ge $i $from }}recent{{ end }}"><b class="a-all">{{ if or (eq (mod $i 4) 0) (eq $i (sub $nq 1)) }}{{ $q }}{{ end }}</b><b class="a-rec">{{ if and (ge $i $from) (eq (mod (sub (sub $nq 1) $i) 3) 0) }}{{ $q }}{{ end }}</b></span>{{ end }}
+</div>
+</div>
+</div>
+</div>
+</div>
+<button type="button" class="rib-all" aria-expanded="false"><span class="more">Show all {{ $nq }} quarters</span><span class="less">Show the latest 8</span></button>
+<div class="legend">
+{{ $seen := slice }}{{ $recent := slice }}
+{{ range $p := $periods }}{{ with index $cat.rib $p.k }}{{ $seq := split . " " }}{{ $off := sub $nq (len $seq) }}{{ range $i, $fid := $seq }}{{ if not (in $seen $fid) }}{{ $seen = $seen | append $fid }}{{ end }}{{ if and (ge (add $i $off) $from) (not (in $recent $fid)) }}{{ $recent = $recent | append $fid }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ range $seen }}
+{{ $f := index $F . }}
+<span class="item{{ if in $recent . }} recent{{ end }}"><span class="dot" style="background:{{ $f.colour }}"></span>{{ $f.name }}</span>
+{{ end }}
+</div>
+<p class="lb-disclaimer">A caret marks the first quarter of a new reign. Returns are after fees and before tax, from the Disclose Register. Past performance is not a reliable indicator of future performance.</p>
+</div>

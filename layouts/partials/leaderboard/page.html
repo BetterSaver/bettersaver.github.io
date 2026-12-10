@@ -52,43 +52,25 @@
 <p class="eyebrow">The podium</p>
 <h2 class="serif">The podium right now: the top 3 KiwiSaver funds by returns</h2>
 <p class="sub">Over 3, 5, 7 and 10 years, after fees, to {{ $d.asOfLabel }}</p>
+<details class="lb-fold" open data-fold>
+<summary>What &ldquo;best performing&rdquo; means here</summary>
+<div class="fold-body">
 <p class="defn">&ldquo;Best performing&rdquo; here means the highest average yearly return after fees over each timeframe, exactly as published to the Disclose Register. It&rsquo;s a measure of the past, not a forecast. It doesn&rsquo;t capture how much a fund rose and fell along the way, how it behaves in a downturn, or whether its risk level suits the date you&rsquo;ll actually need the money. That&rsquo;s also why every table shows the fee beside the return.</p>
 <p class="commentary">{{ $A.commentary }}</p>
+</div>
+</details>
 {{- /* Pills are links (one page per category), anchored to the section they sit
      in so switching category keeps the reader at the podium, not the page top. */}}
 <nav class="cat-pills" aria-label="KiwiSaver fund category">
 {{ range $d.categories }}
-<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}{{ if ne .id $catId }}#record{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
+<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" data-cat="{{ .id }}" data-url="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}{{ if ne .id $catId }}#record{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
 {{ end }}
 </nav>
-<div class="podium">
-{{ range $p := $periods }}
-<div class="podium-col">
-<div class="col-head"><span class="period serif">{{ $p.long }}</span><span class="note">annualised, after fees</span></div>
-{{ range $i, $row := index $cat.pods $p.k }}
-{{ $f := index $F (index $row 0) }}
-<div class="fund-row{{ if eq $i 0 }} first{{ end }}">
-<span class="rank">{{ add $i 1 }}</span>
-<span class="bar" style="background:{{ $f.colour }}"></span>
-<span class="name">{{ with index $row 3 }}<a href="{{ . }}">{{ $f.name }}</a>{{ else }}{{ $f.name }}{{ end }}</span>
-<span class="nums"><span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }} fee</span></span>
-</div>
-{{ end }}
-{{- /* Ranks 4-10 from the site-load table. Native details keeps them in the
-     served HTML when collapsed; names link to the fund pages. */}}
-{{ with index $cat.ext $p.k }}
-<details>
-<summary><span class="more">Show the top 10</span><span class="less">Show the top 3</span></summary>
-{{ range $i, $row := . }}
-<div class="fund-row ext">
-<span class="rank">{{ add $i 4 }}</span>
-<span class="name">{{ with index $row 3 }}<a href="{{ . }}">{{ index $row 0 }}</a>{{ else }}{{ index $row 0 }}{{ end }}</span>
-<span class="nums"><span class="ret">{{ printf "%.1f%%" (index $row 1) }}</span><span class="fee">{{ printf "%.2f%%" (index $row 2) }} fee</span></span>
-</div>
-{{ end }}
-</details>
-{{ end }}
-</div>
+{{- /* All five categories are on every page; the chips swap them in place
+     (no reload, no jump). Each category keeps its own URL for search. */}}
+<div class="cat-panes" data-panes="podium">
+{{ range $d.categories }}
+<div class="cat-pane" data-cat="{{ .id }}"{{ if ne .id $catId }} hidden{{ end }}>{{ partial "leaderboard/podium.html" (dict "cat" . "periods" $periods) }}</div>
 {{ end }}
 </div>
 <p class="lb-disclaimer">Returns are after fees and before tax, to {{ $d.asOfLabel }}, from the Disclose Register. Past performance is not a reliable indicator of future performance. A fund appears in a table only once it has the full 3, 5, 7 or 10 years of returns behind it, so a fund missing from a longer period may simply be too young for it.</p>
@@ -112,58 +94,22 @@
 <p class="defn mid">Each block is one quarter. Each colour is a different fund. When the colour changes, a new fund has taken the #1 spot. Today&rsquo;s #1 shows who has done best recently. It can&rsquo;t show whether that fund suits your timeframe and goals.</p>
 <nav class="cat-pills" aria-label="KiwiSaver fund category">
 {{ range $d.categories }}
-<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}{{ if ne .id $catId }}#the-record{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
+<a class="cat-pill{{ if eq .id $catId }} active{{ end }}" data-cat="{{ .id }}" data-url="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}" href="{{ if eq .id "gro" }}/kiwisaver-leaderboard/{{ else }}/kiwisaver-leaderboard/{{ .slug }}/{{ end }}{{ if ne .id $catId }}#the-record{{ end }}"{{ if eq .id $catId }} aria-current="page"{{ end }}><span class="dot" style="background:{{ index $dots .id }}"></span>{{ .label }}</a>
 {{ end }}
 </nav>
-<div class="ribbon-card">
-<div class="ribbon-scrollwrap">
-<div class="ribbon-scroll">
-<div class="ribbon-grid">
-{{ range $p := $periods }}
-{{ $ribStr := index $cat.rib $p.k }}
-<div class="ribbon-row">
-<span class="lab">{{ $p.short }}</span>
-{{ if $ribStr }}
-{{ $seq := split $ribStr " " }}
-{{ $last := sub (len $seq) 1 }}
-<div class="ticks">
-{{ range $i, $fid := $seq }}
-{{ $f := index $F $fid }}
-{{ $tip := printf "%s · %s" (index $d.quarterLabelsFull $i) $f.name }}
-<div class="tick{{ if and (gt $i 0) (ne (index $seq (sub $i 1)) $fid) }} change{{ end }}{{ if eq $i $last }} latest{{ end }}" style="background:{{ $f.colour }}" data-tip="{{ $tip }}" tabindex="0" role="img" aria-label="{{ index $d.quarterLabelsFull $i }}: {{ $f.name }}"></div>
+<div class="cat-panes" data-panes="ribbon">
+{{ range $d.categories }}
+<div class="cat-pane" data-cat="{{ .id }}"{{ if ne .id $catId }} hidden{{ end }}>{{ partial "leaderboard/ribbon.html" (dict "cat" . "periods" $periods "d" $d) }}</div>
 {{ end }}
-</div>
-{{ else }}
-<div class="pending-row">7 year history backfilling. It joins the record at the next publish, append only like the rest.</div>
-{{ end }}
-</div>
-{{ end }}
-<div class="ribbon-row">
-<span class="lab"></span>
-<div class="axis">
-{{ $nq := len $d.quarterLabels }}
-{{ range $i, $q := $d.quarterLabels }}<span>{{ if or (eq (mod $i 4) 0) (eq $i (sub $nq 1)) }}{{ $q }}{{ end }}</span>{{ end }}
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="legend">
-{{ $seen := slice }}
-{{ range $p := $periods }}{{ with index $cat.rib $p.k }}{{ range split . " " }}{{ if not (in $seen .) }}{{ $seen = $seen | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
-{{ range $seen }}
-{{ $f := index $F . }}
-<span class="item"><span class="dot" style="background:{{ $f.colour }}"></span>{{ $f.name }}</span>
-{{ end }}
-</div>
-<p class="lb-disclaimer">A caret marks the first quarter of a new reign. Returns are after fees and before tax, from the Disclose Register. Past performance is not a reliable indicator of future performance.</p>
 </div>
 
 {{- /* Quarter hand-over grid: the newest record column vs the one before it,
      every spot in every category. The page's freshness signal. */}}
 <div class="handover-card">
 <p class="eyebrow purple">New this quarter</p>
-<p class="ho-lede">{{ $A.handover_title }}</p>
+<details class="lb-fold ho-fold" open data-fold>
+<summary class="ho-lede">{{ $A.handover_title }}</summary>
+<div class="fold-body">
 <p class="ho-note">Every publish adds one column to the record above. This is the newest column against the one before it, spot by spot. Purple cells changed; grey cells held.</p>
 <div class="ho-rows">
 {{ range $d.categories }}
@@ -183,6 +129,8 @@
 </div>
 {{ end }}
 </div>
+</div>
+</details>
 </div>
 
 {{- /* The record, in words: every reign in every category, in the DOM whether
@@ -219,9 +167,9 @@
 <p class="eyebrow">The mechanics</p>
 <h2 class="serif">Why the winners keep changing</h2>
 <div class="mech-list">
-<div class="mech-item"><span class="check">&#10003;</span><p><b>The window moves.</b> A 10 year return is one window of history, re-cut every quarter. When a bad stretch rolls out of a fund&rsquo;s window, its average jumps and the podium reorders without anyone doing anything differently that quarter. It adds up: {{ $d.crown_count }} different funds have worn a crown on this page since December 2020.</p></div>
-<div class="mech-item"><span class="check">&#10003;</span><p><b>Fees are the constant.</b> Returns move around from quarter to quarter, but a fund&rsquo;s annual charge is taken every year, in the good ones and the bad ones. Two funds with similar performance can hand their members quite different results over a decade once fees compound. That&rsquo;s why no return appears on this page without its fee.</p></div>
-<div class="mech-item"><span class="check">&#10003;</span><p><b>Only peers compare.</b> A Growth fund beating a Conservative fund tells you nothing; they&rsquo;re built for different jobs. Every table here compares funds only within their own category, the same way we analyse all 300+ KiwiSaver funds.</p></div>
+<details class="mech-item lb-fold" open data-fold><summary><span class="check">&#10003;</span><b>The window moves.</b></summary><p>A 10 year return is one window of history, re-cut every quarter. When a bad stretch rolls out of a fund&rsquo;s window, its average jumps and the podium reorders without anyone doing anything differently that quarter. It adds up: {{ $d.crown_count }} different funds have worn a crown on this page since December 2020.</p></details>
+<details class="mech-item lb-fold" open data-fold><summary><span class="check">&#10003;</span><b>Fees are the constant.</b></summary><p>Returns move around from quarter to quarter, but a fund&rsquo;s annual charge is taken every year, in the good ones and the bad ones. Two funds with similar performance can hand their members quite different results over a decade once fees compound. That&rsquo;s why no return appears on this page without its fee.</p></details>
+<details class="mech-item lb-fold" open data-fold><summary><span class="check">&#10003;</span><b>Only peers compare.</b></summary><p>A Growth fund beating a Conservative fund tells you nothing; they&rsquo;re built for different jobs. Every table here compares funds only within their own category, the same way we analyse all 300+ KiwiSaver funds.</p></details>
 </div>
 </div>
 </section>
@@ -324,9 +272,57 @@
       wrap.classList.toggle("at-end", !scrollable || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
     }
     sc.addEventListener("scroll", upd, { passive: true });
+    wrap.addEventListener("lb:upd", upd);
     window.addEventListener("resize", upd);
     upd();
   });
+
+  /* Category chips switch the podium and the record in place: no reload, no
+     jump. The address bar follows (each category keeps its own URL for search);
+     without JavaScript the chips are ordinary links. */
+  var cats = {};
+  document.querySelectorAll(".cat-pill[data-cat]").forEach(function (a) { cats[a.getAttribute("data-cat")] = a.getAttribute("data-url"); });
+  function showCat(id, push) {
+    document.querySelectorAll(".cat-pane").forEach(function (p) { p.hidden = p.getAttribute("data-cat") !== id; });
+    document.querySelectorAll(".cat-pill[data-cat]").forEach(function (a) {
+      var on = a.getAttribute("data-cat") === id;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (push && cats[id] && history.replaceState) history.replaceState(null, "", cats[id]);
+    document.querySelectorAll(".ribbon-scrollwrap").forEach(function (w) { w.dispatchEvent(new Event("lb:upd")); });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".cat-pill[data-cat]") : null;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    showCat(a.getAttribute("data-cat"), true);
+  });
+
+  /* Period tabs (phones): one podium card at a time, the same period in every category. */
+  function showPer(k) {
+    document.querySelectorAll(".per-tab").forEach(function (b) { var on = b.getAttribute("data-per") === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    document.querySelectorAll(".podium-col[data-per]").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-per") === k); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".per-tab") : null;
+    if (b) showPer(b.getAttribute("data-per"));
+  });
+
+  /* Record on phones: latest 8 quarters, or the full history on request. */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".rib-all") : null;
+    if (!b) return;
+    var card = b.closest(".ribbon-card");
+    var all = !card.classList.contains("show-all");
+    document.querySelectorAll(".ribbon-card").forEach(function (c) { c.classList.toggle("show-all", all); c.querySelector(".rib-all").setAttribute("aria-expanded", all ? "true" : "false"); });
+    document.querySelectorAll(".ribbon-scroll").forEach(function (sc) { sc.scrollLeft = sc.scrollWidth; sc.dispatchEvent(new Event("scroll")); });
+  });
+
+  /* Explainers start folded on phones, open on wider screens. */
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    document.querySelectorAll("details[data-fold]").forEach(function (d) { d.open = false; });
+  }
 
   /* New-quarter week: purple pulse on the newest tick for 7 days after publish. */
   var published = new Date({{ $d.published | jsonify }} + "T00:00:00+13:00");
