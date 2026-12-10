@@ -472,3 +472,12 @@ body:has(.lb-hero) nav.fixed { background: #FFFFFF; box-shadow: 0 1px 0 var(--bo
 .lb-scope .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .lb-scope .cat-pill, .lb-scope .cat-pill:nth-child(n+4) { flex: 1 1 auto; grid-column: auto; padding: 8px 12px; gap: 6px; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; white-space: nowrap; }
 @media (min-width: 768px) { .lb-scope .cat-pill, .lb-scope .cat-pill:nth-child(n+4) { flex: none; padding: 9px 16px; gap: 8px; } }
+/* equal chips, last row centred (the script sets --chip-w from the widest chip) */
+.lb-scope .cat-pills { justify-content: center; }
+.lb-scope .cat-pills.eq .cat-pill { flex: 0 0 var(--chip-w); }
+@media (min-width: 768px) { .lb-scope .cat-pills { justify-content: flex-start; } .lb-scope .cat-pills.eq .cat-pill { flex: none; } }
+@media (max-width: 767px) {
+  .lb-scope .cat-pill, .lb-scope .cat-pill:nth-child(n+4) { padding: 8px 8px; gap: 5px; font-size: 13px; }
+  .lb-scope .cat-pill .dot { width: 6px; height: 6px; }
+  .lb-scope .cat-pills.nodot .cat-pill .dot { display: none; }
+}
