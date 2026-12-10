@@ -169,6 +169,7 @@
 {{ range $d.categories }}
 <div class="handover-row">
 <span class="cat">{{ .label }}</span>
+<div class="cells">
 {{ range .handover }}
 {{ if eq .state "changed" }}
 <div class="handover-cell changed"><span class="per">{{ .per }}</span><span><span class="from">{{ .from }}</span> <span class="arrow">&rarr;</span> <span class="to">{{ .to }}</span></span></div>
@@ -178,6 +179,7 @@
 <div class="handover-cell"><span class="per">{{ .per }}</span><span class="same">No change. {{ .name }} stays #1.</span></div>
 {{ end }}
 {{ end }}
+</div>
 </div>
 {{ end }}
 </div>
@@ -224,7 +226,7 @@
 </div>
 </section>
 
-<section class="band">
+<section class="band closing">
 <h3 class="serif">This is not our recommended list.</h3>
 <p>A leaderboard only looks backwards. The best fund for you starts with your timeframe, your goals and how comfortable you are riding the ups and downs of the markets.</p>
 <div class="actions">
