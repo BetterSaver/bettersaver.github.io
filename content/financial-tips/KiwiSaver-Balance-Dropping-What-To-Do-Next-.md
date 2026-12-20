@@ -7,7 +7,7 @@ description: 'You open your KiwiSaver balance, expecting it to have gone up a li
 img_src: /uploads/losing money.jpg
 seo:
   title: 'KiwiSaver Balance Dropping? What To Do Next '
-  description: 'Seeing your KiwiSaver going down? Here''s why it happens, why panicking can lock in losses, and the 3 things worth doing instead. Free 2-min quiz.'
+  description: 'Seeing your KiwiSaver balance going down? Here''s why it happens, why panicking can lock in losses, and the 3 things worth doing instead. Free 2-min quiz.'
   custom_schema: |
 
     <script type="application/ld+json">
@@ -160,7 +160,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "How long does it take for KiwiSaver to recover after a drop?",
+              "name": "How long does it take for a KiwiSaver balance to recover after a drop?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "There’s no fixed timeline, but markets have historically recovered over months to a few years. That’s why KiwiSaver works best as a long-term investment, not one to check daily."
@@ -199,7 +199,7 @@ Key takeaways:
 
 KiwiSaver isn't a savings account that sits still and earns a fixed rate of interest. Most funds are invested in a mix of growth assets (like shares and commercial property), and the value of those assets moves with financial markets every day.
 
-The point is that growth assets let KiwiSaver grow faster than a bank account over the long run, but their value can also dip in the short term.
+The point is that growth assets let KiwiSaver savings grow faster than a bank account over the long run, but their value can also dip in the short term.
 
 In a Growth or Balanced fund, more of your money sits in shares and property, which tend to swing more than cash and bonds.
 
@@ -209,7 +209,7 @@ It helps to remember that KiwiSaver is large and well-established, not fragile. 
 
 Markets wobble for weeks or months at a stretch, but the system behind any market downturn KiwiSaver members go through has kept growing over time.
 
-So when you see your KiwiSaver going down over a particular week or month, you're mostly seeing the normal texture of investing. It's not a sign that something's gone wrong with your account, your provider, or KiwiSaver itself.
+So when you see your KiwiSaver balance going down over a particular week or month, you're mostly seeing the normal texture of investing. It's not a sign that something's gone wrong with your account, your provider, or KiwiSaver itself.
 
 ## Don't panic: why selling at the bottom locks in losses
 
@@ -251,7 +251,7 @@ Your KiwiSaver contributions buy units at whatever the current price is. When pr
 
 Those extra units are still there when prices recover, so even though a downturn might feel uncomfortable, it can actually work in your favour if you’re still contributing regularly.
 
-The government contribution is also a concrete reason why it’s better not to pause. Inland Revenue tops up your KiwiSaver [by 25 cents for every dollar you contribute](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/growing-my-kiwisaver-account/getting-the-kiwisaver-government-contribution), up to $260.72 a year, on the first $1,042.86 contributed between 1 July and 30 June. If you stop contributing during a downturn, you risk missing some or all of that yearly top-up.
+The government contribution is also a concrete reason why it’s better not to pause. Inland Revenue tops up your KiwiSaver account [by 25 cents for every dollar you contribute](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/growing-my-kiwisaver-account/getting-the-kiwisaver-government-contribution), up to $260.72 a year, on the first $1,042.86 contributed between 1 July and 30 June. If you stop contributing during a downturn, you risk missing some or all of that yearly top-up.
 
 It's also a good idea to zoom out on how markets behave over time. [According to Pie Funds CEO Ana-Marie Lockyer](https://www.scoop.co.nz/stories/BU2607/S00264/can-kiwisaver-members-handle-a-long-investment-downturn.htm), markets move in cycles of growth, decline, then recovery and further growth. A downturn isn't a permanent state, but one phase of a pattern that has repeated many times during KiwiSaver's history.
 
@@ -287,7 +287,7 @@ A market crash itself doesn’t lock in a loss. That generally happens only if y
 
 Generally not. Pausing means missing out on buying units at a lower price, and risking some of the government contribution of up to $260.72 a year.
 
-### How long does it take for KiwiSaver to recover after a drop?
+### How long does it take for a KiwiSaver balance to recover after a drop?
 
 There's no fixed timeline, but markets have historically recovered over months to a few years. That's why KiwiSaver works best as a long-term investment, not one to check daily.
 
