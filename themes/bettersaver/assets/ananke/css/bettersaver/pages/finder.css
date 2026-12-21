@@ -1675,3 +1675,17 @@ html.sheet-lock,html.sheet-lock body{overflow:hidden}
 .finder-scope .scheme-page .cmp-head{padding-left:8px;padding-right:8px;overflow-wrap:anywhere}
 }
 @container (max-width:14em){.finder-scope .scheme-page .cmp-grid{grid-template-columns:1fr 1fr}}
+/* 21 Dec: phones get the period picker in every category header; group average sits under each fund's numbers */
+@media(max-width:720px){
+.finder-scope .scheme-funds .ftable-head{display:none!important}
+.finder-scope .scheme-funds .frow .vs-avg{display:block!important;margin-top:2px;font:400 12px/1.3 var(--font-sans);color:var(--text-muted)}
+.finder-scope .scheme-funds .fgroup-avg,.finder-scope .scheme-funds .fgroup-note{display:none!important}
+.finder-scope .scheme-funds details.fgroup>summary.fgroup-head{grid-template-columns:minmax(0,1fr) auto 32px;align-items:center}
+.finder-scope .scheme-funds summary.fgroup-head h3{margin:0}
+.finder-scope .scheme-funds summary.fgroup-head .fg-col-ret{display:flex!important;grid-column:2;grid-row:1;position:relative;justify-content:flex-end}
+.finder-scope .scheme-funds details.fgroup>summary.fgroup-head::after{grid-column:3}
+.finder-scope .scheme-funds summary.fgroup-head .ret-head-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px!important;border-radius:999px!important;box-shadow:inset 0 0 0 1px var(--border-soft)!important;font:600 11px/1 var(--font-sans)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--bs-navy)!important;white-space:nowrap}
+.finder-scope .scheme-funds summary.fgroup-head .ret-menu{z-index:20}
+.finder-scope .scheme-funds details.fgroup{overflow:visible}
+}
+@media(min-width:721px){.finder-scope .scheme-funds details.fgroup>summary.fgroup-head::after{right:44px}}
