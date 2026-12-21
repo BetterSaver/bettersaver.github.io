@@ -64,7 +64,7 @@
 
 <div class="sec-wrap">
 <details class="sec-card" open>
-{{ partial "finder/sec-head.html" (dict "icon" "chart" "eyebrow" "Returns, fees and ups and downs" "title" (printf "How the <strong>%s</strong> compares" (htmlEscape $label))) }}
+{{ partial "finder/sec-head.html" (dict "icon" "chart" "eyebrow" "Returns and fees" "title" (printf "How the <strong>%s</strong> compares" (htmlEscape $label))) }}
 <div class="sec-body-wrap">
 {{ $hasRet := or (ne $f.ret3_pct nil) (ne $f.ret5_pct nil) (ne $f.ret7_pct nil) (ne $f.ret10_pct nil) }}
 {{ if not $hasRet }}
@@ -350,29 +350,7 @@
 </div>
 {{ end }}
 
-{{- /* Other funds from BetterSaver partners (9 Dec): same category, partner
-     funds only, ordered by score (picked in the importer). Hidden when none
-     qualify. Heading and disclosure line need Joe's sign-off. */ -}}
-{{ if gt (len $d.similar) 0 }}
-<details class="sec-card" open>
-{{ partial "finder/sec-head.html" (dict "icon" "handshake" "eyebrow" "BetterSaver partners" "title" (printf "Other %s funds from <strong>BetterSaver partners</strong>" (htmlEscape $catWord))) }}
-<div class="sec-body-wrap">
-<div class="prov-grid">
-{{ range $d.similar }}
-<a class="side-card" href="/kiwisaver-funds/{{ .scheme_slug }}/{{ .fund_slug }}/">
-<span class="side-copy">
-<span class="side-title">{{ .title }}</span>
-<span class="side-sub">{{ printf "%.2f%%" .fee_pct }} fee{{ if ne .ret5_pct nil }} &middot; {{ printf "%.2f%%" .ret5_pct }} a year over 5 years{{ end }}</span>
-<span class="side-view">View fund &rarr;</span>
-</span>
-<span class="side-chev">{{ partial "finder/icon.html" (dict "name" "chevron-right" "size" 18) }}</span>
-</a>
-{{ end }}
-</div>
-<p class="fine-line">{{ $cat.label }} funds from providers that pay BetterSaver a fee when you switch.{{ with $g.how_were_paid_url }} <a href="{{ . }}">How we're paid</a>{{ end }}</p>
-</div>
-</details>
-{{ end }}
+{{- /* Partner-funds section removed from fund pages (Joe, 21 Dec). */ -}}
 
 
 {{ partial "finder/faq-block.html" . }}
@@ -416,5 +394,19 @@
 {{ if not $f.restricted }}
 <div class="sticky-switch"><a class="btn-switch btn-switch-lg" href="#signup-switch" data-signup-open="switch" data-switch-url="{{ $switchURL }}" data-switch-fund="{{ $f.fund_slug }}">Switch to this fund</a></div>
 {{ end }}
+<script>
+(function () {
+  /* Phones: the sticky Switch bar shows once the hero button is off screen,
+     and hides again while the navy switch card is on screen. */
+  var bar = document.querySelector(".sticky-switch"); if (!bar || !("IntersectionObserver" in window)) { if (bar) bar.classList.add("show"); return; }
+  var hero = document.querySelector(".hero-actions"), card = document.querySelector(".switch-card");
+  var heroOn = true, cardOn = false;
+  function upd() { bar.classList.toggle("show", !heroOn && !cardOn); }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === hero) heroOn = e.isIntersecting; else cardOn = e.isIntersecting; }); upd(); });
+  if (hero) io.observe(hero); else heroOn = false;
+  if (card) io.observe(card);
+  upd();
+})();
+</script>
 {{ partial "finder/signup-sheet.html" (dict "full" $full "catWord" (cond $isOther "KiwiSaver" $catWord) "next" $switchURL "fund" $f.fund_slug "pds" $d.pds) }}
 </article>
