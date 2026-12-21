@@ -19,7 +19,7 @@ why_cards:
 who_tag: Who am I with?
 who_heading: How do I find out who my KiwiSaver provider is?
 who_body: |
-  Not sure who holds your KiwiSaver? You’re not alone. A lot of people were enrolled automatically when they started a job and haven’t looked at it since.
+  Not sure who holds your KiwiSaver account? You’re not alone. A lot of people were enrolled automatically when they started a job and haven’t looked at it since.
 
   There are a few quick ways to check:
 who_cards:
@@ -78,7 +78,7 @@ how_steps:
     title: We guide you through the switch
     description: Complete an application on the BetterSaver website. We capture what's needed and pass it to your chosen provider to finalise. Most people are done in under 5 minutes.
 need_tag: Before you start
-need_heading: What you'll need to change KiwiSaver.
+need_heading: What you'll need to change KiwiSaver funds.
 need_subheading: Having these handy speeds things up.
 need_items:
   - text: The name of your current KiwiSaver provider (check [myIR](https://myir.ird.govt.nz/) if you're not sure).
@@ -100,19 +100,19 @@ switch_cards:
     title: How long does it take to switch KiwiSaver providers?
     description: 'Inland Revenue says changing provider takes about 2 weeks. Some transfers finish sooner, depending on the providers involved. We''ll notify you once your switch is complete.'
   - label: Out of market
-    title: Is my money out of the market when I switch KiwiSaver?
+    title: Is my money out of the market when I switch KiwiSaver funds?
     description: 'Yes, for part of the transfer. Your old provider sells your investments and sends your balance to your new provider as cash. It isn''t invested while it moves, so you won''t gain or lose from market movements in that time.'
   - label: Provider or Fund?
     title: Switching provider or switching fund?
     description: 'Switching fund moves your money to a different fund with the same provider, usually in your provider''s app or online account. Switching provider moves your whole balance to a different company. If your current provider already has a fund that suits you, switching fund may be all you need.'
-  - label: After Kiwisaver Switch
+  - label: After KiwiSaver Fund Switch
     title: 'After you switch: what to check'
     description: |-
       - Your PIR (prescribed investor rate) with your new provider, so you're taxed at the right rate.
       - Any direct debits for voluntary payments: point them to your new provider.
       - Your contribution rate. Switching provider doesn't change it.
 paths_tag: Two paths
-paths_heading: Switching KiwiSaver through BetterSaver.
+paths_heading: Switching KiwiSaver funds through BetterSaver.
 paths_subheading: 'Some providers connect directly with our platform. Others don''t. Either way, we can help.'
 paths_cards:
   - title: If your chosen provider supports switching through BetterSaver
@@ -132,7 +132,7 @@ paths_cards:
       - text: Our ongoing service may be more limited once you're with a non-participating provider.
 contrib_tag: Different from switching
 contrib_heading: How to change your KiwiSaver contribution rate
-contrib_subheading: Switching Kiwisaver providers and changing your contribution rate are two different things. If you want to adjust how much of your pay goes into KiwiSaver - rather than which provider holds it - that's done through your employer.
+contrib_subheading: Switching KiwiSaver providers and changing your contribution rate are two different things. If you want to adjust how much of your pay goes into KiwiSaver - rather than which provider holds it - that's done through your employer.
 contrib_title: '<span>Available rates:</span> 3.5%, 4%, 6%, 8%, or 10%'
 contrib_sub: |-
   Your KiwiSaver contribution rate is a percentage of your before-tax pay. To change it, give your employer a KiwiSaver deduction form (KS2), or change it in myIR or through your provider. You can change your rate once every 3 months, or sooner if your employer agrees. The new rate starts from your next pay. 
@@ -194,13 +194,13 @@ faq_items:
       Give your employer a KS2 form, or change it in myIR or through your provider. Available rates are 3.5%, 4%, 6%, 8% or 10% of your before-tax pay. You can change it once every 3 months, or sooner if your employer agrees. The new rate starts from your next pay.
   - question: How do I find out who my KiwiSaver provider is?
     answer: |
-      If you're not sure who holds your KiwiSaver, there are a few quick ways to check:
+      If you're not sure who holds your KiwiSaver account, there are a few quick ways to check:
 
       - Log in to myIR on the Inland Revenue website - your provider is listed under your KiwiSaver details.
       - Look for emails or statements from a KiwiSaver provider - you'd have received something when you were first enrolled.
 
       Once you've confirmed who your provider is, BetterSaver can help you check whether the scheme still makes sense for your situation.
-  - question: What can I change about my KiwiSaver?
+  - question: What can I change about my KiwiSaver account?
     answer: |
       There are two main things you can change:
 

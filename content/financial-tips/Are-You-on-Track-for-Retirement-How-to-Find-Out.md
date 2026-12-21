@@ -7,7 +7,7 @@ description: 'If you''re in your 40s or 50s, you could be feeling like you shoul
 img_src: /uploads/iStock-2152145175.jpg
 seo:
   title: Are You on Track for Retirement?
-  description: 'Work out if your KiwiSaver and NZ Super will cover your retirement in NZ, with real numbers, a simple check and advice on your next steps.'
+  description: 'Work out if your KiwiSaver savings and NZ Super will cover your retirement in NZ, with real numbers, a simple check and advice on your next steps.'
   custom_schema: |
 
     <script type="application/ld+json">
@@ -137,7 +137,7 @@ seo:
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How much KiwiSaver do I need to retire in NZ?",
+              "name": "How much KiwiSaver savings do I need to retire in NZ?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "There’s no single number that fits everyone, but you can build your own using the four-step method above (target spending, subtract expected NZ Super, multiply by expected retirement length and compare to your current trajectory). It’s a useful starting point rather than a hard target."
@@ -177,7 +177,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "Does my KiwiSaver fund type matter as I get closer to retirement?",
+              "name": "Does KiwiSaver fund type matter as I get closer to retirement?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes, it’s one of the more commonly overlooked levers. Many people stay in the same fund type for decades without reviewing it, even though their timeline and risk tolerance have changed substantially. It’s worth revisiting every few years, and especially in the decade before you plan to retire."
@@ -271,7 +271,7 @@ KiwiSaver is a decades-long project, and small changes made earlier tend to matt
 
 ## Frequently Asked Questions
 
-### How much KiwiSaver do I need to retire in NZ?
+### How much KiwiSaver savings do I need to retire in NZ?
 
 There's no single number that fits everyone, but you can build your own using the four-step method above (target spending, subtract expected NZ Super, multiply by expected retirement length and compare to your current trajectory). It's a useful starting point rather than a hard target.
 
@@ -291,11 +291,11 @@ Start by getting a clear number, rather than staying in vague worry mode. From t
 
 Yes. You can stop working and draw on other savings, including KiwiSaver, before 65, and NZ Super entitlement simply begins once you reach qualifying age and meet the residency requirements, regardless of when you stopped working.
 
-### Does my KiwiSaver fund type matter as I get closer to retirement?
+### Does KiwiSaver fund type matter as I get closer to retirement?
 
 Yes, it's one of the more commonly overlooked levers. Many people stay in the same fund type for decades without reviewing it, even though their timeline and risk tolerance have changed substantially. It's worth revisiting every few years, and especially in the decade before you plan to retire.
 
-## Take stock of your KiwiSaver fund
+## Take stock of the KiwiSaver fund you’re in
 
 By now you have something most people never get around to building, which is an actual number, or a real method for finding one, instead of a vague sense that you should probably be doing more.
 

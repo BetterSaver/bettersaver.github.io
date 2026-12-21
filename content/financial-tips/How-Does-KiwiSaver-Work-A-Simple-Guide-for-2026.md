@@ -58,15 +58,15 @@ seo:
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Can I withdraw my KiwiSaver before retirement?",
+              "name": "Can I withdraw my KiwiSaver savings before retirement?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "In most cases, your KiwiSaver is locked in until you turn 65. The main exceptions are a first home purchase (you need to have been a member for at least three years), significant financial hardship or serious illness. When you do withdraw, the money is tax-free."
+                "text": "In most cases, your KiwiSaver money is locked in until you turn 65. The main exceptions are a first home purchase (you need to have been a member for at least three years), significant financial hardship or serious illness. When you do withdraw, the money is tax-free."
               }
             },
             {
               "@type": "Question",
-              "name": "What happens to my KiwiSaver if I change jobs?",
+              "name": "What happens to my KiwiSaver account if I change jobs?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Your KiwiSaver account moves with you. When you start a new job, your new employer will start making contributions to the same account. You don't need to do anything other than provide your KiwiSaver details to your new employer."
@@ -145,7 +145,7 @@ KiwiSaver is one of the most powerful financial tools available to us, but it’
 
 This guide explains how it all works in plain language. You’ll learn how to join KiwiSaver, how much you and your employer contribute, what the government adds and how your money is invested.
 
-You’ll also find out whether your KiwiSaver is set up the right way, and what to do if it’s not.
+You’ll also find out whether your KiwiSaver account is set up the right way, and what to do if it’s not.
 
 ## What Is KiwiSaver?
 
@@ -163,7 +163,7 @@ If you're wondering [how to join KiwiSaver](https://bettersaver.co.nz/pages/how-
 
 #### Automatic Enrolment Through a New Job
 
-If you're 18 to 65 and start a new job in New Zealand (on a contract longer than 28 days), you'll automatically be enrolled in Kiwisaver. Your employer will give you an [IRD KS2](https://www.ird.govt.nz/index/all-forms-and-guides) form where you can select your contribution rate. You can opt out, but only between your 14th day and your eighth week of employment.
+If you're 18 to 65 and start a new job in New Zealand (on a contract longer than 28 days), you'll automatically be enrolled in KiwiSaver. Your employer will give you an [IRD KS2](https://www.ird.govt.nz/index/all-forms-and-guides) form where you can select your contribution rate. You can opt out, but only between your 14th day and your eighth week of employment.
 
 #### Opting in Through Your Employer
 
@@ -183,7 +183,7 @@ Once you’re a KiwiSaver member, your account is funded from three sources. Und
 
 As an employee, a percentage of your gross (before-tax) pay is deducted each payday and sent to your KiwiSaver account through Inland Revenue. The default contribution rate is 3.5% of your earnings. You can also choose to contribute at 4%, 6%, 8% or 10%.
 
-How much money you put into your KiwiSaver is a personal decision that depends on your income, your goals and what you can afford right now. A higher rate means less take-home pay but more going towards your future. You can [change your contribution rate](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/how-kiwisaver-works) once every 3 months through your employer, myIR or your provider.
+How much money you put into your KiwiSaver account is a personal decision that depends on your income, your goals and what you can afford right now. A higher rate means less take-home pay but more going towards your future. You can [change your contribution rate](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/how-kiwisaver-works) once every 3 months through your employer, myIR or your provider.
 
 If you're self-employed, there's no automatic deduction. You make voluntary contributions directly to your provider at whatever amount and frequency suits you.
 
@@ -191,13 +191,13 @@ If you're self-employed, there's no automatic deduction. You make voluntary cont
 
 If you're an employee with KiwiSaver, your employer has to contribute a minimum of 3.5% of your gross salary on top of your pay. This [increased from 3% on 1 April 2026](https://bettersaver.co.nz/financial-tips/kiwisaver-contribution-rates-what-changed-in-april-2026/), with a further rise to 4% scheduled for 1 April 2028.
 
-One important detail is that employer contributions are taxed with the [Employer Superannuation Contribution Tax (ESCT)](https://www.ird.govt.nz/employing-staff/deductions-from-income/employer-superannuation-contriibution-tax-esct). This means the full 3.5% doesn't land in your account, as a portion is taken out first. The ESCT rate depends on your income and ranges from 10.5% to 39%. So even though your employer contributes 3.5% of your gross pay, the amount that reaches your KiwiSaver will be slightly less.
+One important detail is that employer contributions are taxed with the [Employer Superannuation Contribution Tax (ESCT)](https://www.ird.govt.nz/employing-staff/deductions-from-income/employer-superannuation-contriibution-tax-esct). This means the full 3.5% doesn't land in your account, as a portion is taken out first. The ESCT rate depends on your income and ranges from 10.5% to 39%. So even though your employer contributes 3.5% of your gross pay, the amount that reaches your KiwiSaver account will be slightly less.
 
 Some employers choose to contribute more than the minimum, so it's worth checking your employment agreement.
 
 #### The Government Contribution
 
-The government also contributes to your KiwiSaver, but only if you're contributing yourself.
+The government also contributes to your KiwiSaver account, but only if you're contributing yourself.
 
 Each year, the government adds [25 cents for every $1 you contribute](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/growing-my-kiwisaver-account/getting-the-kiwisaver-government-contribution), up to a maximum of $260.72 per year. To receive the full amount, you need to contribute at least $1,042.86 during the KiwiSaver year (which runs from 1 July to 30 June).
 
@@ -209,7 +209,7 @@ You may have heard this being referred to as the "member tax credit" (it's the s
 
 ## How Your Money Is Invested
 
-Your KiwiSaver isn't a savings account sitting in a bank. It's an investment, meaning it has the potential to grow significantly over time.
+Your KiwiSaver account isn't a savings account sitting in a bank. It's an investment, meaning it has the potential to grow significantly over time.
 
 When you join KiwiSaver, your contributions go into a managed fund run by your KiwiSaver provider. That provider invests the money across a mix of assets — usually shares, bonds, property and cash — depending on the type of fund you're in.
 
@@ -247,11 +247,11 @@ This is where many Kiwis get stuck, and it's exactly the kind of decision Better
 
 ## Frequently Asked Questions
 
-**Can I withdraw my KiwiSaver before retirement?**
+**Can I withdraw my KiwiSaver savings before retirement?**
 
-In most cases, your KiwiSaver is locked in until you turn 65. The main exceptions are a first home purchase (you need to have been a member for at least three years), [significant financial hardship](https://sorted.org.nz/guides/kiwisaver/applying-for-a-kiwisaver-hardship-withdrawal/) or serious illness. When you do withdraw, the money is tax-free.
+In most cases, your KiwiSaver money is locked in until you turn 65. The main exceptions are a first home purchase (you need to have been a member for at least three years), [significant financial hardship](https://sorted.org.nz/guides/kiwisaver/applying-for-a-kiwisaver-hardship-withdrawal/) or serious illness. When you do withdraw, the money is tax-free.
 
-**What happens to my KiwiSaver if I change jobs?**
+**What happens to my KiwiSaver account if I change jobs?**
 
 Your KiwiSaver account moves with you. When you start a new job, your new employer will start making contributions to the same account. You don't need to do anything other than provide your KiwiSaver details to your new employer.
 
@@ -277,4 +277,4 @@ But the more important question is whether you're in the right fund and contribu
 
 Now that you understand how KiwiSaver works, the next step is making sure yours is set up properly. That means being in the right fund for your timeline and goals, contributing at a rate that works for you and making sure you're getting the full government contribution each year.
 
-If you're not sure whether your KiwiSaver is working as hard as it could be, BetterSaver can help. Our free [fund finder quiz](https://bettersaver.co.nz/) takes about five minutes and gives you a personalised recommendation. There’s no jargon and no obligation, just a clear picture of whether your current fund is the right fit.
+If you're not sure whether your KiwiSaver money is working as hard as it could be, BetterSaver can help. Our free [fund finder quiz](https://bettersaver.co.nz/) takes about five minutes and gives you a personalised recommendation. There’s no jargon and no obligation, just a clear picture of whether your current fund is the right fit.

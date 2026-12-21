@@ -124,10 +124,10 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "What happens to my KiwiSaver if I change jobs?",
+              "name": "What happens to my KiwiSaver account if I change jobs?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Your KiwiSaver stays with you. It's not tied to your employer. When you move to a new job, your contributions continue going into the same fund through your new employer's payroll. You can also switch providers at any time if you want to move your balance to a different fund."
+                "text": "Your KiwiSaver account stays with you. It's not tied to your employer. When you move to a new job, your contributions continue going into the same fund through your new employer's payroll. You can also switch providers at any time if you want to move your balance to a different fund."
               }
             },
             {
@@ -158,16 +158,16 @@ This article discusses five specific reasons why [joining KiwiSaver](https://bet
 Key takeaways:
 
 * Your employer adds at least 3.5% of your pay on top of your own contributions
-* The government tops up your KiwiSaver by up to $260.72 every year, but only if you meet the 30 June deadline
+* The government tops up your KiwiSaver account by up to $260.72 every year, but only if you meet the 30 June deadline
 * After three years of membership, KiwiSaver can be used toward your first home deposit
 * Compounding means the earlier you start, the harder your money works without you doing anything extra
 * NZ Super alone isn’t designed to maintain your lifestyle in retirement, so KiwiSaver is how most Kiwis fill that gap.
 
 #### Reason 1: Your Employer Adds Money On Top of Your Salary
 
-Under New Zealand law, any employer is required to contribute at least 3.5% of your gross pay to your KiwiSaver fund, as long as you’re enrolled.
+Under New Zealand law, any employer is required to contribute at least 3.5% of your gross pay to your KiwiSaver account, as long as you’re enrolled.
 
-On a $60,000 salary, that’s $2,100 a year going into your KiwiSaver from your employer. On $80,000, it’s $2,800. You’re not contributing more: your employer is adding money you’d otherwise never see.
+On a $60,000 salary, that’s $2,100 a year going into your KiwiSaver account from your employer. On $80,000, it’s $2,800. You’re not contributing more: your employer is adding money you’d otherwise never see.
 
 Think of it as a pay rise that’s only available to KiwiSaver members. If you’re currently opted out and working for an employer, you’re effectively declining extra compensation every pay cycle.
 
@@ -177,7 +177,7 @@ Find out more about how the contribution rates work and what changed in April 20
 
 #### Reason 2: The Government Adds Up to $260.72 Every Year
 
-One of the most underused KiwiSaver benefits is the government contribution. Each year, [Inland Revenue (IRD)](https://www.ird.govt.nz/kiwisaver) adds 25 cents to your KiwiSaver for every dollar you contribute, up to a maximum of $260.72.
+One of the most underused KiwiSaver benefits is the government contribution. Each year, [Inland Revenue (IRD)](https://www.ird.govt.nz/kiwisaver) adds 25 cents to your KiwiSaver account for every dollar you contribute, up to a maximum of $260.72.
 
 To receive the full $260.72, you need to contribute at least $1,042.86 of your own money between 1 July and 30 June each year. That works out to roughly $87 a month, or about $20 a week.
 
@@ -251,9 +251,9 @@ The minimum employee contribution rate is 3.5% of your gross pay. You can also e
 
 Yes, after three years of membership. You can withdraw most of your balance, including the government contribution, but must leave $1,000 in your account, to put toward the [purchase of your first home in New Zealand](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/getting-my-kiwisaver-funds-early/getting-my-kiwisaver-for-my-first-home). The property needs to be your main residence. Your provider handles the withdrawal, and the process typically takes a few weeks. Plan well ahead of your settlement date.
 
-**What happens to my KiwiSaver if I change jobs?**
+**What happens to my KiwiSaver account if I change jobs?**
 
-Your KiwiSaver stays with you. It’s not tied to your employer. When you move to a new job, your contributions continue going into the same fund through your new employer’s payroll. You can also [switch providers](https://bettersaver.co.nz/pages/how-to-change-your-kiwisaver-provider/) at any time if you want to move your balance to a different fund.
+Your KiwiSaver account stays with you. It’s not tied to your employer. When you move to a new job, your contributions continue going into the same fund through your new employer’s payroll. You can also [switch providers](https://bettersaver.co.nz/pages/how-to-change-your-kiwisaver-provider/) at any time if you want to move your balance to a different fund.
 
 **What’s the difference between a KiwiSaver provider and an advisor like BetterSaver?**
 

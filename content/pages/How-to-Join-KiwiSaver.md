@@ -130,7 +130,7 @@ faq_items:
     answer: 'Yes, through a KiwiSaver provider rather than your employer. At 16 or 17 you need a parent or legal guardian to co-sign. From 16 you can get the government contribution, and your employer must contribute if you contribute from your pay.'
   - question: Is joining KiwiSaver compulsory?
     answer: 'No. KiwiSaver is voluntary, but if you start a new job your employer enrols you automatically. You can opt out between week 2 and week 8 of that job.'
-cta_heading: Start your KiwiSaver the right way
+cta_heading: Start your KiwiSaver account the right way
 cta_body: Tell us a bit about yourself and we’ll recommend a KiwiSaver scheme that fits your situation — then guide you through joining online.
 cta_button_label: Get my KiwiSaver recommendation
 cta_button_url: '{{appUrl}}/kiwisaver/onboarding/flow/goal'
