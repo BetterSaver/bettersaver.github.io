@@ -109,12 +109,11 @@ for r in rows:
                 'Last reviewed', 'Next review', 'fund review'):
         if bad.lower() in text.lower(): err(rel, f'verdict wording on page: {bad}')
 
-    # lede
+    # lede (v19, 21 Dec): "A[n] <category> fund with N% in growth assets." The fee and
+    # its category average are in the fees table, not the hero.
     fee = num(r['fee_pct'])
-    if f"charging {fee:.2f}% a year" not in text: err(rel, 'lede fee wrong/missing')
-    if not other and cat['fee'] is not None:
-        if f"against the {g.lower()} category average of {cat['fee']:.2f}%" not in text:
-            err(rel, 'lede category fee avg wrong/missing')
+    want_lede = ('A KiwiSaver fund' if other else ('An ' if g.lower()[0] in 'aeiou' else 'A ') + g.lower() + ' fund')
+    if want_lede not in text: err(rel, 'lede category wrong/missing')
     gt = num(r['growth_target_pct']) or (num(r['growth_target_pct']) == 0 and 0)
     gtv = num(r['growth_target_pct'])
     ga = num(r['growth_actual_pct'])
@@ -234,31 +233,14 @@ for r in rows:
         elif cov_ok and (not m.group(2) or abs(float(m.group(2)) - cov) > 0.1): err(rel, 'holdings coverage wrong')
         elif not cov_ok and m.group(2): err(rel, 'coverage shown where top 5 sum past 100%')
 
-    # ethics
-    bands = {lbl: band_label(r[p + '_band']) for lbl, p in ETH}
-    if any(bands.values()):
-        for lbl, b in bands.items():
-            m = re.search(re.escape(lbl) + r'\s+(Highest|High|Medium|Low|None|No data)', text)
-            if not m: err(rel, f'ethics row missing: {lbl}')
-            elif m.group(1) != (b or 'No data'): err(rel, f'ethics {lbl}: {m.group(1)} != {b or "No data"}')
-        if not other:
-            if f"{g} average" not in text: err(rel, 'ethics column not vs category average')
-            for lbl, _ in ETH:
-                m = re.search(re.escape(lbl) + r'\s+(?:Highest|High|Medium|Low|None|No data)\s+(Highest|High|Medium|Low|None|No data)', text)
-                if m and m.group(1) != (cat_eth[g][lbl] or 'No data'): err(rel, f'ethics avg {lbl}: {m.group(1)} != {cat_eth[g][lbl]}')
-    else:
-        if "doesn't publish this fund's holdings in enough detail" not in text:
-            err(rel, 'ethics no-data sentence missing')
-
-    sus = band_label(r['sustainability_band'])
-    if sus:
-        m = re.search(r'Sustainability rating\s+(Highest|High|Medium|Low|None)', text)
-        if not m or m.group(1) != sus: err(rel, f'sus band wrong (want {sus})')
-        if not other and cat_sus.get(g):
-            m = re.search(r'Sustainability rating\s+(?:Highest|High|Medium|Low|None)\s+(Highest|High|Medium|Low|None)', text)
-            if not m or m.group(1) != cat_sus[g]: err(rel, f'sus category avg wrong (want {cat_sus[g]})')
-    else:
-        if "doesn't have a sustainability rating" not in text: err(rel, 'sus no-data sentence missing')
+    # ethics and sustainability are gated (v19, Joe 21 Dec): the gate card shows,
+    # and none of this fund's ethics or sustainability data is in the page.
+    if 'Create free account to view' not in text: err(rel, 'ethics gate card missing')
+    if 'cmp-grid' in page: err(rel, 'ethics/sustainability table in signed-out page')
+    for lbl, _ in ETH:
+        if re.search(re.escape(lbl) + r'\s+(Highest|High|Medium|Low|None|No data)\b', text):
+            err(rel, f'ethics value shown for {lbl}')
+    if re.search(r'Sustainability rating\s+(Highest|High|Medium|Low|None)\b', text): err(rel, 'sustainability value shown')
 
     # FAQ fee dollars
     per40k = int(fee * 400 + 0.5)  # same rounding as Hugo's math.Round

@@ -141,7 +141,7 @@
   {{ end }}
   {{ $faqs = $faqs | append (dict "q" (printf "How do I switch from %s to another provider?" $prov) "a" (printf "Join the provider you'd like to move to and they arrange the transfer. You don't need to contact %s yourself, and there's no fee to switch." $prov)) }}
 {{ else }}
-  {{ $faqs = $faqs | append (dict "q" "What do these pages show?" "a" "Every KiwiSaver fund's fees, returns after fees, holdings and ethical exposures, compared with the average of funds in the same category, using Morningstar and Disclose Register data. The figures are updated each quarter.") }}
+  {{ $faqs = $faqs | append (dict "q" "What do these pages show?" "a" "Every KiwiSaver fund's fees, returns after fees and holdings (plus ethical exposures with a free account), compared with the average of funds in the same category, using Morningstar and Disclose Register data. The figures are updated each quarter.") }}
   {{ $faqs = $faqs | append (dict "q" "Is BetterSaver independent?" "a" "BetterSaver is a licensed Financial Advice Provider. Some providers pay us a fee when you switch to them and some don't. Providers can't pay to change what's shown on these pages.") }}
   {{ $faqs = $faqs | append (dict "q" "Is this advice?" "a" "These pages are general information, not personalised advice. For a recommendation matched to your goals and risk comfort, take our two-minute quiz.") }}
 {{ end }}
