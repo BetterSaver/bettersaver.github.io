@@ -63,7 +63,8 @@
 </div>
 </details>
 
-{{ if or $s.sw_good $s.sw_warn }}
+{{- /* Strengths and watch-outs hidden until Joe brings them back (21 Dec): set params.finder.strengths_public = true */ -}}
+{{ if and site.Params.finder.strengths_public (or $s.sw_good $s.sw_warn) }}
 <details class="sec-card" open data-fold>
 {{ partial "finder/sec-head.html" (dict "icon" "thumb" "eyebrow" "Strengths and watch-outs" "title" (cond (and $s.sw_good $s.sw_warn) (printf "Where <strong>%s</strong> stands out, and where it doesn&rsquo;t" (htmlEscape $prov)) (cond (gt (len $s.sw_good) 0) (printf "Where <strong>%s</strong> stands out" (htmlEscape $prov)) (printf "Worth weighing with <strong>%s</strong>" (htmlEscape $prov))))) }}
 <div class="sec-body-wrap">
