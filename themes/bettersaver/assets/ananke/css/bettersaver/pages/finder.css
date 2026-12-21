@@ -1593,3 +1593,46 @@ html.sheet-lock,html.sheet-lock body{overflow:hidden}
 .sheet-terms{width:auto;margin:2px -24px 0;padding:12px 24px}
 }
 .sheet .fld input{margin:0}
+
+/* ===== Phone fixes (21 Dec, from Joe's Android screenshots) ===== */
+/* sticky Switch bar: solid, slides in once the hero button has scrolled away,
+   hides while the navy switch card is on screen (script in page-fund). */
+@media(max-width:720px){
+.scheme-page .sticky-switch{animation:none!important;opacity:1!important;pointer-events:none;transform:translateY(110%);transition:transform .22s ease;background:#fff}
+.scheme-page .sticky-switch.show{transform:none;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){.scheme-page .sticky-switch{transition:none}}
+/* table header lines: the first data row has no top rule in every column */
+.finder-scope .vt-grid>.vt-c:nth-child(-n+3 of .vt-c){border-top:0}
+.finder-scope :is(.vt-1,.vt-alloc,.vt-kv)>.vt-c:nth-child(3 of .vt-c){border-top:1px solid var(--border-soft)}
+/* stat tiles: long values (e.g. "Aggressive") fit with large text */
+.finder-scope .scheme-page .facts-strip .fact{min-width:0}
+.finder-scope .scheme-page .facts-strip .fact-value{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:420px){.finder-scope .scheme-page .facts-strip .fact{padding:12px 10px}.finder-scope .scheme-page .facts-strip .fact-value{font-size:17px}}
+/* card headers: icon level with the label, not centred on the whole title */
+.finder-scope .scheme-page summary.sec-head{align-items:flex-start}
+.finder-scope .scheme-page summary.sec-head .sec-chev{margin-top:10px}
+/* tiles: three across at normal text; with large text they drop to two (or one)
+   per row instead of squashing. Sized in em so they follow the phone's text size. */
+.finder-scope .scheme-page .facts-strip{font-size:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.2em),1fr))}
+.finder-scope .scheme-page .facts-strip .fact-value{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+.finder-scope .scheme-page .facts-strip .fact-label{white-space:nowrap;overflow:hidden;text-overflow:clip}
+/* tables: every column at least as wide as its longest word, so labels never sit under the numbers */
+@media(max-width:720px){
+.finder-scope .vt-grid{grid-template-columns:minmax(min-content,1.25fr) minmax(min-content,1fr) minmax(min-content,1fr)}
+.finder-scope .vt-grid.vt-1{grid-template-columns:minmax(min-content,1.5fr) minmax(min-content,1fr)}
+.finder-scope .vt-h{white-space:normal;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+}
+/* card titles: the bold part stays in the serif (v19), no heavy sans */
+.finder-scope .scheme-page .sec-title strong{font-family:var(--font-display);font-weight:600;letter-spacing:0}
+@media(max-width:720px){.finder-scope .scheme-page .sec-title{font-size:19px}}
+@media(max-width:720px){.finder-scope .vt-h{overflow-wrap:normal}.finder-scope .vt-grid{grid-template-columns:minmax(0,1.2fr) minmax(min-content,1fr) minmax(min-content,1fr)}.finder-scope .vt-grid.vt-1{grid-template-columns:minmax(0,1.5fr) minmax(min-content,1fr)}}
+/* big phone text: row label sits on its own line above the two numbers */
+.finder-scope .vt-in{container-type:inline-size}
+@container (max-width:15em){
+.finder-scope .vt-grid,.finder-scope .vt-grid.vt-1{grid-template-columns:1fr 1fr}
+.finder-scope .vt-grid>.vt-h:empty{display:none}
+.finder-scope .vt-grid>.vt-label{grid-column:1/-1;padding-bottom:0;border-top:1px solid var(--border-soft)}
+.finder-scope .vt-grid>.vt-label:first-of-type{border-top:0}
+.finder-scope .vt-grid>.vt-val{border-top:0!important}
+}
