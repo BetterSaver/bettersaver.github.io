@@ -1636,3 +1636,42 @@ html.sheet-lock,html.sheet-lock body{overflow:hidden}
 .finder-scope .vt-grid>.vt-label:first-of-type{border-top:0}
 .finder-scope .vt-grid>.vt-val{border-top:0!important}
 }
+/* 21 Dec phone pass 2 */
+.finder-scope .scheme-page .facts-strip .fact-label{white-space:normal;overflow:visible;overflow-wrap:normal}
+@media(max-width:720px){.finder-scope .scheme-funds .frow .vs-avg{display:none}}
+.finder-scope .cmp-box{container-type:inline-size}
+@container (max-width:14em){
+.finder-scope .scheme-page .cmp-grid{grid-template-columns:1fr 1fr}
+.finder-scope .scheme-page .cmp-grid>.cmp-head:empty{display:none}
+.finder-scope .scheme-page .cmp-grid>.cmp-label{grid-column:1/-1;padding-bottom:0}
+}
+@media(max-width:720px){
+/* tiles: icon on top, label underneath gets the full tile width */
+.finder-scope .scheme-page .facts-strip .fact{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
+.finder-scope .scheme-page .facts-strip .fact-label{font-size:10px;letter-spacing:.04em;line-height:1.25}
+.finder-scope .scheme-page .facts-strip .fact-value{font-size:20px;line-height:1.15}
+/* group header: text left, toggle right, nothing overlapping */
+.finder-scope .scheme-funds details.fgroup>summary.fgroup-head{display:grid!important;grid-template-columns:minmax(0,1fr) 32px;column-gap:12px;align-items:start;padding:14px 16px 12px}
+.finder-scope .scheme-funds details.fgroup>summary.fgroup-head>.fg-name{grid-column:1;grid-row:1;display:block}
+.finder-scope .scheme-funds details.fgroup>summary.fgroup-head::after{grid-column:2;grid-row:1;position:static!important;margin:0!important;transform:none;width:32px;height:32px}
+.finder-scope .scheme-funds summary.fgroup-head h3{font-size:22px;line-height:1.2;margin:0 0 4px}
+.finder-scope .scheme-funds .fgroup-avg{font-size:13px;line-height:1.4}
+/* fund rows: name, then fee | return | Switch on one line */
+.finder-scope .scheme-funds .frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"name name name" "fee ret sw";row-gap:10px;column-gap:12px;padding:14px 16px;align-items:end}
+.finder-scope .scheme-funds .frow-name{min-height:0}
+.finder-scope .scheme-funds .frow .num{font-size:16px}
+.finder-scope .scheme-funds .frow-sw{grid-area:sw;grid-column:auto;grid-row:auto;width:auto;min-height:40px;padding:0 20px;font-size:15px;align-self:end}
+.finder-scope .scheme-page .sec-eyebrow{hyphens:manual;-webkit-hyphens:manual}
+}
+@media(max-width:720px){.finder-scope .scheme-page .cmp-grid{grid-template-columns:minmax(min-content,1.2fr) minmax(min-content,1fr) minmax(min-content,1fr)}.finder-scope .scheme-page .cmp-head{overflow-wrap:anywhere}.finder-scope .scheme-page .cmp-cell.cmp-label{hyphens:manual;-webkit-hyphens:manual}}
+@container (max-width:14em){.finder-scope .scheme-page .cmp-grid{grid-template-columns:1fr 1fr}.finder-scope .scheme-page .cmp-grid>.cmp-label{padding-left:12px}.finder-scope .scheme-page .cmp-grid>.cmp-head:not(:empty){padding-left:12px}}
+@media(max-width:720px){.finder-scope .scheme-page .cmp-cell{padding-left:8px;padding-right:8px}.finder-scope .scheme-page .cmp-cell:not(.cmp-label){font-size:15px}.finder-scope .scheme-page .cmp-cell.cmp-label{padding-left:12px}}
+@media(max-width:720px){.finder-scope .scheme-page .cmp-grid{grid-template-columns:minmax(0,1fr) minmax(min-content,auto) minmax(min-content,auto)}.finder-scope .scheme-page .cmp-cell.cmp-label{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;padding-left:12px}.finder-scope .scheme-page .cmp-cell:not(.cmp-label),.finder-scope .scheme-page .cmp-head{padding-left:10px;padding-right:10px}}
+@container (max-width:14em){.finder-scope .scheme-page .cmp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+.finder-scope .scheme-page .cmp-grid{grid-template-columns:minmax(0,1fr) 72px 72px}
+.finder-scope .scheme-page .cmp-cell.cmp-label{font-size:13px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;padding-left:12px;padding-right:6px}
+.finder-scope .scheme-page .cmp-cell:not(.cmp-label){font-size:14px;padding-left:8px;padding-right:8px}
+.finder-scope .scheme-page .cmp-head{padding-left:8px;padding-right:8px;overflow-wrap:anywhere}
+}
+@container (max-width:14em){.finder-scope .scheme-page .cmp-grid{grid-template-columns:1fr 1fr}}
