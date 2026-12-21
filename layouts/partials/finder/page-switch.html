@@ -1,0 +1,52 @@
+{{- /* Switch instructions page (v19, 21 Dec). Replaces the long disclosure page:
+     the disclosure statement and this fund's PDS are emailed, not shown here.
+     One per open, non-restricted fund at <fund page>switch/. Not indexed, not
+     in the sitemap. Copy is DRAFT until Joe signs it off (then drop the chip).
+
+     DEVS:
+       - Signed out visitors arrive here after the sign-up sheet ("switch").
+         Signed in visitors arrive straight from Switch to this fund. Both
+         should have just been emailed the disclosure statement + this PDS.
+       - Partner fund: [data-onboarding-link] goes to the app's onboarding entry
+         with ?fund=<fund slug>; the app needs to read it (data-switch-fund too).
+       - Non-partner fund: [data-provider-join-link] opens provider_join_url
+         (not in the data yet, so it falls back to a placeholder).
+       - Log the button tap (timestamp, person, fund). */ -}}
+{{ $f := .Params.fund }}{{ $s := .Params.scheme }}
+{{ $prov := $s.provider_name }}{{ $label := $f.fund_label }}{{ $full := printf "%s %s" $prov $label }}
+{{ $fundURL := strings.TrimSuffix "switch/" .RelPermalink }}
+{{ $partner := $f.pays_fee }}
+<div class="flow-sub"><a class="flow-back" href="{{ $fundURL }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a><span class="flow-title">Your switch</span></div>
+<div class="flow-bar"><span></span></div>
+<main class="dis-main"><div class="dis-in">
+<span class="draft-chip">Draft copy, to be updated before launch</span>
+<h1>Switch to the <strong>{{ $full }}</strong></h1>
+<div class="mail-note"><span class="sec-ico">{{ partial "finder/sec-icon.html" "mail" }}</span><p><strong>Check your inbox.</strong> We've emailed you our disclosure statement and the {{ $full }} product disclosure statement. Please read them before you go ahead.</p></div>
+<section class="sec-wrap">
+<div class="sec-head sec-head-static"><span class="sec-ico">{{ partial "finder/sec-icon.html" "route" }}</span><span class="sec-titles"><span class="sec-eyebrow">What happens next</span><h2 class="sec-title">How to switch</h2></span></div>
+<div class="sec-body-wrap">
+{{ if $partner }}
+<ol class="steps">
+<li><span class="st-n">1</span><span class="st-t"><span class="st-l">Your details</span><span class="st-p">A few quick questions so we can set up your switch.</span></span></li>
+<li><span class="st-n">2</span><span class="st-t"><span class="st-l">Your confirmation</span><span class="st-p">You check everything and confirm.</span></span></li>
+<li><span class="st-n">3</span><span class="st-t"><span class="st-l">The transfer</span><span class="st-p">Your balance moves to {{ $prov }}. This usually takes [X] days.</span></span></li>
+</ol>
+{{ else }}
+<ol class="steps">
+<li><span class="st-n">1</span><span class="st-t"><span class="st-l">Go to {{ $prov }}</span><span class="st-p">Tap the button below to open their website.</span></span></li>
+<li><span class="st-n">2</span><span class="st-t"><span class="st-l">Join the fund</span><span class="st-p">Join {{ $prov }} and choose the {{ $label }}. They arrange the transfer from your current provider.</span></span></li>
+<li><span class="st-n">3</span><span class="st-t"><span class="st-l">We check in</span><span class="st-p">About 12 months from now we'll check in to see how you're getting on.</span></span></li>
+</ol>
+{{ end }}
+</div>
+</section>
+<div class="go-wrap" id="provider-join">
+{{ if $partner }}
+<a class="btn-switch btn-switch-lg btn-go" href="{{ site.Params.appUrl }}/kiwisaver/onboarding/flow/disclosure/?fund={{ $f.fund_slug }}" data-onboarding-link data-switch-fund="{{ $f.fund_slug }}">Continue to switch<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="go-note">About 2 minutes. Nothing moves until you confirm.</p>
+{{ else }}
+<a class="btn-switch btn-switch-lg btn-go" href="{{ with $f.join_url }}{{ . }}{{ else }}#provider-join{{ end }}" target="_blank" rel="noopener" data-provider-join-link data-switch-fund="{{ $f.fund_slug }}">Go to {{ $prov }}'s website<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+{{ end }}
+</div>
+<p class="page-disclaimer">This page is general information, not personalised advice. BetterSaver Limited (FSP 600609) is a licensed Financial Advice Provider.</p>
+</div></main>

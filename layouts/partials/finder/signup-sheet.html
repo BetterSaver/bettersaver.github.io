@@ -1,0 +1,104 @@
+{{- /* v19 sign-up sheet (21 Dec). Two variants of the same form:
+     "view"   from the ethics gate card: create account, then reload signed in.
+     "switch" from any Switch button: create account, email the disclosure
+              statement and this fund's PDS, then go to the instructions page.
+     Phones: bottom sheet. Desktop: centred modal. Works without JavaScript via
+     :target (#signup-view / #signup-switch, #close to close); the script below
+     makes it a real modal (focus trap, Esc, focus returned, page scroll locked).
+
+     DEVS: the form posts nowhere yet. Hook [data-signup="teaser-form"]:
+       - create the account from first_name + email (no password), email a
+         sign-in link, set the bs_auth cookie;
+       - variant "switch": also email our disclosure statement and this fund's
+         PDS (data-pds on the form), then go to data-next (the instructions page);
+       - variant "view": reload this page signed in so the full ethics and
+         sustainability cards show. */ -}}
+{{ $full := .full }}{{ $catWord := .catWord }}{{ $next := .next }}{{ $fund := .fund }}{{ $pds := .pds }}
+{{ $terms := "/pages/terms-and-conditions/" }}{{ $disc := "/pages/advice-disclosure/" }}
+<span id="close" hidden></span>
+{{ range $v := slice "view" "switch" }}
+<div class="sheet" id="signup-{{ $v }}" role="dialog" aria-modal="true" aria-labelledby="signup-{{ $v }}-h" data-sheet="{{ $v }}">
+<a class="sheet-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
+<div class="sheet-panel">
+<a class="sheet-close" href="#close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+<div class="sheet-top">
+{{ if eq $v "view" }}
+<h2 id="signup-{{ $v }}-h">Create a free account to see ethics and sustainability</h2>
+<p>See how the <strong>{{ $full }}</strong> compares with the {{ $catWord }} average. Instant, no password needed.</p>
+{{ else }}
+<h2 id="signup-{{ $v }}-h">Create a free account to switch</h2>
+<p>It takes under a minute, with no password. Next we'll show you how to switch.</p>
+{{ end }}
+</div>
+<form class="sheet-form" action="#close" method="get" data-signup="teaser-form" data-variant="{{ $v }}" data-fund="{{ $fund }}" data-next="{{ $next }}"{{ with $pds }} data-pds="{{ . }}"{{ end }}>
+<label class="fld"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" required></label>
+<label class="fld"><span>Email address</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<button type="submit" class="btn-submit">{{ if eq $v "view" }}Create free account{{ else }}Create account and continue{{ end }}</button>
+<p class="sheet-note">We'll email you a sign-in link for next time.</p>
+<p class="sheet-stub" role="status" hidden>Staging preview: sign-up isn't connected yet. The developers will hook this form up.</p>
+</form>
+<ul class="switch-ticks sheet-ticks">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5v-14z"/><path d="M5 19.5A2.5 2.5 0 0 0 7.5 22H19v-5"/></svg>FMA licensed</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.2V5a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12.2z"/><circle cx="8" cy="8" r="1.5"/></svg>Free</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>No lock-in</li>
+</ul>
+<p class="sheet-terms">By continuing, you agree to our <a href="{{ $terms }}" target="_blank" rel="noopener">Terms &amp; Conditions</a> and understand how we're paid. We'll email you our <a href="{{ $disc }}" target="_blank" rel="noopener">disclosure statement</a> and the fund's <strong>product disclosure statement</strong>.</p>
+<p class="sheet-signin">Already have an account? <a href="{{ site.Params.appUrl }}/login">Sign in</a></p>
+</div>
+</div>
+{{ end }}
+<script>
+(function () {
+  var cookie = {{ site.Params.authCookieName }};
+  var signedIn = document.cookie.split("; ").some(function (r) { return r.indexOf(cookie + "=") === 0; });
+  var opener = null, openSheet = null;
+  var FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function open(v, from) {
+    var sh = document.getElementById("signup-" + v);
+    if (!sh) return;
+    opener = from || document.activeElement; openSheet = sh;
+    sh.classList.add("open");
+    document.documentElement.classList.add("sheet-lock");
+    var first = sh.querySelector("input"); if (first) first.focus();
+  }
+  function close() {
+    if (!openSheet) return;
+    openSheet.classList.remove("open"); openSheet = null;
+    document.documentElement.classList.remove("sheet-lock");
+    if (location.hash.indexOf("#signup-") === 0 && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    if (opener && opener.focus) opener.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-signup-open]") : null;
+    if (a) {
+      // Signed in: Switch goes straight to the instructions page (DEVS: also send
+      // the disclosure + PDS email here; Joe to confirm it goes on every tap).
+      if (signedIn && a.getAttribute("data-signup-open") === "switch" && a.getAttribute("data-switch-url")) return void (location.href = a.getAttribute("data-switch-url"));
+      // Signed in on the gate card: DEVS load and show the full cards from the API.
+      e.preventDefault(); open(a.getAttribute("data-signup-open"), a); return;
+    }
+    if (openSheet && e.target.closest && e.target.closest('a[href="#close"]')) { e.preventDefault(); close(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!openSheet) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(openSheet.querySelectorAll(FOCUSABLE), function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  // Staging stub: no account is created. The switch variant shows the next step.
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest ? e.target.closest('[data-signup="teaser-form"]') : null;
+    if (!form) return;
+    e.preventDefault();
+    if (form.getAttribute("data-variant") === "switch" && form.getAttribute("data-next")) { location.href = form.getAttribute("data-next"); return; }
+    var st = form.querySelector(".sheet-stub"); if (st) st.hidden = false;
+  });
+  // Deep links (#signup-view, #signup-switch) open the sheet as a modal too.
+  if (/^#signup-(view|switch)$/.test(location.hash)) open(location.hash.slice(8));
+})();
+</script>

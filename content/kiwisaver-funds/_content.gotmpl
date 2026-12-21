@@ -63,11 +63,11 @@
     {{ $fdesc := "" }}
     {{ $feeTxt := printf "%.2f%%" $f.fee_pct }}
     {{ if $isOther }}
-      {{ $fdesc = printf "The %s charges %s a year. See its returns, top holdings and ethical exposures, and how to switch to it today." $full $feeTxt }}
+      {{ $fdesc = printf "The %s charges %s a year. See its returns, top holdings and how to switch to it today." $full $feeTxt }}
     {{ else if ne $f.ret5_pct nil }}
-      {{ $fdesc = printf "The %s charges %s a year and returned %.2f%% p.a. over 5 years. See holdings, ethical exposures and how it compares with %d %s funds." $full $feeTxt $f.ret5_pct $N $catWord }}
+      {{ $fdesc = printf "The %s charges %s a year and returned %.2f%% p.a. over 5 years. See its holdings and how it compares with %d %s funds." $full $feeTxt $f.ret5_pct $N $catWord }}
     {{ else }}
-      {{ $fdesc = printf "The %s charges %s a year. See its holdings and ethical exposures, and how it compares with %d %s funds." $full $feeTxt $N $catWord }}
+      {{ $fdesc = printf "The %s charges %s a year. See its holdings and how it compares with %d %s funds." $full $feeTxt $N $catWord }}
     {{ end }}
     {{ $fpage := dict
       "path" (printf "%s/%s" $scheme.scheme_slug $f.fund_slug)
@@ -83,6 +83,17 @@
       )
     }}
     {{ $.AddPage $fpage }}
+    {{/* Switch instructions page (v19): one per fund that can be switched to. Not indexed. */}}
+    {{ if not $f.restricted }}
+    {{ $.AddPage (dict
+      "path" (printf "%s/%s/switch" $scheme.scheme_slug $f.fund_slug)
+      "kind" "page"
+      "title" (printf "Switch to the %s" $full)
+      "params" (dict "record_type" "fund-switch" "fund" $f "scheme" $scheme "sitemap_exclude" true
+                     "description" (printf "How to switch to the %s." $full)
+                     "seo" (dict "title" (printf "Switch to the %s | BetterSaver" $full) "description" (printf "How to switch to the %s." $full) "noindex" true))
+    ) }}
+    {{ end }}
     {{ end }}
   {{ end }}
   {{ end }}
