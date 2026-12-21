@@ -122,12 +122,12 @@
 {{ $f := . }}
 <div class="frow" id="{{ $f.fund_slug }}">
 {{ if $fundLinks }}<a class="frow-name" href="/kiwisaver-funds/{{ $s.scheme_slug }}/{{ $f.fund_slug }}/">{{ else }}<span class="frow-name">{{ end }}{{ $prov }} {{ or $f.fund_name $f.fund_label }}{{ if $f.risk }}<span class="frow-sub">{{ if eq $cat.label "Other" }}Other{{ else if ne $f.growth_pct nil }}{{ $f.growth_pct }}% growth assets{{ else }}{{ $cat.label }}{{ end }} &middot; risk {{ $f.risk }} of 7</span>{{ end }}{{ if $fundLinks }}</a>{{ else }}</span>{{ end }}
-<span class="frow-fee num">{{ with $cat.group_avg_fee }}<span class="val-chip {{ if lt $f.fee_pct . }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" . }}</span>{{ else }}{{ printf "%.2f%%" $f.fee_pct }}{{ end }}</span>
+<span class="frow-fee num">{{ with $cat.group_avg_fee }}<span class="val-chip {{ if lt $f.fee_pct . }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.fee_pct }}</span><span class="vs-avg">group avg {{ printf "%.2f%%" . }}</span>{{ else }}{{ printf "%.2f%%" $f.fee_pct }}{{ end }}</span>
 <span class="frow-ret num {{ if not $f.ret5_pct }}ret-na{{ end }}" data-rp
  data-r3="{{ with $f.ret3_pct }}{{ printf "%.2f" . }}{{ end }}" data-a3="{{ with $cat.group_avg_ret3 }}{{ printf "%.2f" . }}{{ end }}"
  data-r5="{{ with $f.ret5_pct }}{{ printf "%.2f" . }}{{ end }}" data-a5="{{ with $cat.group_avg_ret5 }}{{ printf "%.2f" . }}{{ end }}"
  data-r7="{{ with $f.ret7_pct }}{{ printf "%.2f" . }}{{ end }}" data-a7="{{ with $cat.group_avg_ret7 }}{{ printf "%.2f" . }}{{ end }}"
- data-r10="{{ with $f.ret10_pct }}{{ printf "%.2f" . }}{{ end }}" data-a10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
+ data-r10="{{ with $f.ret10_pct }}{{ printf "%.2f" . }}{{ end }}" data-a10="{{ with $cat.group_avg_ret10 }}{{ printf "%.2f" . }}{{ end }}">{{ if and $f.ret5_pct $cat.group_avg_ret5 }}<span class="val-chip {{ if gt $f.ret5_pct $cat.group_avg_ret5 }}val-good{{ else }}val-warn{{ end }}">{{ printf "%.2f%%" $f.ret5_pct }}</span><span class="vs-avg">group avg {{ printf "%.2f%%" $cat.group_avg_ret5 }}</span>{{ else if $f.ret5_pct }}{{ printf "%.2f%%" $f.ret5_pct }}{{ else }}<span class="na">&ndash;</span>{{ end }}</span>
 {{- /* Switch pill on every fund row (no list status on public pages), never on
      restricted schemes. Interim href is the quiz (the scheme page has no #switch
      target); devs wire the real destination from data-switch-fund. */ -}}
@@ -159,7 +159,7 @@
       if (!a) { el.textContent = parseFloat(v).toFixed(2) + '%'; return; }
       var good = parseFloat(v) > parseFloat(a);
       comparable++; if (good) beat++;
-      el.innerHTML = '<span class="val-chip ' + (good ? 'val-good' : 'val-warn') + '">' + parseFloat(v).toFixed(2) + '%</span><span class="vs-avg">avg ' + parseFloat(a).toFixed(2) + '%</span>';
+      el.innerHTML = '<span class="val-chip ' + (good ? 'val-good' : 'val-warn') + '">' + parseFloat(v).toFixed(2) + '%</span><span class="vs-avg">group avg ' + parseFloat(a).toFixed(2) + '%</span>';
     });
     document.querySelectorAll('.rp-head').forEach(function (h) { h.textContent = period + '-yr return'; });
     // category average lines follow the period too
