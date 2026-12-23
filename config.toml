@@ -90,7 +90,7 @@ enableRobotsTXT = true
     weight = 4
 
     [[menus.main]]
-    name = "How to change KiwiSaver"
+    name = "How to change KiwiSaver funds"
     url = "/pages/how-to-change-your-kiwisaver-provider/"
     weight = 5
 
@@ -143,7 +143,7 @@ enableRobotsTXT = true
     weight = 5
 
     [[menus.footer_left]]
-    name = "How to change KiwiSaver"
+    name = "How to change KiwiSaver funds"
     url = "/pages/how-to-change-your-kiwisaver-provider/"
     weight = 6
 

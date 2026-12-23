@@ -145,7 +145,7 @@ On 1 April 2026, the default KiwiSaver contribution rate increased from 3% to 3.
 
 But you might be wondering whether the higher rate affects you if you're already contributing above 3%. Can you opt out of the 3.5% rate if you need to? And how does everything fit alongside your fund type and the government contribution?
 
-This article breaks down what the rate change means, who it affects and what you should do now. If you're not sure whether your [KiwiSaver is set up the right way](https://bettersaver.co.nz/), you'll have a clear next step by the end.
+This article breaks down what the rate change means, who it affects and what you should do now. If you're not sure whether your [KiwiSaver account is set up the right way](https://bettersaver.co.nz/), you'll have a clear next step by the end.
 
 ## What Does the Change Mean?
 
@@ -186,7 +186,7 @@ Everyone's situation is different, but it’s worth understanding what you'd be 
 
 ## How Your Contribution Rate Connects to Your Fund Type
 
-Your contribution rate determines how much money goes into your KiwiSaver, while your fund type determines how hard that money works once it's there. The two go hand in hand.
+Your contribution rate determines how much money goes into your KiwiSaver account, while your fund type determines how hard that money works once it's there. The two go hand in hand.
 
 Increasing your contribution rate from 3% to 3.5% puts more fuel in the tank but when your fund type doesn't match your timeline and goals, the fuel isn't being used efficiently.
 
@@ -234,8 +234,8 @@ You can apply through your [myIR account](https://www.ird.govt.nz/updates/news-f
 
 ## What to Do Next
 
-The April 2026 rate change means more money is flowing into your KiwiSaver from both you and your employer. For most people, that's a positive step. But your contribution rate is only one part of the picture. The fund you're in matters just as much.
+The April 2026 rate change means more money is flowing into your KiwiSaver account from both you and your employer. For most people, that's a positive step. But your contribution rate is only one part of the picture. The fund you're in matters just as much.
 
-If you haven't checked whether your KiwiSaver fund is the right fit for you, now is a good time.
+If you haven't checked whether your fund is the right fit for you, now is a good time.
 
 [Take our free five-minute fund finder quiz](https://bettersaver.co.nz/) and get a personalised recommendation based on your goals, timeline and values.

@@ -8,7 +8,7 @@ img_src: /uploads/iStock-2196989096.jpg
 seo:
   title: 'KiwiSaver First Home Withdrawal: The Complete Guide'
   description: |
-    Planning to use your KiwiSaver for your first home deposit? This guide covers eligibility, how much you can withdraw and how the process works.
+    Planning to use your KiwiSaver savings for your first home deposit? This guide covers eligibility, how much you can withdraw and how the process works.
   keywords: 'kiwisaver first home withdrawal, kiwisaver first home buyer, kiwisaver first home, first home grant kiwisaver'
   custom_schema: |
 
@@ -130,7 +130,7 @@ seo:
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Can I Use My KiwiSaver to Buy a First Home If I’ve Owned Property Before?",
+              "name": "Can I Use My KiwiSaver Savings to Buy a First Home If I’ve Owned Property Before?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Possibly. If you’ve previously owned property but no longer do, you may still qualify as a previous home owner through Kāinga Ora’s eligibility process. Kāinga Ora will assess whether your current financial position is similar to that of a first-home buyer. If you qualify, they’ll issue a letter that you can forward to your KiwiSaver provider."
@@ -154,7 +154,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "Can My Partner and I Both Withdraw Our KiwiSaver?",
+              "name": "Can My Partner and I Both Withdraw Our KiwiSaver Savings?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes, as long as you both independently meet the eligibility criteria, including at least three years of KiwiSaver membership, buying your first home and intending to live in it. Each withdrawal is assessed separately."
@@ -215,7 +215,7 @@ According to [Kāinga Ora](https://kaingaora.govt.nz/en_NZ/home-ownership/kiwisa
 * Investment returns your balance has accumulated
 * Any fee subsidies you received.
 
-The one exception is if you've ever transferred Australian superannuation savings into your KiwiSaver. That portion can't be withdrawn for a first home, as it's governed by a separate Trans-Tasman agreement. [Inland Revenue has more on how the transfer works](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/getting-my-kiwisaver-funds-early/getting-my-kiwisaver-funds-when-i-move-overseas).
+The one exception is if you've ever transferred Australian superannuation savings into your KiwiSaver account. That portion can't be withdrawn for a first home, as it's governed by a separate Trans-Tasman agreement. [Inland Revenue has more on how the transfer works](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/getting-my-kiwisaver-funds-early/getting-my-kiwisaver-funds-when-i-move-overseas).
 
 Here’s a rough example of what your withdrawal situation can look like in practice:
 
@@ -256,7 +256,7 @@ If you were counting on the grant to bolster your deposit, the [First Home Loan]
 
 To be eligible, your before-tax income from the last 12 months must be $95,000 or less if you're an individual buyer without dependants, $150,000 or less if you're an individual buyer with one or more dependants or $150,000 or less combined if there are two or more buyers, regardless of dependants. Full eligibility criteria are on [Kāinga Ora's First Home Loan](https://kaingaora.govt.nz/en_NZ/home-ownership/first-home-loan/) page.
 
-## Buying with a Partner: Using Two KiwiSavers
+## Buying with a Partner: Using Two KiwiSaver Accounts
 
 If you’re buying with a partner, both of you can make a first home withdrawal, as long as you each independently meet the eligibility criteria. Both partners need at least three years of KiwiSaver membership, and both need to be buying their first home.
 
@@ -282,7 +282,7 @@ The application is handled by your KiwiSaver provider. Most process withdrawals 
 
 ## Frequently Asked Questions
 
-### Can I Use My KiwiSaver to Buy a First Home If I’ve Owned Property Before?
+### Can I Use My KiwiSaver Savings to Buy a First Home If I’ve Owned Property Before?
 
 Possibly. If you’ve previously owned property but no longer do, you may still qualify as a “previous home owner” through Kāinga Ora’s eligibility process.
 
@@ -302,7 +302,7 @@ Most KiwiSaver providers process first home withdrawals within a few weeks. The 
 
 Allow enough time by starting the application as soon as you have a signed Sale and Purchase Agreement.
 
-### Can My Partner and I Both Withdraw Our KiwiSaver?
+### Can My Partner and I Both Withdraw Our KiwiSaver Savings?
 
 Yes, as long as you both independently meet the eligibility criteria (three years of membership, buying your first home and intending to live there).
 
@@ -324,4 +324,4 @@ The steps that matter the most are:
 
 If you’re buying with a partner, run the eligibility check for both of you.
 
-Not sure whether your current KiwiSaver fund is the right fit for where you’re at? Take BetterSaver’s free fund finder quiz, which compares over 300 KiwiSaver funds and gives you a personalised recommendation in around five minutes.
+Not sure whether your current fund is the right fit for where you’re at? Take BetterSaver’s free fund finder quiz, which compares over 300 KiwiSaver funds and gives you a personalised recommendation in around five minutes.

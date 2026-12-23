@@ -1182,6 +1182,11 @@
     gap: 8px;
 }
 
+/* A label that names KiwiSaver must not be set in capitals (IRD trade mark rule 5.1). */
+.how-we-analyse-page .tcard .tlab.tlab-mixed-case {
+    text-transform: none;
+}
+
 .how-we-analyse-page .tcard h3 {
     font-size: 24px;
 }

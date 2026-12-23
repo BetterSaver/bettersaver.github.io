@@ -30,9 +30,9 @@ sections:
       - title: Do I have to be employed to join KiwiSaver?
         content: |
           No. If you are self employed, studying, or not currently working, you can still join by signing up directly with a KiwiSaver provider. You will not receive employer contributions unless you are in paid work, but you can still conribute, grow your savings and may still be eligible for the government contribution.
-      - title: Is the government allowed to take my KiwiSaver?
+      - title: Is the government allowed to take my KiwiSaver savings?
         content: |
-          No. Your KiwiSaver is held for you under a trust structure. Your provider manages it, but it is your money, and the government can not access it.
+          No. Your KiwiSaver account is held for you under a trust structure. Your provider manages it, but it is your money, and the government can not access it.
       - title: I do not have a KiwiSaver account yet. How can I join?
         content: |
           You can [join KiwiSaver](https://bettersaver.co.nz/pages/how-to-join-kiwisaver/) by signing up directly with a provider or via BetterSaver. BetterSaver can help you choose a fund from the start, then guide you through joining based on your goals and risk comfort.
@@ -77,16 +77,16 @@ sections:
 
           We are not a KiwiSaver provider. We do not have a fund to sell you. Our job is to find the best fit.
         include_in_faq: false
-      - title: Should I review my KiwiSaver fund regularly?
+      - title: Should I review the KiwiSaver fund I’m in regularly?
         content: |
           Yes. Most people never review it, but your life changes and your fund should sometimes change too. A quick annual check can make a real difference over time.
-  - id: Accessing your KiwiSaver
-    label: Accessing your KiwiSaver
+  - id: Accessing your KiwiSaver savings
+    label: Accessing your KiwiSaver savings
     items:
       - title: When can I access my KiwiSaver savings?
         content: |
           KiwiSaver is usually locked in until 65. There are limited early access options, like buying your first home, significant financial hardship, serious illness, or permanently leaving New Zealand.
-      - title: Can I use my KiwiSaver to buy my first home?
+      - title: Can I use my KiwiSaver savings to buy my first home?
         content: |
           Yes. If you have been a KiwiSaver member for at least three years, you should be able to withdraw most of your balance to help buy your first home, as long as you meet the rules.
       - title: What can I withdraw for a first home?

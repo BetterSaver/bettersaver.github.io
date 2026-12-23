@@ -28,7 +28,7 @@ step2_how_items:
 step2_ready_heading: ''
 step2_footer: 'Most switches complete within about 2 weeks, with updates along the way and nothing to chase on your end.'
 step3_heading: We Keep Watching So You Don't Have To
-step3_body: 'Switching to a better scheme is the start. Your life changes: new job, new salary, closer to buying a home, thinking about retirement. Each of those moments can mean your KiwiSaver needs a second look.'
+step3_body: 'Switching to a better scheme is the start. Your life changes: new job, new salary, closer to buying a home, thinking about retirement. Each of those moments can mean your KiwiSaver account needs a second look.'
 step3_get_heading: 'What you get after you switch:'
 step3_get_items:
   - text: A dashboard showing how your KiwiSaver account is tracking

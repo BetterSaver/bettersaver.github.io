@@ -157,7 +157,7 @@
       <div class="twocol" style="margin-top:48px">
         {{ range .Params.switch_cards }}
         <div class="tcard">
-          <div class="tlab">{{ .label }}</div>
+          <div class="tlab{{ if strings.Contains .label "KiwiSaver" }} tlab-mixed-case{{ end }}">{{ .label }}</div>
           <h3>{{ .title | markdownify }}</h3>
           <div class="tdesc">{{ .description | markdownify }}</div>
         </div>
@@ -241,7 +241,7 @@
       <div class="twocol">
         {{ range .Params.costs_cards }}
         <div class="tcard">
-          <div class="tlab">{{ .label }}</div>
+          <div class="tlab{{ if strings.Contains .label "KiwiSaver" }} tlab-mixed-case{{ end }}">{{ .label }}</div>
           <h3>{{ .title | markdownify }}</h3>
           <p>{{ .description | markdownify }}</p>
           {{ range .notices }}

@@ -140,7 +140,7 @@ seo:
 
 ## Growth Fund vs Balanced Fund: Which Is Right for You?
 
-A lot of people set up their KiwiSaver and never look at it again. But choosing between a growth fund and a balanced fund is important, as it can determine whether you retire with something like $350,000 vs. $420,000. That’s a gap of more than $70,000 from the same contributions, just by being in a different type of fund.
+A lot of people set up their KiwiSaver account and never look at it again. But choosing between a growth fund and a balanced fund is important, as it can determine whether you retire with something like $350,000 vs. $420,000. That’s a gap of more than $70,000 from the same contributions, just by being in a different type of fund.
 
 In this article, you’ll learn the real difference between a growth fund and a balanced fund, what the returns data shows and how to use your timeline to decide on the right fund type for you.
 

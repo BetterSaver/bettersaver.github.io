@@ -66,7 +66,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "Can I change my KiwiSaver fund type?",
+              "name": "Can I change my fund type?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. You can switch fund types within your current provider or move to a different provider at any time. There's no fee for switching. The important thing is to make sure the fund you're moving to actually matches your goals and timeline, not just last year's performance."
@@ -82,7 +82,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "How much of my KiwiSaver should be in growth assets?",
+              "name": "How much of my KiwiSaver savings should be in growth assets?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "There's no single right answer. It depends on your timeline and risk tolerance. As a general principle, the longer you have until you plan to withdraw, the more growth assets your fund can afford to hold. But the right percentage also depends on how you'd handle seeing your balance drop during a market downturn."
@@ -151,7 +151,7 @@ KiwiSaver funds are grouped into five categories based on their proportion of gr
 
 Defensive funds are the lowest-risk option. Almost all your money is held in income assets like cash and bonds. Your balance is unlikely to drop significantly, but it won't grow much. There's also a real risk that returns won't keep pace with inflation over time, meaning your money could lose purchasing power, even as the number goes up.
 
-This might suit you if: You're planning to withdraw your KiwiSaver within the next year and want to protect what you've already saved. For most people with a longer timeline, a defensive fund won't work hard enough.
+This might suit you if: You're planning to withdraw your KiwiSaver savings within the next year and want to protect what you've already saved. For most people with a longer timeline, a defensive fund won't work hard enough.
 
 #### Conservative Funds
 
@@ -221,7 +221,7 @@ This is one of the most common questions people ask. The answer depends on your 
 
 Not necessarily. It depends on your circumstances. A KiwiSaver growth fund has more potential for long-term returns, but also more volatility. If you have a long timeline and can handle short-term drops, a growth fund may work well. If you need your money sooner or prefer more stability, a balanced fund could be the better choice.
 
-**Can I change my KiwiSaver fund type?**
+**Can I change my fund type?**
 
 Yes. You can switch fund types within your current provider or move to a different provider at any time. There's no fee for switching. The important thing is to make sure the fund you're moving to actually matches your goals and timeline, not just last year's performance.
 
@@ -229,12 +229,12 @@ Yes. You can switch fund types within your current provider or move to a differe
 
 If you were automatically enrolled in KiwiSaver and didn't choose a provider or fund, you were placed in a [default fund](https://www.fma.govt.nz/consumer/kiwisaver-and-superannuation/about-kiwisaver/). Default funds are balanced in their investment approach and meet certain responsible investment standards set by the Financial Markets Authority. They're a reasonable starting point, but they may not be the best fit for your specific situation.
 
-**How much of my KiwiSaver should be in growth assets?**
+**How much of my KiwiSaver savings should be in growth assets?**
 
 There's no single right answer. It depends on your timeline and risk tolerance. As a general principle, the longer you have until you plan to withdraw, the more growth assets your fund can afford to hold. But the right percentage also depends on how you'd handle seeing your balance drop during a market downturn.
 
 ## Next Steps
 
-Your KiwiSaver fund type shapes how your money grows over time. The difference between the right fund and the wrong one can add up to tens of thousands of dollars over a working lifetime.
+Your fund type shapes how your money grows over time. The difference between the right fund and the wrong one can add up to tens of thousands of dollars over a working lifetime.
 
 If you're not sure whether your current fund is the right fit, take our free five-minute [fund finder quiz](https://app.bettersaver.co.nz/kiwisaver/onboarding/flow/goal) to get a personalised recommendation based on what actually matters to you.

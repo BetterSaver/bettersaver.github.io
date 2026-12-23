@@ -212,7 +212,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "Can I use my KiwiSaver to buy my first home?",
+              "name": "Can I use my KiwiSaver savings to buy my first home?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Most eligible members can withdraw some of their KiwiSaver savings to help buy their first home after contributing for at least three years, provided they leave the required minimum balance in their account. Eligibility rules apply, so check with your provider."
@@ -228,7 +228,7 @@ seo:
             },
             {
               "@type": "Question",
-              "name": "What happens to my KiwiSaver if I die?",
+              "name": "What happens to my KiwiSaver savings if I die?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Your KiwiSaver savings become part of your estate. The executor or administrator contacts your provider with the death certificate and proof of authority, and the balance is paid to the estate. How the funds are distributed depends on your will, beneficiaries and estate administration."
@@ -335,9 +335,9 @@ Under current rules, [you can only belong to one KiwiSaver scheme at a time](htt
 
 You'll need to choose a single provider, which may offer a combination of funds within its own scheme, rather than holding accounts with several providers side by side.
 
-## Using Your KiwiSaver
+## Using Your KiwiSaver Savings
 
-### Can I use my KiwiSaver to buy my first home?
+### Can I use my KiwiSaver savings to buy my first home?
 
 Most members [can withdraw some of their KiwiSaver savings](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/getting-my-kiwisaver-funds-early/getting-my-kiwisaver-for-my-first-home) to help buy a first home once they've been contributing for at least three years, provided they leave a minimum balance in their account.
 
@@ -351,7 +351,7 @@ Your own contributions, any employer contributions and investment earnings on yo
 
 Applications go through your provider, who assesses each case against Inland Revenue's hardship criteria.
 
-### What happens to my KiwiSaver if I die?
+### What happens to my KiwiSaver savings if I die?
 
 Your KiwiSaver savings become part of your estate, and the executor or administrator contacts the provider with the death certificate and proof of authority. The balance is then paid to the estate.
 
