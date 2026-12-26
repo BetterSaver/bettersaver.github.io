@@ -1,0 +1,27 @@
+{{ define "head" }}
+{{ partial "head-additions.html" . }}
+{{ partial "finder/style.html" . }}
+{{ if or (eq .Params.record_type "scheme") (eq .Params.record_type "fund") }}{{ partial "finder/schema.html" . }}{{ end }}
+{{ end }}
+
+{{ define "header" }}
+{{ if eq .Params.record_type "fund-switch" }}
+{{/* Switch flow (v19): a quiet navy header, no site menu, so the next step is the only way on. */}}
+<header class="flow-head">{{ partial "finder/logo-white.html" . }}</header>
+{{ else }}
+{{/* Nav only: the scheme hero replaces the theme's grey title band. */}}
+<header>{{ partial "site-navigation.html" . }}</header>
+{{ end }}
+{{ end }}
+
+{{ define "main" }}
+<div class="finder-scope">
+{{ if eq .Params.record_type "scheme" }}
+{{ partial "finder/page-scheme.html" . }}
+{{ else if eq .Params.record_type "fund" }}
+{{ partial "finder/page-fund.html" . }}
+{{ else if eq .Params.record_type "fund-switch" }}
+{{ partial "finder/page-switch.html" . }}
+{{ end }}
+</div>
+{{ end }}

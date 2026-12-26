@@ -1,0 +1,14 @@
+{{- /* Are links to fund pages switched on? Fund pages launch in January
+     (dev notes): until then the live site keeps fund names as plain text.
+
+     On when either:
+       - params.finder.fund_links_live = true (the January flip), or
+       - this build is NOT for the live site, i.e. its base URL isn't
+         bettersaver.co.nz / www.bettersaver.co.nz (staging, previews, local),
+         so Joe can click through on staging (9 Dec).
+
+     Keyed on the address, not HUGO_ENV, because staging's environment is set
+     in Cloudflare's dashboard and production is reached by merging staging
+     into main: the same code must stay safe on both. */ -}}
+{{- $host := (urls.Parse site.BaseURL).Host | lower | strings.TrimPrefix "www." -}}
+{{- return (or (eq site.Params.finder.fund_links_live true) (ne $host "bettersaver.co.nz")) -}}

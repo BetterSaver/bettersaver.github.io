@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ site.LanguageCode | default " en" }}" {{- with
-  partialCached "func/GetLanguageDirection" "GetLanguageDirection" }} dir="{{ . }}" {{- end }}>
+{{- $dir := partialCached "func/GetLanguageDirection" "GetLanguageDirection" -}}
+<html lang="{{ site.LanguageCode | default "en" }}" dir="{{ $dir | default "ltr" }}">
 
 <head>
   {{ if and .Site.Params.gtm_id (eq (getenv "HUGO_ENV") "production" | or (eq .Site.Params.env "production")) }}
